@@ -1,4 +1,6 @@
-# 人类文明史 · 交互式时间地图
+# 文明图谱 · 人类文明史时间地图
+
+**Civilization Atlas** · by [waynegeng](https://github.com/waynegeng)
 
 这是一个以世界地图为主体的文明史探索页面：
 
@@ -45,3 +47,10 @@
    离线底图由 `data/ne_110m_land.geojson` 转为 `world_land.js` 加载。
 
 打开 `index.html` 即可使用。
+
+## 许可
+
+- 本项目代码采用 [MIT License](LICENSE)，版权归 waynegeng 所有。
+- 事实数据来源 Seshat Global History Databank，许可为 CC BY-NC-SA。
+- 历史边界来源 Cliopatria，许可为 CC BY 4.0。
+- 底图 Natural Earth 110m 陆地块为公有领域。
