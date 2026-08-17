@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "name": "World"
+  },
+  {
+    "id": 2,
+    "name": "Africa"
+  },
+  {
+    "id": 3,
+    "name": "Central and Northern Eurasia"
+  },
+  {
+    "id": 4,
+    "name": "East Asia"
+  },
+  {
+    "id": 5,
+    "name": "Europe"
+  },
+  {
+    "id": 6,
+    "name": "South America and Caribbean"
+  },
+  {
+    "id": 7,
+    "name": "North America"
+  },
+  {
+    "id": 8,
+    "name": "Oceania-Australia"
+  },
+  {
+    "id": 9,
+    "name": "South Asia"
+  },
+  {
+    "id": 10,
+    "name": "Southeast Asia"
+  },
+  {
+    "id": 11,
+    "name": "Southwest Asia"
+  }
+]

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人类文明史 · 交互式时间地图</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title">人类文明史</div>
+        <div class="brand-sub">An Atlas of Human Civilizations</div>
+      </div>
+      <div class="status-bar">
+        <span class="status-pill" id="scaleBadge">全球尺度</span>
+        <span class="status-pill" id="countBadge">0 处知识</span>
+        <a class="status-link" href="https://zh.wikipedia.org/wiki/人类历史" target="_blank" rel="noreferrer">维基百科 · 人类历史</a>
+        <span class="status-note">数据：Seshat Global History Databank · CC BY-NC-SA；边界：Cliopatria · CC BY 4.0</span>
+      </div>
+    </header>
+
+    <main class="main-area">
+      <section id="map" aria-label="世界文明史地图"></section>
+      <div class="map-legend" aria-hidden="true">
+        <span><i class="legend-swatch level-one"></i>文明圈</span>
+        <span><i class="legend-swatch level-three"></i>政权与帝国</span>
+      </div>
+
+      <aside class="timeline-panel" aria-label="历史时间轴">
+        <div class="timeline-heading">
+          <div>
+            <div class="timeline-kicker">时间轴</div>
+            <div class="timeline-year" id="currentYearLabel">公元 1000 年</div>
+          </div>
+          <button class="icon-button" id="playButton" title="播放时间流动" aria-label="播放时间流动">▶</button>
+        </div>
+
+        <div class="timeline-body">
+          <div class="era-brief" id="eraBrief">
+            <div class="era-brief-kicker">时代特征</div>
+            <div class="era-brief-title" id="eraBriefTitle">中世纪盛期</div>
+            <p class="era-brief-text" id="eraBriefText">加载中……</p>
+            <div class="era-brief-tags" id="eraBriefTags"></div>
+          </div>
+          <div class="timeline-rail">
+            <div class="timeline" id="timeline" role="slider" tabindex="0" aria-label="拖动选择年代">
+              <div class="timeline-track" id="timelineTrack"></div>
+              <div class="timeline-thumb" id="timelineThumb"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-legend">
+          <span><i class="dot ancient"></i>文明曙光</span>
+          <span><i class="dot classical"></i>古典时代</span>
+          <span><i class="dot medieval"></i>中世纪</span>
+          <span><i class="dot early-modern"></i>近代早期</span>
+          <span><i class="dot modern"></i>现代</span>
+        </div>
+
+        <div class="timeline-note">
+          滚轮缩放地图，<br>不同比例会呈现不同精细度的文明知识。
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="vendor/leaflet.js"></script>
+  <script src="vendor/polygon-clipping.umd.js"></script>
+  <script src="world_land.js"></script>
+  <script src="seshat_history_data.js"></script>
+  <script>
+    if (typeof HISTORY_REGIONS === "undefined") {
+      document.write('<script src="history_data.js"><\/script>');
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
