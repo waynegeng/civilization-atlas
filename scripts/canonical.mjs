@@ -26,6 +26,10 @@ export const REGION_ADDITIONS = {
 };
 
 export const NEW_ENTITIES = [
+  { id: "early-mongols", name: "早期蒙古诸部", en: "Early Mongols", sphere: "steppe", region: "steppe", wiki: W("蒙古历史"), summary: "蒙古高原上逐步结成联盟的部族。1206 年，铁木真统一诸部，建立蒙古帝国。" },
+  { id: "late-mongols", name: "元以后蒙古诸部", en: "Late Mongols", sphere: "steppe", region: "steppe", wiki: W("蒙古历史"), summary: "元廷北迁以后，蒙古高原上的汗廷与部族联盟。" },
+  { id: "southern-qi", name: "南齐", en: "Southern Qi", sphere: "east-asia", region: "china", wiki: W("南齐"), summary: "南朝之一，萧道成建国，定都建康。" },
+  { id: "ancient-khwarazm", name: "古代花剌子模", en: "Ancient Khwarazm", sphere: "steppe", region: "central-asia", wiki: W("花剌子模"), summary: "阿姆河下游绿洲的早期社会，以灌溉农业和聚落遗址著称。" },
   // 东亚 · 中国与周边
   { id: "yangshao", name: "仰韶文化", en: "Yangshao culture", sphere: "east-asia", region: "china", wiki: W("仰韶文化"), summary: "黄河流域新石器时代彩陶文化，以半坡、庙底沟等聚落为代表。" },
   { id: "longshan", name: "龙山文化", en: "Longshan culture", sphere: "east-asia", region: "china", wiki: W("龙山文化"), summary: "黄河流域新石器时代晚期文化，以黑陶与早期城址著称。" },
@@ -359,7 +363,6 @@ export const EXTRA_ALIASES = {
   "western-xia": ["Xixia"],
   "uighur-khaganate": ["Uigur Khaganate"],
   "gokturk": ["Turk Khaganate", "Eastern Turk Khaganate", "Western Turk Khaganate", "Second Turk Khaganate"],
-  "mongol-empire": ["Early Mongols", "Late Mongols"],
   median: ["Median Persian Empire"],
   lombard: ["Lombard Kingdom", "Lombards"],
   "vandal": ["Vandal Kingdom", "Vandals"],
@@ -803,8 +806,10 @@ export const NAME_OVERRIDES = {
   "Naqada II": "naqada",
   "Modern Egypt I": "egypt-modern",
   "Modern Egypt II": "egypt-modern",
-  "Early Mongols": "mongol-empire",
-  "Late Mongols": "mongol-empire",
+  "Early Mongols": "early-mongols",
+  "Late Mongols": "late-mongols",
+  "Southern Qi State": "southern-qi",
+  "Ancient Khwarazm": "ancient-khwarazm",
   "Mongolian People's Republic": "mongolia",
   "Tocharians": "tocharians",
   "Astrakhan Khanate": "astrakhan",
@@ -819,3 +824,38 @@ export const NAME_OVERRIDES = {
 };
 
 export const SLUG_OVERRIDES = {};
+
+// Dates are inclusive. A source record can span a change of name or regime.
+// Keep the original Seshat ID on each displayed phase so it remains traceable.
+export const DISPLAY_PHASES = {
+  "Early Mongols": [{ end: 1205 }],
+  "Qin Empire": [
+    { end: -222, label: "秦国", wiki: W("秦国"), summary: "战国时期以关中为中心的诸侯国，前 221 年完成统一。" },
+    { start: -221, label: "秦朝" }
+  ],
+  "Western Han Empire": [{ label: "西汉", wiki: W("西汉") }],
+  "Eastern Han Empire": [{ label: "东汉", wiki: W("东汉") }],
+  // https://www.metmuseum.org/toah/hd/chem/hd_chem.htm
+  "Tang Dynasty I": [
+    { end: 617, label: "李渊起兵", wiki: W("晋阳起兵"), summary: "李渊自晋阳起兵，于次年建立唐朝。" },
+    { start: 618, end: 689, label: "唐朝" },
+    { start: 690, end: 704, label: "武周", wiki: W("武周"), summary: "武则天称帝，改国号为周。705 年唐朝复号。" },
+    { start: 705, label: "唐朝" }
+  ],
+  // https://www.dpm.org.cn/lemmas/241721.html
+  "Khitan I": [
+    { end: 915, label: "契丹部族联盟", wiki: W("耶律阿保机"), summary: "耶律阿保机统领契丹诸部，916 年称帝建国。" },
+    { start: 916, label: "辽朝" }
+  ],
+  // https://www.dpm.org.cn/building/talk/251780.html
+  "Xixia": [
+    { end: 1037, label: "党项政权", wiki: W("李元昊"), summary: "李元昊继位统领党项，1038 年称帝建国。" },
+    { start: 1038, label: "西夏" }
+  ],
+  "Northern Song": [{ label: "北宋", wiki: W("北宋") }],
+  "Southern Song": [{ label: "南宋", wiki: W("南宋") }],
+  "Swiss Confederation - early modern period": [{ label: "旧瑞士邦联" }],
+  "Swiss Confederation - Napoleonic period": [{ label: "瑞士（邦联改组时期）", wiki: W("瑞士历史"), summary: "法国革命以后，瑞士先后经历共和国与邦联体制，直至近代联邦国家成立。" }],
+  "Swiss Confederation - modern period": [{ label: "瑞士联邦", wiki: W("瑞士"), summary: "瑞士近代联邦国家时期。" }],
+  "Republic of Korea": [{ label: "大韩民国", wiki: W("大韩民国"), summary: "1948 年成立于朝鲜半岛南部。" }]
+};

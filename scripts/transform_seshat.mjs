@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadExistingData } from "./load_existing.mjs";
 import {
+  DISPLAY_PHASES,
   EXTRA_ALIASES,
   NEW_ENTITIES,
   NAME_OVERRIDES,
@@ -45,12 +46,6 @@ const CLIO_TOLERANCE_MIN = 0.02;
 const CLIO_TOLERANCE_RATIO = 0.002;
 // Decimal places for boundary coordinates (3 = ~111 m, 4 = ~11 m).
 const CLIO_PRECISION = 2;
-// Maximum number of years a missing interval may be forward-filled from the
-// previous boundary before we leave it as a gap (handled by point fallback).
-const CLIO_FILL_MAX_GAP = 300;
-// Treat modern states that are still present at this year as continuing to now,
-// so they do not vanish at the far end of the timeline.
-const PRESENT_YEAR = 2025;
 
 function normalize(value) {
   let out = String(value).toLowerCase();
@@ -321,16 +316,23 @@ async function main() {
   for (const [cid, list] of groups) {
     slicesByCanonical.set(
       cid,
-      list.map((p) => ({
-        seshatId: p.id,
-        name: p.long_name,
-        start: p.start_year,
-        end: p.end_year,
-        lat: p.home_nga && p.home_nga.latitude ? Number(p.home_nga.latitude) : null,
-        lng: p.home_nga && p.home_nga.longitude ? Number(p.home_nga.longitude) : null,
-        region: p.home_seshat_region && p.home_seshat_region.name,
-        worldRegion: worldRegionFor(p)
-      }))
+      list.flatMap((p) => {
+        const region = p.home_seshat_region?.name;
+        const center = regionCenter(region);
+        const phases = DISPLAY_PHASES[p.long_name] || [{}];
+        return phases.map(({ start, end, ...display }) => ({
+          seshatId: p.id,
+          name: p.long_name,
+          start: Math.max(start ?? p.start_year, p.start_year),
+          end: Math.min(end ?? p.end_year, p.end_year),
+          ...(start != null || end != null ? {sourceStart: p.start_year, sourceEnd: p.end_year} : {}),
+          lat: p.home_nga?.latitude != null ? Number(p.home_nga.latitude) : center?.[0] ?? null,
+          lng: p.home_nga?.longitude != null ? Number(p.home_nga.longitude) : center?.[1] ?? null,
+          region,
+          worldRegion: worldRegionFor(p),
+          ...display
+        })).filter(slice => slice.start <= slice.end);
+      })
     );
   }
 
@@ -388,15 +390,7 @@ async function main() {
   let clioUnmatched = 0;
   let clioWorldCulture = 0;
   const clioPath = path.join(ROOT, "data", CLIO_BOUNDARY_FILE);
-  let clioExists = false;
-  try {
-    await readFile(clioPath, "utf8");
-    clioExists = true;
-  } catch {
-    clioExists = false;
-  }
-
-  if (clioExists) {
+  {
     const clio = JSON.parse(await readFile(clioPath, "utf8"));
 
     const wikipediaCidSets = new Map();
@@ -480,7 +474,7 @@ async function main() {
     });
   }
 
-  function buildBoundaries(list, startYear, endYear) {
+  function buildBoundaries(list) {
     list.sort((a, b) => a.from - b.from || a.to - b.to);
     const merged = [];
     for (const item of list) {
@@ -493,50 +487,31 @@ async function main() {
         merged.push({ from: item.from, to: item.to, rawGeom: item.rawGeom, key });
       }
     }
-    const boundaries = merged.map((item) => ({
+    return merged.map((item) => ({
       from: item.from,
       to: item.to,
       geom: simplifyGeometry(item.rawGeom)
     }));
-
-    for (let i = 1; i < boundaries.length; i += 1) {
-      const previous = boundaries[i - 1];
-      const current = boundaries[i];
-      const gap = current.from - previous.to - 1;
-      if (gap > 0 && gap <= CLIO_FILL_MAX_GAP) {
-        previous.to = current.from - 1;
-      }
-    }
-
-    if (boundaries.length) {
-      const last = boundaries[boundaries.length - 1];
-      const trailingGap = endYear - last.to;
-      if (trailingGap > 0 && trailingGap <= CLIO_FILL_MAX_GAP) {
-        last.to = endYear;
-      }
-    }
-
-    return boundaries;
   }
 
   function relationNames(records, field) {
     const map = new Map();
     for (const record of records) {
-      const current = record.polity && record.polity.name;
-      const cid = nameToCid.get(record.polity && record.polity.long_name) ||
-        (current ? nameToCid.get(current) : null) ||
-        (current ? resolveCanonicalId(record.polity) : null);
+      const source = record.polity;
+      const cid = slugToCid.get(source?.name);
       const targetName = record[field];
-      const targetCid = nameToCid.get(targetName);
+      const aliases = aliasIndex.get(normalize(targetName));
+      const targetCid = nameToCid.get(targetName) || slugToCid.get(targetName) ||
+        (aliases?.size === 1 ? aliases.values().next().value : null);
       if (!cid || !targetCid || cid === targetCid) {
         continue;
       }
-      if (!map.has(cid)) {
-        map.set(cid, new Set());
+      if (!map.has(source.id)) {
+        map.set(source.id, new Set());
       }
       const targetEntity = byId.get(targetCid);
       if (targetEntity) {
-        map.get(cid).add(targetEntity.name);
+        map.get(source.id).add(targetEntity.name);
       }
     }
     return map;
@@ -579,18 +554,17 @@ async function main() {
 
     const startYear = Math.min(...starts);
     const endYear = Math.max(...ends);
-    const effectiveEndYear = endYear >= 2000 ? PRESENT_YEAR : endYear;
-    const boundaries = buildBoundaries(
-      boundaryFeaturesByCid.get(entity.id) || [],
-      startYear,
-      effectiveEndYear
-    );
+    const boundaries = buildBoundaries(boundaryFeaturesByCid.get(entity.id) || []);
+    for (const slice of slices) {
+      slice.preceding = [...(precedingMap.get(slice.seshatId) || [])].sort();
+      slice.succeeding = [...(succeedingMap.get(slice.seshatId) || [])].sort();
+    }
     const entry = {
       id: entity.id,
       name: entity.name,
       en: entity.en,
       start: startYear,
-      end: effectiveEndYear,
+      end: endYear,
       lat: round(lat, 3),
       lng: round(lng, 3),
       rx: estimateRadius(slices, lat, "rx"),
@@ -601,8 +575,8 @@ async function main() {
       wiki: entity.wiki,
       summary: entity.summary || "",
       slices,
-      preceding: [...(precedingMap.get(entity.id) || [])].sort(),
-      succeeding: [...(succeedingMap.get(entity.id) || [])].sort()
+      preceding: [...new Set(slices.flatMap(s => s.preceding))].sort(),
+      succeeding: [...new Set(slices.flatMap(s => s.succeeding))].sort()
     };
     if (boundaries.length) {
       entry.boundaries = boundaries;

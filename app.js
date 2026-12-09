@@ -2,707 +2,414 @@
   const MIN_YEAR = -3500;
   const MAX_YEAR = 2025;
   const SPHERE_MAX_ZOOM = 3;
+  const { ordinal, yearAt, atYear } = AtlasChronology;
+  const el = id => document.getElementById(id);
 
-  let map;
-  let historyLayer;
-  let labelLayer;
+  const map = L.map("map", {
+    center: [20, 10], zoom: 2, minZoom: 1, maxZoom: 9,
+    zoomSnap: 0.25, zoomDelta: 0.5, worldCopyJump: true,
+    renderer: L.canvas({tolerance: L.Browser.touch ? 5 : 1}), attributionControl: false
+  });
+  if (typeof WORLD_LAND !== "undefined") {
+    L.geoJSON(WORLD_LAND, {
+      style: { color: "#c9d3d7", weight: 0.5, fillColor: "#f1eee6", fillOpacity: 1 },
+      interactive: false
+    }).addTo(map);
+  }
+  const historyLayer = L.layerGroup().addTo(map);
+  const labelLayer = L.layerGroup().addTo(map);
+  const detailPopup = L.popup({ autoPanPadding: [16, 24] });
+  const sizes = new Map();
+  const sizer = document.createElement("span");
+  sizer.className = "atlas-map-label";
+  sizer.style.cssText = "position:absolute;visibility:hidden;pointer-events:none";
+  map.getContainer().append(sizer);
+
   let currentYear = 1000;
-  let playing = false;
+  let renderedYear;
+  let mode;
+  let items = [];
+  let labelFrame = 0;
   let playTimer = null;
-  let labelRefreshQueued = false;
-
-  const elements = {
-    scaleBadge: document.getElementById("scaleBadge"),
-    countBadge: document.getElementById("countBadge"),
-    currentYearLabel: document.getElementById("currentYearLabel"),
-    playButton: document.getElementById("playButton"),
-    timeline: document.getElementById("timeline"),
-    timelineTrack: document.getElementById("timelineTrack"),
-    timelineThumb: document.getElementById("timelineThumb"),
-    eraBriefTitle: document.getElementById("eraBriefTitle"),
-    eraBriefText: document.getElementById("eraBriefText"),
-    eraBriefTags: document.getElementById("eraBriefTags")
-  };
-
-  function initMap() {
-    map = L.map("map", {
-      center: [20, 10],
-      zoom: 2.0,
-      minZoom: 1,
-      maxZoom: 9,
-      zoomSnap: 0.25,
-      zoomDelta: 0.5,
-      scrollWheelZoom: true,
-      worldCopyJump: true,
-      preferCanvas: true,
-      attributionControl: false
-    });
-
-    if (typeof WORLD_LAND !== "undefined") {
-      L.geoJSON(WORLD_LAND, {
-        style: {
-          color: "#c9d3d7",
-          weight: 0.5,
-          fillColor: "#f1eee6",
-          fillOpacity: 1
-        },
-        interactive: false
-      }).addTo(map);
-    }
-
-    historyLayer = L.layerGroup().addTo(map);
-    labelLayer = L.layerGroup().addTo(map);
-
-    map.on("zoomend", function () {
-      renderCurrentMap();
-    });
-
-    map.on("move", function () {
-      scheduleLabelRefresh();
-    });
-
-    map.on("moveend zoomend", function () {
-      updateStatus();
-    });
-
-  }
-
-  function ratioForYear(year) {
-    return ((year - MIN_YEAR) / (MAX_YEAR - MIN_YEAR)) * 100;
-  }
 
   function formatYear(year) {
-    if (year < 0) {
-      return "前 " + Math.abs(year) + " 年";
-    }
-    return year + " 年";
+    return (year < 0 ? "前 " + Math.abs(year) : year) + " 年";
   }
 
-  function formatRange(feature) {
-    if (feature.start === feature.end) {
-      return formatYear(feature.start);
-    }
-    return formatYear(feature.start) + " — " + formatYear(feature.end);
-  }
-
-  function scaleLabel(zoom) {
-    if (zoom < SPHERE_MAX_ZOOM) {
-      return "全球视野 · 文明圈聚合";
-    }
-    return "政权视野 · 具体文明";
-  }
-
-  function colorForYear(year) {
-    const era = TIMELINE_ERAS.find(function (item) {
-      return year >= item.start && year <= item.end;
-    });
-    return era ? era.color : "#71808b";
-  }
-
-  function colorForSphere(sphereId) {
-    const meta = SPHERE_META[sphereId];
-    return meta ? meta.color : "#6f7d9e";
+  function formatRange(record) {
+    return record.start === record.end ? formatYear(record.start)
+      : formatYear(record.start) + " — " + formatYear(record.end);
   }
 
   function escapeHtml(value) {
-    return String(value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+    return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
-  function activeEntities() {
-    return HISTORY_REGIONS.filter(function (entity) {
-      return entity.start <= currentYear && entity.end >= currentYear;
-    });
-  }
-
-  function activeBoundaries(entity) {
-    return (entity.boundaries || []).filter(function (boundary) {
-      return boundary.from <= currentYear && boundary.to >= currentYear;
-    });
-  }
-
-  function geometryToLatLngs(geometry) {
-    function convertRing(ring) {
-      return ring.map(function (point) {
-        return [point[1], point[0]];
-      });
-    }
-    if (geometry.type === "Polygon") {
-      return geometry.coordinates.map(convertRing);
-    }
-    if (geometry.type === "MultiPolygon") {
-      return geometry.coordinates.map(function (polygon) {
-        return polygon.map(convertRing);
-      });
-    }
-    return [];
-  }
-
-  function geometryToPolygonLatLngs(geometry) {
-    function convertRing(ring) {
-      return ring.map(function (point) {
-        return [point[1], point[0]];
-      });
-    }
-    if (geometry.type === "Polygon") {
-      return [geometry.coordinates.map(convertRing)];
-    }
-    if (geometry.type === "MultiPolygon") {
-      return geometry.coordinates.map(function (polygon) {
-        return polygon.map(convertRing);
-      });
-    }
-    return [];
-  }
-
-  function activeBoundaryLatLngs(entity) {
-    const latlngs = [];
-    activeBoundaries(entity).forEach(function (boundary) {
-      const polygons =
-        boundary.geom.type === "Polygon"
-          ? [boundary.geom.coordinates]
-          : boundary.geom.coordinates;
-      polygons.forEach(function (polygon) {
-        polygon.forEach(function (ring) {
-          ring.forEach(function (point) {
-            latlngs.push([point[1], point[0]]);
-          });
+  function groupBySphere(active) {
+    const groups = new Map();
+    for (const member of active) {
+      const meta = SPHERE_META[member.sphere];
+      if (!meta) continue;
+      if (!groups.has(member.sphere)) {
+        groups.set(member.sphere, {
+          id: member.sphere, sphere: member.sphere, name: meta.name, wiki: meta.wiki,
+          summary: meta.summary, members: [], polygons: [], points: []
         });
+      }
+      const group = groups.get(member.sphere);
+      group.members.push(member);
+      group.polygons.push(...member.polygons);
+      group.points.push(...member.points);
+    }
+    return [...groups.values()];
+  }
+
+  function entityDetails(item) {
+    const { entity, periods } = item;
+    const ranges = [...new Set(periods.filter(p => (p.label || entity.name) === item.name).map(formatRange))];
+    const otherNames = [...new Set(periods.map(p => p.label || entity.name).filter(name => name !== item.name))];
+    const records = entity.slices ? periods.map(p => escapeHtml(p.name) + " · " +
+      escapeHtml(formatRange({start: p.sourceStart ?? p.start, end: p.sourceEnd ?? p.end}))) : [];
+    const relations = ["preceding", "succeeding"].map((key, i) => {
+      const names = [...new Set(periods.flatMap(p => p[key] ?? entity[key] ?? []))];
+      return names.length ? '<div class="relation"><strong>' + ["前身", "后继"][i] + '</strong> ' +
+        escapeHtml(names.join("、")) + "</div>" : "";
+    }).join("");
+    return "<h3>" + escapeHtml(item.name) + '</h3><div class="date">资料时段 · ' +
+      escapeHtml(ranges.join(" / ")) + "</div><p>" + escapeHtml(item.summary) + "</p>" +
+      '<div class="map-record">' + formatYear(currentYear) + " · " +
+      (item.polygons.length ? "本年有疆界记录" : "位置示意，本年缺少疆界记录") + "</div>" +
+      (otherNames.length ? '<div class="relation">同年另见 ' + escapeHtml(otherNames.join("、")) + "</div>" : "") +
+      relations + (records.length ? "<details><summary>查看当年数据记录</summary><div>" +
+      records.join("<br>") + "</div></details>" : "") +
+      '<a href="' + escapeHtml(item.wiki) + '" target="_blank" rel="noreferrer">在维基百科中阅读 ↗</a>';
+  }
+
+  function focusMember(member) {
+    const anchor = AtlasLabels.candidates(member)[0];
+    map.closePopup(detailPopup);
+    if (anchor) {
+      map.setView(anchor, Math.max(map.getZoom(), 4.5), { animate: false });
+    } else {
+      map.setZoom(Math.max(map.getZoom(), SPHERE_MAX_ZOOM), { animate: false });
+    }
+    openItem(member, anchor || map.getCenter());
+  }
+
+  function popupContent(item) {
+    const node = document.createElement("div");
+    node.className = "feature-popup";
+    if (!item.members) {
+      node.innerHTML = entityDetails(item);
+      return node;
+    }
+    node.innerHTML = "<h3>" + escapeHtml(item.name) + "</h3><p>" + escapeHtml(item.summary) +
+      '</p><div class="date">' + formatYear(currentYear) + " · 收录 " + item.members.length +
+      ' 个条目</div><div class="member-list"></div><a href="' + escapeHtml(item.wiki) +
+      '" target="_blank" rel="noreferrer">在维基百科中阅读 ↗</a>';
+    const list = node.querySelector(".member-list");
+    for (const member of [...item.members].sort((a, b) => a.name.localeCompare(b.name, "zh-CN"))) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = member.name;
+      button.addEventListener("click", event => {
+        event.stopPropagation();
+        focusMember(member);
       });
+      list.append(button);
+    }
+    return node;
+  }
+
+  function openItem(item, where) {
+    // This popup belongs to the map, so replacing labels after a pan keeps it open.
+    L.setOptions(detailPopup, {
+      maxWidth: Math.min(310, map.getSize().x - 48),
+      maxHeight: Math.max(120, Math.min(380, map.getSize().y - 88))
     });
-    return latlngs;
+    detailPopup.setLatLng(where).setContent(popupContent(item)).openOn(map);
   }
 
-  function geometryToClippingMulti(geometry) {
-    if (geometry.type === "Polygon") {
-      return [geometry.coordinates];
+  function bindShape(layer, item) {
+    layer.on("click", event => {
+      layer.closeTooltip();
+      openItem(item, event.latlng);
+    });
+    if (window.matchMedia("(hover: hover)").matches) {
+      layer.bindTooltip(escapeHtml(item.name), { sticky: true, direction: "top" });
     }
-    if (geometry.type === "MultiPolygon") {
-      return geometry.coordinates;
-    }
-    return [];
+    layer.addTo(historyLayer);
   }
 
-  function unionBoundaryLatLngs(geometries) {
-    const multis = geometries
-      .map(geometryToClippingMulti)
-      .filter(function (multi) {
-        return multi && multi.length;
-      });
-
-    if (!multis.length) {
-      return [];
+  function groupPolygons(polygons) {
+    if (polygons.length < 2 || typeof polygonClipping === "undefined") return polygons;
+    let vertices = 0;
+    for (const polygon of polygons) {
+      for (const ring of polygon) vertices += ring.length;
+      if (vertices > 50000) return polygons;
     }
-    if (multis.length === 1) {
-      return multis[0].map(function (polygon) {
-        return polygon.map(function (ring) {
-          return ring.map(function (point) {
-            return [point[1], point[0]];
-          });
-        });
-      });
-    }
-
-    let unioned;
     try {
-      unioned = polygonClipping.union.apply(null, multis);
-    } catch (error) {
-      return [];
+      return polygonClipping.union(...polygons);
+    } catch {
+      return polygons;
     }
-
-    return unioned.map(function (polygon) {
-      return polygon.map(function (ring) {
-        return ring.map(function (point) {
-          return [point[1], point[0]];
-        });
-      });
-    });
   }
 
-  function boundaryPointCount(geometries) {
-    let count = 0;
-    geometries.forEach(function (geometry) {
-      const polygons =
-        geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
-      polygons.forEach(function (polygon) {
-        polygon.forEach(function (ring) {
-          count += ring.length;
-        });
-      });
-    });
-    return count;
-  }
-
-  function visibleLabelPoint(latlngs) {
-    const polygonBounds = L.latLngBounds(latlngs);
-    const mapBounds = map.getBounds();
-    if (!mapBounds.intersects(polygonBounds)) {
-      return null;
+  function drawShapes() {
+    const ordered = [...items].sort((a, b) => AtlasLabels.footprint(b) - AtlasLabels.footprint(a));
+    for (const item of ordered) {
+      const polygons = item.members ? groupPolygons(item.polygons) : item.polygons;
+      if (!polygons.length) continue;
+      const color = SPHERE_META[item.sphere]?.color || "#6f7d9e";
+      const style = {color, weight: item.members ? 0.9 : 1.2, opacity: 0.8,
+        fillColor: color, fillOpacity: item.members ? 0.42 : 0.34, fillRule: "nonzero"};
+      const layer = L.polygon(L.GeoJSON.coordsToLatLngs(polygons, 2), style);
+      layer.on("mouseover", () => layer.setStyle({ fillOpacity: 0.54, weight: 2 }));
+      layer.on("mouseout", () => layer.setStyle(style));
+      bindShape(layer, item);
     }
-
-    const north = Math.min(mapBounds.getNorth(), polygonBounds.getNorth());
-    const south = Math.max(mapBounds.getSouth(), polygonBounds.getSouth());
-    const west = Math.max(mapBounds.getWest(), polygonBounds.getWest());
-    const east = Math.min(mapBounds.getEast(), polygonBounds.getEast());
-
-    if (south > north || west > east) {
-      return null;
-    }
-
-    return L.latLngBounds([south, west], [north, east]).getCenter();
-  }
-
-  function clampToMapPadding(latlng, padX, padY) {
-    const size = map.getSize();
-    const point = map.latLngToContainerPoint(latlng);
-    const x = Math.max(padX, Math.min(size.x - padX, point.x));
-    const y = Math.max(padY, Math.min(size.y - padY, point.y));
-    return map.containerPointToLatLng(L.point(x, y));
-  }
-
-  function addMapLabel(latlng, text, className) {
-    if (!latlng) {
-      return;
-    }
-
-    const isGroup = className === "map-label-group";
-    const safeLatLng = clampToMapPadding(
-      latlng,
-      isGroup ? 130 : 80,
-      isGroup ? 30 : 22
-    );
-
-    const icon = L.divIcon({
-      className: "map-label-wrapper",
-      html: '<span class="' + className + '">' + escapeHtml(text) + "</span>",
-      iconSize: [0, 0],
-      iconAnchor: [0, 0]
-    });
-
-    L.marker(safeLatLng, {
-      icon: icon,
-      interactive: false,
-      keyboard: false,
-      zIndexOffset: 800
-    }).addTo(labelLayer);
-  }
-
-  function groupPopup(meta, members, levelLabel) {
-    const memberLinks = members
-      .map(function (member) {
-        return '<a href="' + escapeHtml(member.wiki) + '" target="_blank" rel="noreferrer">' + escapeHtml(member.name) + "</a>";
-      })
-      .join("、");
-
-    return (
-      '<div class="feature-popup">' +
-      "<h3>" +
-      '<a href="' + escapeHtml(meta.wiki) + '" target="_blank" rel="noreferrer">' + escapeHtml(meta.name) + "</a>" +
-      "</h3>" +
-      '<div class="date">' + escapeHtml(meta.en || "") + " · " + escapeHtml(levelLabel) + "</div>" +
-      "<p>" + escapeHtml(meta.summary || "") + "</p>" +
-      '<div class="member-list"><strong>当前包含：</strong>' + memberLinks + "</div>" +
-      "</div>"
-    );
-  }
-
-  function entityPopup(entity) {
-    const subPeriods =
-      entity.slices && entity.slices.length > 1
-        ? '<div class="sub-periods">' +
-          entity.slices
-            .map(function (slice) {
-              return escapeHtml(slice.name) + " " + escapeHtml(formatRange(slice));
-            })
-            .join(" · ") +
-          "</div>"
-        : "";
-
-    const relations =
-      (entity.preceding && entity.preceding.length ? '<div class="relation"><strong>前身：</strong>' + escapeHtml(entity.preceding.join("、")) + "</div>" : "") +
-      (entity.succeeding && entity.succeeding.length ? '<div class="relation"><strong>后继：</strong>' + escapeHtml(entity.succeeding.join("、")) + "</div>" : "");
-
-    return (
-      '<div class="feature-popup">' +
-      "<h3>" + escapeHtml(entity.name) + "</h3>" +
-      '<div class="date">' + escapeHtml(entity.en || "") + " · " + escapeHtml(formatRange(entity)) + "</div>" +
-      "<p>" + escapeHtml(entity.summary || "") + "</p>" +
-      subPeriods +
-      relations +
-      '<a href="' + escapeHtml(entity.wiki) + '" target="_blank" rel="noreferrer">在维基百科中阅读 →</a>' +
-      "</div>"
-    );
-  }
-
-  function renderGroupedEntities(active, groupKey, metaMap, levelLabel) {
-    const groups = {};
-    active.forEach(function (entity) {
-      const key = entity[groupKey];
-      if (!groups[key]) {
-        groups[key] = [];
+    for (const item of ordered) {
+      const color = SPHERE_META[item.sphere]?.color || "#6f7d9e";
+      for (const point of item.points) {
+        bindShape(L.circleMarker(point, {radius: 5, color: "#fff", weight: 1.2,
+          fillColor: color, fillOpacity: 0.94}), item);
       }
-      groups[key].push(entity);
-    });
-
-    Object.keys(groups).forEach(function (groupId) {
-      const meta = metaMap[groupId];
-      const members = groups[groupId];
-      if (!meta || !members.length) {
-        return;
-      }
-
-      const color = colorForSphere(members[0].sphere);
-      const groupLayer = L.layerGroup();
-      const boundaryGeometries = [];
-      const pointPositions = [];
-
-      members.forEach(function (entity) {
-        const boundaries = activeBoundaries(entity);
-        if (boundaries.length) {
-          boundaries.forEach(function (boundary) {
-            boundaryGeometries.push(boundary.geom);
-          });
-        } else {
-          pointPositions.push([entity.lat, entity.lng]);
-        }
-      });
-
-      if (boundaryGeometries.length) {
-        let mergedLatLngs = [];
-        if (typeof polygonClipping !== "undefined" && boundaryPointCount(boundaryGeometries) <= 50000) {
-          mergedLatLngs = unionBoundaryLatLngs(boundaryGeometries);
-        }
-        if (!mergedLatLngs.length) {
-          mergedLatLngs = boundaryGeometries.flatMap(function (geometry) {
-            return geometryToPolygonLatLngs(geometry);
-          });
-        }
-
-        const merged = L.polygon(mergedLatLngs, {
-          color: color,
-          weight: 0.8,
-          opacity: 0.5,
-          fillColor: color,
-          fillOpacity: 0.42,
-          fillRule: "nonzero",
-          smoothFactor: 1.5
-        });
-        merged.on("mouseover", function () {
-          merged.setStyle({ fillOpacity: 0.58 });
-        });
-        merged.on("mouseout", function () {
-          merged.setStyle({ fillOpacity: 0.42 });
-        });
-        merged.addTo(groupLayer);
-      }
-
-      pointPositions.forEach(function (latlng) {
-        L.circleMarker(latlng, {
-          radius: 4,
-          color: "#ffffff",
-          weight: 1,
-          fillColor: color,
-          fillOpacity: 0.9
-        }).addTo(groupLayer);
-      });
-
-      groupLayer.bindPopup(groupPopup(meta, members, levelLabel));
-      groupLayer.addTo(historyLayer);
-    });
-  }
-
-  function renderEntities(active) {
-    active.forEach(function (entity) {
-      const color = colorForSphere(entity.sphere);
-      const boundaries = activeBoundaries(entity);
-
-      if (boundaries.length) {
-        boundaries.forEach(function (boundary) {
-          const latlngs = geometryToLatLngs(boundary.geom);
-          const polygon = L.polygon(latlngs, {
-            color: color,
-            weight: 1.1,
-            opacity: 0.78,
-            fillColor: color,
-            fillOpacity: 0.34,
-            smoothFactor: 1
-          });
-          polygon.bindPopup(entityPopup(entity));
-          polygon.on("mouseover", function () {
-            polygon.setStyle({ fillOpacity: 0.48, weight: 2 });
-          });
-          polygon.on("mouseout", function () {
-            polygon.setStyle({ fillOpacity: 0.34, weight: 1.1 });
-          });
-          polygon.addTo(historyLayer);
-        });
-        return;
-      }
-
-      const marker = L.circleMarker([entity.lat, entity.lng], {
-        radius: 5,
-        color: "#ffffff",
-        weight: 1,
-        fillColor: color,
-        fillOpacity: 0.92
-      });
-      marker.bindPopup(entityPopup(entity));
-      marker.on("mouseover", function () {
-        marker.setStyle({ radius: 7 });
-      });
-      marker.on("mouseout", function () {
-        marker.setStyle({ radius: 5 });
-      });
-      marker.addTo(historyLayer);
-    });
-  }
-
-  function getMapMode(zoom) {
-    if (zoom < SPHERE_MAX_ZOOM) {
-      return "sphere";
-    }
-    return "entity";
-  }
-
-  function renderGroupedLabels(active, groupKey, metaMap) {
-    const groups = {};
-    active.forEach(function (entity) {
-      const key = entity[groupKey];
-      if (!groups[key]) {
-        groups[key] = [];
-      }
-      groups[key].push(entity);
-    });
-
-    Object.keys(groups).forEach(function (groupId) {
-      const meta = metaMap[groupId];
-      const members = groups[groupId];
-      if (!meta || !members.length) {
-        return;
-      }
-
-      const labelLatlngs = members.flatMap(function (entity) {
-        const boundaryLatlngs = activeBoundaryLatLngs(entity);
-        return boundaryLatlngs.length ? boundaryLatlngs : [[entity.lat, entity.lng]];
-      });
-      addMapLabel(
-        visibleLabelPoint(labelLatlngs),
-        meta.name,
-        groupKey === "sphere" ? "map-label-group" : "map-label-region"
-      );
-    });
-  }
-
-  function renderEntityLabels(active) {
-    const zoom = map.getZoom();
-    active.forEach(function (entity) {
-      const showLabel = zoom >= 8 || (entity.rx + entity.ry) >= 20;
-      if (!showLabel) {
-        return;
-      }
-
-      const boundaryLatlngs = activeBoundaryLatLngs(entity);
-      const points = boundaryLatlngs.length
-        ? boundaryLatlngs
-        : [[entity.lat, entity.lng]];
-      addMapLabel(visibleLabelPoint(points), entity.name, "map-label-entity");
-    });
-  }
-
-  function renderLabels(active, mode) {
-    labelLayer.clearLayers();
-    if (mode === "sphere") {
-      renderGroupedLabels(active, "sphere", SPHERE_META);
-    } else {
-      renderEntityLabels(active);
     }
   }
 
-  function renderCurrentMap() {
-    if (!map) {
-      return;
+  function labelSize(name, className) {
+    const key = className + name;
+    if (!sizes.has(key)) {
+      sizer.className = className;
+      sizer.textContent = name;
+      const rect = sizer.getBoundingClientRect();
+      sizes.set(key, {w: Math.ceil(rect.width), h: Math.ceil(rect.height)});
     }
+    return sizes.get(key);
+  }
 
-    historyLayer.clearLayers();
-    labelLayer.clearLayers();
-    const active = activeEntities();
-    const zoom = map.getZoom();
-    const mode = getMapMode(zoom);
-    let count = 0;
-    let unit = "个政权";
-
-    if (mode === "sphere") {
-      renderGroupedEntities(active, "sphere", SPHERE_META, "文明圈");
-      count = new Set(active.map(function (entity) { return entity.sphere; })).size;
-      unit = "个文明圈";
-    } else {
-      renderEntities(active);
-      count = active.length;
-    }
-
-    renderLabels(active, mode);
-    elements.countBadge.textContent = count + " " + unit;
-    updateStatus();
-    updateEraBrief();
+  function addLabel(entry, anchor) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = entry.className;
+    button.textContent = entry.name;
+    button.setAttribute("aria-label", "查看" + entry.item.name);
+    L.DomEvent.disableClickPropagation(button);
+    button.addEventListener("click", event => {
+      event.stopPropagation();
+      openItem(entry.item, anchor);
+      if (event.detail === 0) {
+        detailPopup.getElement().querySelector("button, .leaflet-popup-close-button")?.focus({preventScroll:true});
+      }
+    });
+    const marker = L.marker(anchor, {
+      icon: L.divIcon({className: "map-label-wrapper", html: button,
+        iconSize: [entry.w, entry.h], iconAnchor: [entry.w / 2, entry.h / 2]}),
+      interactive: false, keyboard: false, zIndexOffset: 800
+    });
+    marker.addTo(labelLayer);
   }
 
   function refreshLabels() {
-    if (!map) {
-      return;
+    labelFrame = 0;
+    labelLayer.clearLayers();
+    const size = map.getSize();
+    const entries = [];
+    for (const item of items) {
+      const name = item.members ? item.name.split(" · ")[0] : item.name;
+      const className = "atlas-map-label " + (item.members ? "map-label-group" : "map-label-entity");
+      const {w, h} = labelSize(name, className);
+      if (w + 8 >= size.x || h + 8 >= size.y) continue;
+      const marginX = w / 2 + 3, marginY = h / 2 + 3;
+      const nw = map.containerPointToLatLng([marginX, marginY]);
+      const se = map.containerPointToLatLng([size.x - marginX, size.y - marginY]);
+      const anchors = AtlasLabels.candidates(item, {west:nw.lng, east:se.lng, north:nw.lat, south:se.lat});
+      if (anchors.length) entries.push({item, name, className, w, h, anchors});
     }
-    const active = activeEntities();
-    renderLabels(active, getMapMode(map.getZoom()));
-  }
-
-  function scheduleLabelRefresh() {
-    if (labelRefreshQueued) {
-      return;
-    }
-    labelRefreshQueued = true;
-    const frame = window.requestAnimationFrame || L.Util.requestAnimFrame;
-    frame(function () {
-      labelRefreshQueued = false;
-      refreshLabels();
+    entries.sort((a, b) => Number(a.item.id.startsWith("fb-")) - Number(b.item.id.startsWith("fb-")) ||
+      b.anchors[0].score - a.anchors[0].score || a.item.id.localeCompare(b.item.id));
+    const mapRect = map.getContainer().getBoundingClientRect();
+    const occupied = Array.from(document.querySelectorAll("#map .leaflet-control, .map-legend"), node => {
+      const r = node.getBoundingClientRect();
+      return {left:r.left - mapRect.left, right:r.right - mapRect.left, top:r.top - mapRect.top, bottom:r.bottom - mapRect.top};
     });
-  }
-
-  function updateStatus() {
-    if (!map) {
-      return;
-    }
-    elements.scaleBadge.textContent = scaleLabel(map.getZoom());
-  }
-
-  function renderTimeline() {
-    const eraHtml = TIMELINE_ERAS.map(function (era) {
-      const top = ratioForYear(era.start);
-      const height = ratioForYear(era.end) - top;
-      return (
-        '<div class="era-band" style="top:' + top + "%;height:" + height + "%;background:" + era.color + '" title="' + escapeHtml(era.label) + '"></div>'
-      );
-    }).join("");
-
-    const eventHtml = TIMELINE_EVENTS.map(function (event) {
-      const top = ratioForYear(event.year);
-      const visualTop = Math.max(1.5, Math.min(98.5, top));
-      return (
-        '<button type="button" class="timeline-dot" data-year="' + event.year + '" title="' + escapeHtml(event.title) + " · " + escapeHtml(formatYear(event.year)) + '" style="top:' + visualTop + "%;background:" + colorForYear(event.year) + '"></button>'
-      );
-    }).join("");
-
-    elements.timelineTrack.innerHTML = eraHtml + eventHtml;
-  }
-
-  function updateYearUI() {
-    elements.currentYearLabel.textContent = formatYear(currentYear);
-    elements.timelineThumb.style.top = ratioForYear(currentYear) + "%";
-    updateEraBrief();
-  }
-
-  function updateEraBrief() {
-    const note = ERA_NOTES.find(function (item) {
-      return currentYear >= item.start && currentYear <= item.end;
-    }) || ERA_NOTES[0];
-
-    let scope = "全球文明圈视野";
-    if (map) {
-      const mode = getMapMode(map.getZoom());
-      if (mode === "entity") {
-        scope = "政权与帝国视野";
+    for (const entry of entries) {
+      for (const anchor of entry.anchors) {
+        const p = map.latLngToContainerPoint(anchor);
+        const halfW = entry.w / 2 + 3, halfH = entry.h / 2 + 2;
+        const rect = {left:p.x-halfW, right:p.x+halfW, top:p.y-halfH, bottom:p.y+halfH};
+        if (occupied.some(r => rect.left < r.right && rect.right > r.left &&
+            rect.top < r.bottom && rect.bottom > r.top)) continue;
+        occupied.push(rect);
+        addLabel(entry, anchor);
+        break;
       }
     }
-
-    elements.eraBriefTitle.textContent = note.title;
-    elements.eraBriefText.textContent = scope + "。" + note.text;
-    elements.eraBriefTags.innerHTML = note.tags
-      .map(function (tag) {
-        return "<span>" + escapeHtml(tag) + "</span>";
-      })
-      .join("");
   }
 
-  function setYearFromPointer(event) {
-    const rect = elements.timeline.getBoundingClientRect();
-    const ratio = (event.clientY - rect.top) / rect.height;
-    const clamped = Math.max(0, Math.min(1, ratio));
-    currentYear = Math.round(MIN_YEAR + clamped * (MAX_YEAR - MIN_YEAR));
-    updateYearUI();
-    renderCurrentMap();
+  function queueLabels() {
+    if (!labelFrame) labelFrame = requestAnimationFrame(refreshLabels);
+  }
+
+  function renderMap() {
+    const nextMode = map.getZoom() < SPHERE_MAX_ZOOM ? "sphere" : "entity";
+    if (renderedYear !== currentYear || mode !== nextMode) {
+      if (renderedYear !== currentYear) map.closePopup();
+      mode = nextMode;
+      renderedYear = currentYear;
+      const active = HISTORY_REGIONS.map(e => atYear(e, currentYear)).filter(Boolean);
+      items = mode === "sphere" ? groupBySphere(active) : active;
+      historyLayer.clearLayers();
+      drawShapes();
+      el("countBadge").textContent = mode === "sphere" ? items.length + " 个文明圈" : "当年收录 " + items.length + " 个条目";
+      el("scaleBadge").textContent = mode === "sphere" ? "全球视野 · 文明圈" : "政权与文化";
+    }
+    queueLabels();
+  }
+
+  const first = ordinal(MIN_YEAR), last = ordinal(MAX_YEAR);
+  const ratioForYear = year => (ordinal(year) - first) / (last - first);
+  const timeline = el("timeline"), track = el("timelineTrack"), slider = el("timeSlider");
+
+  function updateYear() {
+    const text = formatYear(currentYear);
+    el("currentYearLabel").textContent = text;
+    el("yearInput").value = currentYear;
+    slider.setAttribute("aria-valuenow", currentYear);
+    slider.setAttribute("aria-valuetext", text);
+    el("timelineThumb").style.top = ratioForYear(currentYear) * 100 + "%";
+    el("eventSelect").value = TIMELINE_EVENTS.some(e => e.year === currentYear) ? String(currentYear) : "";
+    const note = ERA_NOTES.find(n => n.start <= currentYear && currentYear <= n.end) || ERA_NOTES[0];
+    el("eraBriefTitle").textContent = note.title;
+    el("eraBriefText").textContent = note.text;
+    el("eraBriefTags").innerHTML = note.tags.map(t => "<span>" + escapeHtml(t) + "</span>").join("");
+    renderMap();
+  }
+
+  function setYear(year) {
+    year = Math.max(MIN_YEAR, Math.min(MAX_YEAR, year));
+    if (!Number.isInteger(year) || year === 0 || currentYear === year) return;
+    currentYear = year;
+    updateYear();
+  }
+
+  function markEvents() {
+    const height = timeline.clientHeight;
+    const dots = Array.from(track.querySelectorAll(".timeline-dot"));
+    // Reserve space for the beginning, the last event and two useful intermediate landmarks.
+    const priority = new Set([MIN_YEAR, -221, 1206, 1945]);
+    dots.sort((a, b) => Number(priority.has(+b.dataset.year)) - Number(priority.has(+a.dataset.year)));
+    const occupied = [];
+    for (const dot of dots) {
+      const y = ratioForYear(+dot.dataset.year) * height;
+      const caption = dot.querySelector(".event-caption");
+      caption.hidden = occupied.some(other => Math.abs(other - y) < 32);
+      if (!caption.hidden) occupied.push(y);
+    }
+  }
+
+  function buildTimeline() {
+    for (const era of TIMELINE_ERAS) {
+      const band = document.createElement("div");
+      band.className = "era-band";
+      band.style.top = ratioForYear(era.start) * 100 + "%";
+      band.style.height = (ratioForYear(era.end) - ratioForYear(era.start)) * 100 + "%";
+      band.style.background = era.color;
+      track.append(band);
+    }
+    for (const event of TIMELINE_EVENTS) {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "timeline-dot";
+      dot.dataset.year = event.year;
+      dot.title = formatYear(event.year) + " · " + event.title;
+      dot.setAttribute("aria-label", dot.title);
+      dot.style.top = ratioForYear(event.year) * 100 + "%";
+      const era = TIMELINE_ERAS.find(e => e.start <= event.year && event.year <= e.end);
+      dot.style.backgroundColor = era?.color || "#71808b";
+      dot.innerHTML = '<span class="event-caption"><b>' + formatYear(event.year) + "</b>" + escapeHtml(event.title) + "</span>";
+      dot.addEventListener("click", () => setYear(event.year));
+      track.append(dot);
+      el("eventSelect").add(new Option(dot.title, String(event.year)));
+    }
+    el("eventSelect").addEventListener("change", event => setYear(Number(event.target.value)));
+    markEvents();
+    new ResizeObserver(markEvents).observe(timeline);
+  }
+
+  function yearFromPointer(event) {
+    const rect = timeline.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+    setYear(yearAt(Math.round(first + ratio * (last - first))));
   }
 
   function bindTimeline() {
-    let dragging = false;
-
-    elements.timeline.addEventListener("pointerdown", function (event) {
-      dragging = true;
-      elements.timeline.setPointerCapture(event.pointerId);
-      setYearFromPointer(event);
+    timeline.addEventListener("pointerdown", event => {
+      if (event.button !== 0 || event.target.closest("button")) return;
+      slider.focus({preventScroll:true});
+      timeline.setPointerCapture(event.pointerId);
+      yearFromPointer(event);
     });
-
-    elements.timeline.addEventListener("pointermove", function (event) {
-      if (dragging) {
-        setYearFromPointer(event);
+    timeline.addEventListener("pointermove", event => {
+      if (timeline.hasPointerCapture(event.pointerId)) yearFromPointer(event);
+    });
+    slider.addEventListener("keydown", event => {
+      const steps = {ArrowUp:-1, ArrowDown:1, PageUp:-100, PageDown:100};
+      if (event.key === "Home") setYear(MIN_YEAR);
+      else if (event.key === "End") setYear(MAX_YEAR);
+      else if (Object.hasOwn(steps, event.key)) setYear(yearAt(ordinal(currentYear) + steps[event.key]));
+      else return;
+      event.preventDefault();
+    });
+    const form = el("yearForm"), input = el("yearInput"), yearButton = el("currentYearLabel");
+    function toggleForm(open) {
+      form.hidden = !open;
+      yearButton.setAttribute("aria-expanded", String(open));
+      input.value = currentYear;
+      input.setCustomValidity("");
+      if (open) {
+        if (playTimer !== null) el("playButton").click();
+        input.focus();
+        input.select();
       }
-    });
-
-    elements.timeline.addEventListener("pointerup", function () {
-      dragging = false;
-    });
-
-    elements.timeline.addEventListener("pointercancel", function () {
-      dragging = false;
-    });
-
-    elements.timelineTrack.addEventListener("click", function (event) {
-      const dot = event.target.closest(".timeline-dot");
-      if (dot && dot.dataset.year) {
-        currentYear = Number(dot.dataset.year);
-        updateYearUI();
-        renderCurrentMap();
+      else yearButton.focus({preventScroll:true});
+    }
+    yearButton.addEventListener("click", () => toggleForm(form.hidden));
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (input.valueAsNumber === 0) {
+        input.setCustomValidity("公元前 1 年之后是公元 1 年。");
+        input.reportValidity();
+        return;
       }
+      setYear(input.valueAsNumber);
+      toggleForm(false);
     });
-
-    elements.timeline.addEventListener("keydown", function (event) {
-      if (event.key === "ArrowUp" || event.key === "ArrowDown") {
-        event.preventDefault();
-        const direction = event.key === "ArrowUp" ? -1 : 1;
-        currentYear = Math.max(MIN_YEAR, Math.min(MAX_YEAR, currentYear + direction * 100));
-        updateYearUI();
-        renderCurrentMap();
-      }
-    });
+    input.addEventListener("input", () => input.setCustomValidity(""));
+    form.addEventListener("keydown", e => { if (e.key === "Escape") toggleForm(false); });
   }
 
-  function bindPlayback() {
-    elements.playButton.addEventListener("click", function () {
-      playing = !playing;
-      elements.playButton.textContent = playing ? "❚❚" : "▶";
-      elements.playButton.setAttribute("aria-label", playing ? "暂停时间流动" : "播放时间流动");
+  el("playButton").addEventListener("click", () => {
+    if (playTimer === null) {
+      playTimer = setInterval(() => {
+        setYear(currentYear >= MAX_YEAR ? MIN_YEAR : yearAt(Math.min(last, ordinal(currentYear) + 25)));
+      }, 480);
+    } else {
+      clearInterval(playTimer);
+      playTimer = null;
+    }
+    const playing = playTimer !== null;
+    el("playButton").textContent = playing ? "❚❚" : "▶";
+    el("playButton").setAttribute("aria-label", playing ? "暂停时间流动" : "播放时间流动");
+    el("playButton").title = el("playButton").getAttribute("aria-label");
+  });
 
-      if (playing) {
-        playTimer = window.setInterval(function () {
-          currentYear = currentYear >= MAX_YEAR ? MIN_YEAR : currentYear + 25;
-          updateYearUI();
-          renderCurrentMap();
-        }, 480);
-      } else {
-        window.clearInterval(playTimer);
-        playTimer = null;
-      }
-    });
-  }
-
-  function init() {
-    initMap();
-    renderTimeline();
-    updateYearUI();
-    renderCurrentMap();
-    bindTimeline();
-    bindPlayback();
-  }
-
-  init();
+  map.on("zoomend", renderMap);
+  map.on("moveend", queueLabels);
+  map.on("resize", () => { sizes.clear(); queueLabels(); });
+  document.fonts?.ready.then(() => { sizes.clear(); queueLabels(); });
+  buildTimeline();
+  bindTimeline();
+  updateYear();
 })();

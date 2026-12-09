@@ -72,6 +72,7 @@ a {
 }
 
 .status-bar {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -103,7 +104,7 @@ a {
   color: var(--muted);
   font-size: 11px;
   letter-spacing: 0.02em;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .main-area {
@@ -152,16 +153,16 @@ a {
   border-radius: 50%;
 }
 
-.legend-swatch.level-one {
-  background: #8f6f4f;
+.map-legend .legend-area {
+  width: 14px;
+  height: 10px;
+  background: #b2b7ab;
+  border: 1px solid #75806f;
+  border-radius: 2px;
 }
 
-.legend-swatch.level-two {
-  background: #6f7d9e;
-}
-
-.legend-swatch.level-three {
-  background: #b87957;
+.legend-location {
+  background: #75806f;
 }
 
 .timeline-panel {
@@ -193,12 +194,47 @@ a {
 }
 
 .timeline-year {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
   margin-top: 4px;
   font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
   font-size: 26px;
   font-weight: 600;
   line-height: 1;
 }
+
+.timeline-year::after {
+  content: "⌄";
+  margin-left: 7px;
+  color: var(--muted);
+  font: 14px sans-serif;
+  vertical-align: middle;
+}
+
+.year-form:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.year-form input, .year-form button, #eventSelect {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.year-form input { width: 80px; }
+#eventSelect { width: 100%; font-size: 12px; }
 
 .icon-button {
   width: 38px;
@@ -223,12 +259,11 @@ a {
   min-height: 0;
   display: flex;
   gap: 14px;
-  margin: 16px 0;
+  margin: 22px 0;
 }
 
 .era-brief {
-  width: 210px;
-  flex: 0 0 210px;
+  flex: 1 1 50%;
   min-height: 0;
   overflow: auto;
   padding-right: 8px;
@@ -274,8 +309,8 @@ a {
 
 .timeline-rail {
   position: relative;
-  flex: 1;
-  min-width: 82px;
+  flex: 1 1 50%;
+  min-width: 0;
 }
 
 .timeline {
@@ -289,14 +324,14 @@ a {
 
 .timeline-track {
   position: absolute;
-  inset: 0 8px;
+  inset: 0;
   overflow: visible;
 }
 
 .timeline-track::before {
   content: "";
   position: absolute;
-  left: 50%;
+  left: 10px;
   top: 0;
   bottom: 0;
   width: 1px;
@@ -305,7 +340,7 @@ a {
 
 .era-band {
   position: absolute;
-  left: calc(50% - 2px);
+  left: 8px;
   width: 4px;
   border-radius: 0;
   opacity: 0.42;
@@ -315,9 +350,9 @@ a {
 .timeline-dot {
   appearance: none;
   position: absolute;
-  left: 50%;
-  width: 12px;
-  height: 12px;
+  left: 10px;
+  width: 9px;
+  height: 9px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -328,14 +363,27 @@ a {
 }
 
 .timeline-dot:hover {
-  transform: translate(-50%, -50%) scale(1.4);
   box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--gold);
 }
 
+.event-caption {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  text-align: left;
+  color: #5d584f;
+  font: 11px/1.35 "SimSun", serif;
+}
+.event-caption b { display: block; color: var(--ink); font-weight: 600; }
+.timeline-slider { position: absolute; inset: 0; pointer-events: none; }
+.timeline-slider:focus-visible { outline: 1px dotted #786e5b; }
+
 .timeline-thumb {
   position: absolute;
-  right: 8px;
-  left: 8px;
+  width: 20px;
+  left: 0;
   height: 2px;
   background: var(--ink);
   transform: translateY(-50%);
@@ -461,18 +509,24 @@ a {
   border: 0;
 }
 
-.map-label-wrapper span {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform: translate(-50%, -50%);
+.atlas-map-label {
+  display: inline-block;
+  appearance: none;
+  padding: 2px 3px;
+  margin: 0;
+  border: 0;
+  background: transparent;
   white-space: nowrap;
   color: #3a352e;
   font-family: "Palatino Linotype", "Book Antiqua", "STSong", "SimSun", "Noto Serif SC", serif;
   font-weight: 600;
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95);
-  pointer-events: none;
+  line-height: 1.3;
+  text-shadow: -1px 0 2px #fff, 1px 0 2px #fff, 0 1px 2px #fff, 0 -1px 2px #fff;
+  pointer-events: auto;
+  cursor: pointer;
 }
+
+.atlas-map-label:hover, .atlas-map-label:focus-visible { text-decoration: underline; }
 
 .map-label-group {
   font-size: 14px;
@@ -485,7 +539,7 @@ a {
 }
 
 .map-label-entity {
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.02em;
 }
 
@@ -533,14 +587,31 @@ a {
 
 .feature-popup .member-list {
   margin: 8px 0 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 7px;
   color: #5f5a50;
   font-size: 12px;
   line-height: 1.8;
 }
 
-.feature-popup .member-list a {
-  margin-right: 2px;
+.member-list button {
+  font: inherit;
+  cursor: pointer;
+  color: #6d4b2a;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 4px 7px;
+  border-radius: 4px;
 }
+
+.member-list button:hover { border-color: var(--gold); }
+.feature-popup .map-record, .feature-popup details {
+  font-size: 12px;
+  color: #625c52;
+  margin: 8px 0;
+}
+.feature-popup summary { cursor: pointer; }
 
 .feature-popup .sub-periods {
   margin: 7px 0 7px;
@@ -611,7 +682,13 @@ a {
   .topbar {
     align-items: flex-start;
     flex-direction: column;
+    gap: 8px;
+    padding: 10px 14px;
   }
+  .status-bar { justify-content: flex-start; gap: 5px; }
+  .atlas-map-label { padding: 4px 5px; }
+  .status-note { flex-basis: 100%; }
+  .status-pill, .status-link { padding: 4px 7px; }
 
   .main-area {
     flex-direction: column;
@@ -619,7 +696,8 @@ a {
   }
 
   #map {
-    height: 68vh;
+    height: 57vh;
+    min-height: 290px;
     flex: none;
   }
 
@@ -632,10 +710,15 @@ a {
   }
 
   .timeline-body {
-    min-height: 300px;
+    min-height: 310px;
   }
 
   .map-legend {
-    display: none;
+    top: 8px;
+    bottom: auto;
+    left: auto;
+    right: 8px;
+    max-width: calc(100% - 80px);
+    padding: 5px 8px;
   }
 }

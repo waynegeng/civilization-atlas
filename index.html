@@ -16,7 +16,7 @@
       </div>
       <div class="status-bar">
         <span class="status-pill" id="scaleBadge">全球尺度</span>
-        <span class="status-pill" id="countBadge">0 处知识</span>
+        <span class="status-pill" id="countBadge"></span>
         <a class="status-link" href="https://zh.wikipedia.org/wiki/人类历史" target="_blank" rel="noreferrer">维基百科 · 人类历史</a>
         <span class="status-note">数据：Seshat Global History Databank · CC BY-NC-SA；边界：Cliopatria · CC BY 4.0</span>
       </div>
@@ -24,19 +24,26 @@
 
     <main class="main-area">
       <section id="map" aria-label="世界文明史地图"></section>
-      <div class="map-legend" aria-hidden="true">
-        <span><i class="legend-swatch level-one"></i>文明圈</span>
-        <span><i class="legend-swatch level-three"></i>政权与帝国</span>
+      <div class="map-legend" aria-label="地图图例">
+        <span><i class="legend-area"></i>有疆界记录</span>
+        <span><i class="legend-location"></i>位置示意</span>
+        <span class="coverage-note">空白处可能缺少记录</span>
       </div>
 
       <aside class="timeline-panel" aria-label="历史时间轴">
         <div class="timeline-heading">
           <div>
             <div class="timeline-kicker">时间轴</div>
-            <div class="timeline-year" id="currentYearLabel">公元 1000 年</div>
+            <button type="button" class="timeline-year" id="currentYearLabel" aria-controls="yearForm" aria-expanded="false" title="输入年份">1000 年</button>
           </div>
           <button class="icon-button" id="playButton" title="播放时间流动" aria-label="播放时间流动">▶</button>
         </div>
+
+        <form id="yearForm" class="year-form" hidden>
+          <label for="yearInput">年份（公元前用负数）</label>
+          <input id="yearInput" type="number" min="-3500" max="2025" step="1" required>
+          <button type="submit">定位</button>
+        </form>
 
         <div class="timeline-body">
           <div class="era-brief" id="eraBrief">
@@ -46,8 +53,9 @@
             <div class="era-brief-tags" id="eraBriefTags"></div>
           </div>
           <div class="timeline-rail">
-            <div class="timeline" id="timeline" role="slider" tabindex="0" aria-label="拖动选择年代">
+            <div class="timeline" id="timeline">
               <div class="timeline-track" id="timelineTrack"></div>
+              <div class="timeline-slider" id="timeSlider" role="slider" tabindex="0" aria-label="选择年份" aria-orientation="vertical" aria-valuemin="-3500" aria-valuemax="2025"></div>
               <div class="timeline-thumb" id="timelineThumb"></div>
             </div>
           </div>
@@ -61,9 +69,7 @@
           <span><i class="dot modern"></i>现代</span>
         </div>
 
-        <div class="timeline-note">
-          滚轮缩放地图，<br>不同比例会呈现不同精细度的文明知识。
-        </div>
+        <select id="eventSelect" aria-label="按历史事件定位"><option value="">按历史事件定位…</option></select>
       </aside>
     </main>
   </div>
@@ -77,6 +83,8 @@
       document.write('<script src="history_data.js"><\/script>');
     }
   </script>
+  <script src="chronology.js"></script>
+  <script src="map-labels.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
