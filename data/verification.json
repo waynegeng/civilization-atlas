@@ -1,0 +1,161 @@
+{
+  "checked": "2026-12-09",
+  "previous": "2b1f7c0419a6899b2b05f892988669ee1d064287",
+  "seshat": {
+    "polities": {
+      "endpoint": "https://seshat-db.com/api/core/polities/",
+      "old": 864,
+      "live": 884,
+      "same": false,
+      "new_ids": [
+        922,
+        923,
+        924,
+        925,
+        926,
+        927,
+        928,
+        929,
+        930,
+        931,
+        932,
+        933,
+        934,
+        935,
+        936,
+        937,
+        938,
+        939,
+        940,
+        941,
+        942,
+        943,
+        944
+      ],
+      "absent_ids": [
+        293,
+        918,
+        919
+      ],
+      "changed_ids": [
+        51,
+        292,
+        313,
+        314,
+        317,
+        323,
+        325,
+        328,
+        335,
+        534,
+        578,
+        579,
+        582,
+        585,
+        592,
+        595,
+        599,
+        605,
+        722,
+        737,
+        738,
+        749,
+        750,
+        755,
+        758,
+        762,
+        763,
+        808,
+        809,
+        866,
+        867,
+        873,
+        875,
+        910
+      ]
+    },
+    "regions": {
+      "endpoint": "https://seshat-db.com/api/core/regions/",
+      "old": 58,
+      "live": 58,
+      "same": true,
+      "new_ids": [],
+      "absent_ids": [],
+      "changed_ids": []
+    },
+    "macro_regions": {
+      "endpoint": "https://seshat-db.com/api/core/macro-regions/",
+      "old": 11,
+      "live": 11,
+      "same": true,
+      "new_ids": [],
+      "absent_ids": [],
+      "changed_ids": []
+    },
+    "preceding_entities": {
+      "endpoint": "https://seshat-db.com/api/general/polity-preceding-entities/",
+      "old": 454,
+      "live": 456,
+      "same": false,
+      "new_ids": [
+        469,
+        470,
+        472
+      ],
+      "absent_ids": [
+        415
+      ],
+      "changed_ids": [
+        104,
+        421,
+        436
+      ]
+    },
+    "succeeding_entities": {
+      "endpoint": "https://seshat-db.com/api/general/polity-succeeding-entities/",
+      "old": 458,
+      "live": 458,
+      "same": false,
+      "new_ids": [],
+      "absent_ids": [],
+      "changed_ids": [
+        438
+      ]
+    }
+  },
+  "cliopatria": {
+    "release": "v0.2.2",
+    "commit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+    "archive": "https://raw.githubusercontent.com/Seshat-Global-History-Databank/cliopatria/v0.2.2/cliopatria.geojson.zip",
+    "sha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+    "date": "2026-11-25",
+    "license": "CC BY 4.0"
+  },
+  "naturalEarth": {
+    "ne_110m_land": {
+      "features": 127,
+      "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+      "same_geometry": true
+    },
+    "ne_110m_rivers_lake_centerlines": {
+      "features": 13,
+      "sha256": "55aa4497405afc07cdc931b7fbe062c4d6693ba2a550c0d24899953f5d507c8d"
+    },
+    "ne_110m_lakes": {
+      "features": 24,
+      "sha256": "eb02ecc86c82004fccbf979058bfabbbd6c2d07968c7844d38eb1c9152d2ffc9"
+    }
+  },
+  "wikidata": {
+    "queried": 1526,
+    "chineseLabels": 1447,
+    "license": "CC0"
+  },
+  "previousBuild": {
+    "boundaries": 6371,
+    "nonOverlapping": 787,
+    "rings": 78414,
+    "structurallyCollapsed": 12949,
+    "nearZeroArea": 12958
+  }
+}

@@ -1,56 +1,56 @@
-# 文明图谱 · 人类文明史时间地图
+# 文明图谱 · Civilization Atlas
 
-**Civilization Atlas** · by [waynegeng](https://github.com/waynegeng)
+可离线打开的中文历史地图集。初始视野为公元 1000 年的东亚。点击北宋疆域、名称或汴京都能进入同一份档案，查看 Seshat 的原始分期、Cliopatria 的地图行号和当年采用的名称。
 
-这是一个以世界地图为主体的文明史探索页面：
+## 浏览地图
 
-- 鼠标滚轮缩放地图，低比例自动聚合为文明圈，高比例显示具体政权；
-- 右侧纵向时间轴可拖动、点击，筛选当前年代；
-- 时间轴左侧提供当前时代特征与关键词说明；
-- 点击地图上的文明圈或政权，可查看简介并跳转维基百科；
-- 地图底图与界面库已本地化，可离线打开；仅维基百科链接需要联网。
+- 双击 `index.html`。地图、检索、时间轴和档案均在本地运行。原始机构网页和延伸阅读链接需要联网。
+- 点击年份可输入精确年代，公元前用负数。时间轴支持逐年移动、跨百年移动、历史节点和每次十年的播放。公元前 1 年与公元 1 年相邻。
+- 地图和图录均以中文显示名称。可以用中文、来源原名或政权资料编号搜索，也可限定年份和来源。在条目档案中展开“地图依据”下的“原文与编号”，可复核来源拼写和原始键。在分期交替年，档案会列出当年的所有同组记录。
+- 2025、2026 年沿用 2024 年的完整地图。两个年份各显示 206 个条目，其中 194 个有疆界。地图和当年图录标明引用年份，档案保留各幅原图的实际起止年。其他历史时段的资料空档照原样显示。
+- 在世界全图点击地区名称，可以列出当地同年收录的条目，再定位到所选政权。
+- 地块表示当期有参考疆界。圆点是 Seshat 的自然地理采样区（NGA）。菱形是经过单独校订的都城，按今城区近似定位。手机上点击“档案”可直接翻到条目。
+- “资料来源”说明地图的证据范围，提供核查报告、逐项审计清单和源文件校验值。
 
-当前数据由 Seshat Global History Databank（CC BY-NC-SA）作为事实基础，再通过本地中文映射层
-归并到中文维基百科词条上。细分政权会合并为统一的中文实体，并保留其时间切片与前身/后继关系。
-高比例尺下的历史边界来自 Cliopatria（CC BY 4.0），按 SeshatID 与名称回退匹配到同一批中文实体，
-并在本地做了逐时间段去重与 Douglas-Peucker 简化。
+## 本版数据
 
-底图使用 Natural Earth 110m 陆地块（公有领域），Leaflet 已放置于 `vendor/`，无需在线瓦片服务。
+2026 年 12 月 9 日核对了 Seshat 五个公开接口、Cliopatria v0.2.2、Natural Earth v5.1.2 与 Wikidata 中文检索名。884 条 Seshat 政权及文化记录全部保留。12,869 行 Cliopatria 政权疆界中，7,979 行在部分或全部年份有同编号的 Seshat 记录。两套来源的空档、独立地图条目和待核记录分别处理。[核查报告](docs/data-audit.md) · [快照变更与版本](data/verification.json) · [逐项清单](data/audit.json)
 
-## 数据管道
+## 源码与复现
 
-1. 抓取原始数据：
+运行站点只需静态文件。页面控制在 `app.js`，地图、时间控件、图录和来源页位于 `ui/`。资料与地图通过稳定标识符关联。历史分期规则在 `scripts/canonical.mjs`，带出处的校订在 `scripts/editions.mjs`。政权与文化按来源记录键配置中文名，疆界按原题及必要的维基数据编号确定译名。构建会检查每条记录的中文名。世界底图随页面加载，历史疆界按参考年份从 `geometry/` 读取。[政权与文化译名](data/editorial-names.json) · [疆界原题译名](data/boundary-names.zh.json) · [位置校订](data/boundary-corrections.json)
 
-   ```powershell
-   node scripts/fetch_seshat.mjs
-   ```
+用 Node.js 20 或更新版本从仓库内的固定快照重建条目和审计清单。
 
-2. 获取 Cliopatria 历史边界（原始数据约 197 MB，未纳入仓库）：
+```sh
+node scripts/transform_seshat.mjs
+node --test scripts/atlas.test.mjs scripts/check-data.test.mjs
+```
 
-   ```powershell
-   curl.exe -L --fail --retry 5 -o "data\cliopatria-release.zip" "https://zenodo.org/api/records/14599720/files/Seshat-Global-History-Databank/cliopatria-v0.1.1.zip/content"
-   Expand-Archive -LiteralPath "data\cliopatria-release.zip" -DestinationPath "data\cliopatria-release" -Force
-   Expand-Archive -LiteralPath "data\cliopatria-release\Seshat-Global-History-Databank-cliopatria-292742b\cliopatria.geojson.zip" -DestinationPath "data\cliopatria-inner" -Force
-   Move-Item -LiteralPath "data\cliopatria-inner\cliopatria_polities_only.geojson" -Destination "data\cliopatria_polities_only.geojson" -Force
-   ```
+从原始数据重新制作疆界需要 Python 3.11 或更新版本和 Shapely 2.1.2。压缩包约 45 MiB，脚本先校验 SHA-256，再以保留拓扑的方式简化。下列命令在仓库根目录运行。
 
-3. 生成前端数据：
+```sh
+python -m pip install shapely==2.1.2
+curl -L --fail -o data/cliopatria-v0.2.2.zip https://raw.githubusercontent.com/Seshat-Global-History-Databank/cliopatria/v0.2.2/cliopatria.geojson.zip
+python scripts/build_geometry.py data/cliopatria-v0.2.2.zip
+python scripts/verify_geometry.py
+node scripts/transform_seshat.mjs
+```
 
-   ```powershell
-   node --max-old-space-size=4096 scripts/transform_seshat.mjs
-   ```
+`python scripts/build_basemap.py` 从固定版本重建海岸线及水系。使用 `--sources 路径` 可以指定已有的三个 Natural Earth 原文件。`node scripts/fetch_seshat.mjs --out 路径` 将五个实时接口另存供比较。`python scripts/fetch_labels.py` 按地图的原始 QID 更新中文标签。换版时应核对源文件差异，并更新 `data/verification.json` 和 `data/snapshot-sha256.json` 后再编译。
 
-   产物为 `seshat_history_data.js`（前端直接加载）。中文名、维基链接、文明圈与区域聚合规则
-   位于 `scripts/canonical.mjs`。脚本同时读取 `data/cliopatria_polities_only.geojson`
-   （Cliopatria 的 POLITY 边界数据，需预先放置）。
+浏览器回归测试使用 Playwright 和 Chromium，从 `file://` 在断网环境测试桌面与手机。可用 `ATLAS_BROWSER` 指定现有 Chromium 路径。
 
-   离线底图由 `data/ne_110m_land.geojson` 转为 `world_land.js` 加载。
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python scripts/browser_test.py
+```
 
-打开 `index.html` 即可使用。
+## 署名与许可
 
-## 许可
+项目代码由 waynegeng 发布，适用 MIT。Leaflet 1.9.4 使用 BSD 2-Clause。[项目许可](LICENSE) · [Leaflet 许可](vendor/Leaflet-LICENSE.txt)
 
-- 本项目代码采用 [MIT License](LICENSE)，版权归 waynegeng 所有。
-- 事实数据来源 Seshat Global History Databank，许可为 CC BY-NC-SA。
-- 历史边界来源 Cliopatria，许可为 CC BY 4.0。
-- 底图 Natural Earth 110m 陆地块为公有领域。
+政权和分期采用 Seshat Global History Databank 的公开数据。本项目对数据进行了翻译、分期校订和重新编排。相关衍生数据按 CC BY-SA 4.0 分发。[Seshat 数据库](https://seshat-db.com/) · [当前数据条款](https://seshat-db.com/terms/current/) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+疆界来自 James Bennett 等人的 Cliopatria，本项目做了时间区间求交、几何修复、简化与编码。原始疆界按 CC BY 4.0 发布。Natural Earth 地理数据属于公有领域，Wikidata 结构化标签以 CC0 发布。[Cliopatria 数据论文](https://doi.org/10.1038/s41597-025-04516-9) · [Cliopatria 许可](https://github.com/Seshat-Global-History-Databank/cliopatria/blob/v0.2.2/LICENSE.md) · [Natural Earth 条款](https://www.naturalearthdata.com/about/terms-of-use/) · [Wikidata 条款](https://www.wikidata.org/wiki/Wikidata:Licensing)

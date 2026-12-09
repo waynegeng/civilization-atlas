@@ -1,0 +1,3269 @@
+{
+  "Early Niynginya": {
+    "zh": "尼金亚王国"
+  },
+  "af_afghanistan_emirate": {
+    "zh": "阿富汗埃米尔国"
+  },
+  "af_afghanistan_k": {
+    "zh": "阿富汗王国"
+  },
+  "af_afghanistan_rep": {
+    "zh": "阿富汗共和国"
+  },
+  "af_durrani_emp": {
+    "group": "durrani",
+    "zh": "杜兰尼帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%9D%9C%E5%85%B0%E5%B0%BC%E5%B8%9D%E5%9B%BD"
+  },
+  "af_ghaznavid_emp": {
+    "group": "ghaznavid",
+    "zh": "伽色尼王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E4%BC%BD%E8%89%B2%E5%B0%BC%E7%8E%8B%E6%9C%9D"
+  },
+  "af_ghur_principality": {
+    "group": "ghurid",
+    "zh": "古尔王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8F%A4%E5%B0%94%E7%8E%8B%E6%9C%9D"
+  },
+  "af_greco_bactrian_k": {
+    "group": "greco-bactrian",
+    "zh": "希腊-巴克特里亚王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%B8%8C%E8%85%8A-%E5%B7%B4%E5%85%8B%E7%89%B9%E9%87%8C%E4%BA%9A%E7%8E%8B%E5%9B%BD"
+  },
+  "af_hephthalite_emp": {
+    "group": "hephthalite",
+    "zh": "嚈哒",
+    "wiki": "https://zh.wikipedia.org/wiki/嚈哒"
+  },
+  "af_kidarite_k": {
+    "group": "kidarite",
+    "zh": "寄多罗",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%AF%84%E5%A4%9A%E7%BD%97"
+  },
+  "af_kushan_emp": {
+    "group": "kushan",
+    "zh": "贵霜帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/贵霜帝国"
+  },
+  "af_tocharian": {
+    "group": "tocharians",
+    "zh": "吐火罗人",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%90%90%E7%81%AB%E7%BD%97%E4%BA%BA"
+  },
+  "am_artaxiad_dyn": {
+    "group": "armenia",
+    "zh": "亚美尼亚王国",
+    "wiki": "https://zh.wikipedia.org/wiki/亚美尼亚王国"
+  },
+  "ao_kongo_2": {
+    "group": "kongo",
+    "zh": "刚果王国",
+    "wiki": "https://zh.wikipedia.org/wiki/刚果王国"
+  },
+  "ar_argentina_rep_1": {
+    "group": "argentina",
+    "zh": "阿根廷",
+    "wiki": "https://zh.wikipedia.org/wiki/阿根廷"
+  },
+  "as_australia_colonial": {
+    "group": "australia",
+    "zh": "澳大利亚",
+    "wiki": "https://zh.wikipedia.org/wiki/澳大利亚"
+  },
+  "at_austrian_rep_2": {
+    "zh": "奥地利第二共和国"
+  },
+  "at_habsburg_1": {
+    "zh": "奥地利哈布斯堡王朝第一期"
+  },
+  "at_habsburg_2": {
+    "zh": "奥地利哈布斯堡王朝第二期"
+  },
+  "at_interwar_austria": {
+    "zh": "两次世界大战之间的奥地利"
+  },
+  "az_caucasus_khanates": {
+    "zh": "高加索诸汗国"
+  },
+  "ba_bosnia_banate": {
+    "zh": "波斯尼亚班领"
+  },
+  "ba_bosnia_k": {
+    "zh": "波斯尼亚王国"
+  },
+  "bd_bengal_sultanate": {
+    "group": "bengal-sultanate",
+    "zh": "孟加拉苏丹国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%AD%9F%E5%8A%A0%E6%8B%89%E8%8B%8F%E4%B8%B9%E5%9B%BD"
+  },
+  "bd_chandra_dyn": {
+    "zh": "孟加拉旃陀罗王朝"
+  },
+  "bd_deva_dyn": {
+    "zh": "提婆王朝"
+  },
+  "bd_khadga_dyn": {
+    "zh": "朅伽王朝"
+  },
+  "bd_nawabs_of_bengal": {
+    "zh": "孟加拉纳瓦卜"
+  },
+  "bd_sena_dyn": {
+    "zh": "犀那王朝"
+  },
+  "bd_twelve_bhuyans": {
+    "zh": "孟加拉十二领主"
+  },
+  "bd_yadava_varman_dyn": {
+    "zh": "雅达瓦－伐摩王朝"
+  },
+  "bf_mossi_k_1": {
+    "zh": "莫西诸国"
+  },
+  "bf_west_burkina_faso_red_1": {
+    "zh": "布基纳法索西部红期（一）"
+  },
+  "bf_west_burkina_faso_red_2": {
+    "zh": "布基纳法索西部红期（二）和（三）"
+  },
+  "bf_west_burkina_faso_red_4": {
+    "zh": "布基纳法索西部红期（四）"
+  },
+  "bf_west_burkina_faso_yellow_5": {
+    "zh": "布基纳法索西部黄期（一）"
+  },
+  "bf_west_burkina_faso_yellow_6": {
+    "zh": "布基纳法索西部黄期（二）"
+  },
+  "bg_bulgaria_early": {
+    "zh": "保加利亚早期"
+  },
+  "bg_bulgaria_medieval": {
+    "zh": "保加利亚中期"
+  },
+  "bg_volga_k": {
+    "group": "volga-bulgaria",
+    "zh": "伏尔加保加利亚",
+    "wiki": "https://zh.wikipedia.org/wiki/%E4%BC%8F%E5%B0%94%E5%8A%A0%E4%BF%9D%E5%8A%A0%E5%88%A9%E4%BA%9A"
+  },
+  "bo_bolivia_modern": {
+    "zh": "现代玻利维亚"
+  },
+  "bo_bolivia_rep": {
+    "zh": "玻利维亚独立与共和时期"
+  },
+  "bo_titicaca_early_pacajes": {
+    "zh": "的的喀喀盆地帕卡赫斯早期"
+  },
+  "bo_titicaca_late_formative": {
+    "zh": "的的喀喀盆地形成期晚段"
+  },
+  "bo_tiwanaku_1": {
+    "zh": "蒂瓦纳库早期"
+  },
+  "bo_tiwanaku_2": {
+    "zh": "蒂瓦纳库晚期"
+  },
+  "br_brazil_emp": {
+    "group": "brazil",
+    "zh": "巴西",
+    "wiki": "https://zh.wikipedia.org/wiki/巴西"
+  },
+  "bu_burundi_k": {
+    "group": "burundi",
+    "zh": "布隆迪",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%B8%83%E9%9A%86%E8%BF%AA"
+  },
+  "ca_canada_dominion": {
+    "group": "canada",
+    "zh": "加拿大",
+    "wiki": "https://zh.wikipedia.org/wiki/加拿大"
+  },
+  "cd_kanem": {
+    "zh": "加涅姆"
+  },
+  "cg_congo_democratic_rep": {
+    "group": "drc",
+    "zh": "刚果民主共和国",
+    "wiki": "https://zh.wikipedia.org/wiki/刚果民主共和国"
+  },
+  "cg_lunda_k": {
+    "group": "lunda",
+    "zh": "隆达王国",
+    "wiki": "https://zh.wikipedia.org/wiki/隆达王国"
+  },
+  "ch_chile_rep_1": {
+    "group": "chile",
+    "zh": "智利",
+    "wiki": "https://zh.wikipedia.org/wiki/智利"
+  },
+  "ch_swiss_conf_1": {
+    "zh": "旧瑞士邦联"
+  },
+  "ch_swiss_conf_2": {
+    "zh": "近代早期的瑞士邦联"
+  },
+  "ch_swiss_conf_3": {
+    "zh": "拿破仑时期的瑞士"
+  },
+  "ch_swiss_conf_4": {
+    "zh": "现代瑞士联邦"
+  },
+  "cn_chinese_peoples_rep": {
+    "group": "prc",
+    "zh": "中华人民共和国",
+    "wiki": "https://zh.wikipedia.org/wiki/中华人民共和国"
+  },
+  "cn_chinese_rep": {
+    "group": "republic-china",
+    "zh": "中华民国",
+    "wiki": "https://zh.wikipedia.org/wiki/中华民国"
+  },
+  "cn_chu_dyn_spring_autumn": {
+    "group": "chu-state",
+    "zh": "楚国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%A5%9A%E5%9B%BD"
+  },
+  "cn_chu_k_warring_states": {
+    "group": "chu-state",
+    "zh": "楚国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%A5%9A%E5%9B%BD"
+  },
+  "cn_dali_k": {
+    "group": "dali",
+    "zh": "大理国",
+    "wiki": "https://zh.wikipedia.org/wiki/大理国",
+    "summary": "云南白族先民建立的政权，以佛教文化著称。"
+  },
+  "cn_eastern_han_dyn": {
+    "group": "han",
+    "zh": "东汉",
+    "wiki": "https://zh.wikipedia.org/wiki/汉朝"
+  },
+  "cn_eastern_jin_dyn": {
+    "zh": "东晋"
+  },
+  "cn_eastern_zhou_warring_states": {
+    "group": "zhou",
+    "zh": "东周",
+    "wiki": "https://zh.wikipedia.org/wiki/周朝"
+  },
+  "cn_erligang": {
+    "group": "erligang",
+    "zh": "二里岗文化",
+    "wiki": "https://zh.wikipedia.org/wiki/%E4%BA%8C%E9%87%8C%E5%B2%97%E9%81%97%E5%9D%80"
+  },
+  "cn_erlitou": {
+    "group": "erlitou",
+    "zh": "二里头文化",
+    "wiki": "https://zh.wikipedia.org/wiki/二里头文化"
+  },
+  "cn_five_dyn": {
+    "group": "five-dynasties",
+    "zh": "五代十国",
+    "wiki": "https://zh.wikipedia.org/wiki/五代十国"
+  },
+  "cn_ganzhou_k": {
+    "group": "ganzhou",
+    "zh": "甘州回鹘",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%94%98%E5%B7%9E%E5%9B%9E%E9%B9%98"
+  },
+  "cn_hmong_1": {
+    "zh": "清代晚期的苗族社会"
+  },
+  "cn_hmong_2": {
+    "zh": "中国早期的苗族社会"
+  },
+  "cn_jin_spring_and_autumn": {
+    "group": "jin-state",
+    "zh": "晋国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%99%8B%E5%9B%BD"
+  },
+  "cn_khotan_k": {
+    "group": "khotan",
+    "zh": "于阗",
+    "wiki": "https://zh.wikipedia.org/wiki/%E4%BA%8E%E9%98%97"
+  },
+  "cn_late_shang_dyn": {
+    "group": "shang",
+    "zh": "商朝",
+    "wiki": "https://zh.wikipedia.org/wiki/商朝"
+  },
+  "cn_later_great_jin": {
+    "group": "jin-dynasty",
+    "zh": "金朝",
+    "wiki": "https://zh.wikipedia.org/wiki/金朝"
+  },
+  "cn_later_qin_dyn": {
+    "group": "later-qin",
+    "zh": "后秦",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%90%8E%E7%A7%A6"
+  },
+  "cn_later_yan_dyn": {
+    "group": "later-yan",
+    "zh": "后燕",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%90%8E%E7%87%95"
+  },
+  "cn_longshan": {
+    "group": "longshan",
+    "zh": "龙山文化",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%BE%99%E5%B1%B1%E6%96%87%E5%8C%96"
+  },
+  "cn_loulan_shanshan_k": {
+    "group": "loulan",
+    "zh": "楼兰",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%A5%BC%E5%85%B0"
+  },
+  "cn_ming_dyn": {
+    "group": "ming",
+    "zh": "明朝",
+    "wiki": "https://zh.wikipedia.org/wiki/明朝"
+  },
+  "cn_nanzhao_k": {
+    "group": "nanzhao",
+    "zh": "南诏",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8D%97%E8%AF%8F"
+  },
+  "cn_northern_song_dyn": {
+    "group": "song",
+    "zh": "北宋",
+    "wiki": "https://zh.wikipedia.org/wiki/宋朝",
+    "summary": "经济、城市与印刷术高度繁荣，同时面临北方强权压力。"
+  },
+  "cn_northern_wei_dyn": {
+    "group": "northern-wei",
+    "zh": "北魏",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8C%97%E9%AD%8F"
+  },
+  "cn_peiligang": {
+    "group": "peiligang",
+    "zh": "裴李岗文化",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%A3%B4%E6%9D%8E%E5%B2%97%E6%96%87%E5%8C%96"
+  },
+  "cn_qi_spring_autumn": {
+    "group": "qi-state",
+    "zh": "齐国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%BD%90%E5%9B%BD"
+  },
+  "cn_qi_warring_states": {
+    "group": "qi-state",
+    "zh": "齐国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%BD%90%E5%9B%BD"
+  },
+  "cn_qin_emp": {
+    "group": "qin",
+    "zh": "秦朝",
+    "wiki": "https://zh.wikipedia.org/wiki/秦朝",
+    "summary": "首次统一中国，建立郡县制并标准化文字、度量衡。"
+  },
+  "cn_qing_dyn_1": {
+    "group": "qing",
+    "zh": "清朝前期",
+    "wiki": "https://zh.wikipedia.org/wiki/清朝"
+  },
+  "cn_qing_dyn_2": {
+    "group": "qing",
+    "zh": "清朝后期",
+    "wiki": "https://zh.wikipedia.org/wiki/清朝"
+  },
+  "cn_qocho_k": {
+    "group": "qocho",
+    "zh": "高昌回鹘",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%AB%98%E6%98%8C%E5%9B%9E%E9%B9%98"
+  },
+  "cn_southern_qi_dyn": {
+    "group": "southern-qi",
+    "zh": "南齐",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8D%97%E9%BD%90"
+  },
+  "cn_southern_song_dyn": {
+    "group": "song",
+    "zh": "南宋",
+    "wiki": "https://zh.wikipedia.org/wiki/宋朝",
+    "summary": "经济、城市与印刷术高度繁荣，同时面临北方强权压力。"
+  },
+  "cn_sui_dyn": {
+    "group": "sui",
+    "zh": "隋朝",
+    "wiki": "https://zh.wikipedia.org/wiki/隋朝"
+  },
+  "cn_tang_dyn_1": {
+    "group": "tang",
+    "zh": "唐朝",
+    "wiki": "https://zh.wikipedia.org/wiki/唐朝",
+    "summary": "长安成为国际都会，诗歌、佛教与丝路贸易达到极盛。"
+  },
+  "cn_tang_dyn_2": {
+    "group": "tang",
+    "zh": "唐朝",
+    "wiki": "https://zh.wikipedia.org/wiki/唐朝",
+    "summary": "长安成为国际都会，诗歌、佛教与丝路贸易达到极盛。"
+  },
+  "cn_tibet_k": {
+    "group": "tibet-empire",
+    "zh": "吐蕃",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%90%90%E8%95%83"
+  },
+  "cn_tuyuhun": {
+    "group": "tuyuhun",
+    "zh": "吐谷浑",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%90%90%E8%B0%B7%E6%B5%91"
+  },
+  "cn_viet_baiyu_k": {
+    "group": "au-lac",
+    "zh": "瓯雒",
+    "wiki": "https://zh.wikipedia.org/wiki/瓯雒"
+  },
+  "cn_wei_dyn_warring_states": {
+    "group": "wei-state",
+    "zh": "魏国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%AD%8F%E5%9B%BD_(%E6%88%98%E5%9B%BD)"
+  },
+  "cn_wei_k": {
+    "group": "wei-kingdom",
+    "zh": "曹魏",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%9B%B9%E9%AD%8F"
+  },
+  "cn_western_han_dyn": {
+    "group": "han",
+    "zh": "西汉",
+    "wiki": "https://zh.wikipedia.org/wiki/汉朝"
+  },
+  "cn_western_jin_dyn": {
+    "zh": "西晋"
+  },
+  "cn_western_zhou_dyn": {
+    "group": "zhou",
+    "zh": "西周",
+    "wiki": "https://zh.wikipedia.org/wiki/周朝"
+  },
+  "cn_wu_confederacy": {
+    "group": "wu-state",
+    "zh": "吴国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%90%B4%E5%9B%BD"
+  },
+  "cn_xixia": {
+    "group": "western-xia",
+    "zh": "西夏",
+    "wiki": "https://zh.wikipedia.org/wiki/西夏",
+    "summary": "党项人在西北建立的政权，创制西夏文字并控制丝路北道。"
+  },
+  "cn_yangshao": {
+    "group": "yangshao",
+    "zh": "仰韶文化",
+    "wiki": "https://zh.wikipedia.org/wiki/%E4%BB%B0%E9%9F%B6%E6%96%87%E5%8C%96"
+  },
+  "cn_yuan_dyn": {
+    "group": "yuan",
+    "zh": "元朝",
+    "wiki": "https://zh.wikipedia.org/wiki/元朝"
+  },
+  "cn_yue_dyn": {
+    "group": "yue-state",
+    "zh": "越国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%B6%8A%E5%9B%BD"
+  },
+  "co_colombia_rep_1": {
+    "group": "colombia",
+    "zh": "哥伦比亚",
+    "wiki": "https://zh.wikipedia.org/wiki/哥伦比亚"
+  },
+  "co_neguanje": {
+    "zh": "内古安赫文化"
+  },
+  "co_tairona": {
+    "group": "tairona",
+    "zh": "泰罗纳",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%B3%B0%E7%BD%97%E7%BA%B3"
+  },
+  "cr_costa_rica_rep": {
+    "group": "costa-rica",
+    "zh": "哥斯达黎加",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%93%A5%E6%96%AF%E8%BE%BE%E9%BB%8E%E5%8A%A0"
+  },
+  "cu_cuba_rep_1": {
+    "group": "cuba",
+    "zh": "古巴",
+    "wiki": "https://zh.wikipedia.org/wiki/古巴"
+  },
+  "cy_cyprus_k": {
+    "group": "cyprus-kingdom",
+    "zh": "塞浦路斯王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%A1%9E%E6%B5%A6%E8%B7%AF%E6%96%AF%E7%8E%8B%E5%9B%BD"
+  },
+  "cz_bohemian_duc": {
+    "zh": "波希米亚公国"
+  },
+  "cz_bohemian_k_1": {
+    "zh": "普热米斯尔王朝时期的波希米亚"
+  },
+  "cz_bohemian_k_2": {
+    "zh": "卢森堡及雅盖隆王朝时期的波希米亚"
+  },
+  "cz_czech_rep": {
+    "group": "czechia",
+    "zh": "捷克",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%8D%B7%E5%85%8B"
+  },
+  "cz_czechoslovakia": {
+    "group": "czechoslovakia",
+    "zh": "捷克斯洛伐克",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%8D%B7%E5%85%8B%E6%96%AF%E6%B4%9B%E4%BC%90%E5%85%8B"
+  },
+  "cz_moravia_k": {
+    "group": "great-moravia",
+    "zh": "大摩拉维亚公国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E6%91%A9%E6%8B%89%E7%BB%B4%E4%BA%9A%E5%85%AC%E5%9B%BD"
+  },
+  "cz_samo_emp": {
+    "group": "samos-empire",
+    "zh": "萨莫帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%90%A8%E8%8E%AB%E5%B8%9D%E5%9B%BD"
+  },
+  "de_bavaria_1": {
+    "group": "bavaria",
+    "zh": "巴伐利亚选侯国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%B7%B4%E4%BC%90%E5%88%A9%E4%BA%9A%E9%80%89%E4%BE%AF%E5%9B%BD"
+  },
+  "de_east_francia": {
+    "group": "east-francia",
+    "zh": "东法兰克王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E4%B8%9C%E6%B3%95%E5%85%B0%E5%85%8B%E7%8E%8B%E5%9B%BD"
+  },
+  "de_empire_1": {
+    "zh": "神圣罗马帝国奥托－萨利安时期"
+  },
+  "de_empire_2": {
+    "zh": "霍亨斯陶芬与韦尔夫时期的神圣罗马帝国"
+  },
+  "de_empire_2_sub": {
+    "zh": "神圣罗马帝国霍亨斯陶芬派"
+  },
+  "de_empire_3": {
+    "zh": "神圣罗马帝国分裂时期"
+  },
+  "de_empire_minor_1": {
+    "zh": "神圣罗马帝国诸小邦第一期"
+  },
+  "de_empire_minor_2": {
+    "zh": "神圣罗马帝国诸小邦第二期"
+  },
+  "de_germany_dem_rep": {
+    "zh": "德意志民主共和国"
+  },
+  "de_germany_fed_rep": {
+    "zh": "德意志联邦共和国"
+  },
+  "de_germany_occupation": {
+    "zh": "盟军占领下的德国"
+  },
+  "de_hohenzollern_1": {
+    "zh": "勃兰登堡选侯国"
+  },
+  "de_hohenzollern_2": {
+    "zh": "勃兰登堡－普鲁士"
+  },
+  "de_hohenzollern_3": {
+    "zh": "霍亨索伦时期的德国"
+  },
+  "de_third_reich": {
+    "zh": "纳粹德国"
+  },
+  "de_weimar_rep": {
+    "zh": "魏玛共和国"
+  },
+  "dk_danish_emp_modern": {
+    "group": "denmark-norway",
+    "zh": "丹麦帝国"
+  },
+  "dk_danish_k_medieval": {
+    "zh": "中世纪丹麦王国"
+  },
+  "dk_danish_k_modern": {
+    "zh": "近现代丹麦王国"
+  },
+  "dk_denmark_norway": {
+    "zh": "丹麦－挪威联合王国"
+  },
+  "dk_kalmar_union": {
+    "group": "kalmar-union",
+    "zh": "卡尔马联盟",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E5%B0%94%E9%A9%AC%E8%81%94%E7%9B%9F"
+  },
+  "dz_numidia": {
+    "group": "numidia",
+    "zh": "努米底亚",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8A%AA%E7%B1%B3%E5%BA%95%E4%BA%9A"
+  },
+  "dz_rustamid_imamate": {
+    "group": "rustamid",
+    "zh": "鲁斯塔姆王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%B2%81%E6%96%AF%E5%A1%94%E5%A7%86%E7%8E%8B%E6%9C%9D"
+  },
+  "dz_tlemcen": {
+    "zh": "特莱姆森"
+  },
+  "dz_vandal_k": {
+    "group": "vandal",
+    "zh": "汪达尔王国",
+    "wiki": "https://zh.wikipedia.org/wiki/汪达尔王国"
+  },
+  "dz_zayyanid_dyn": {
+    "zh": "扎扬王朝"
+  },
+  "ec_shuar_1": {
+    "zh": "殖民时期的舒阿尔人"
+  },
+  "ec_shuar_2": {
+    "zh": "厄瓜多尔时期的舒阿尔人"
+  },
+  "eg_ayyubid_sultanate": {
+    "group": "ayyubid",
+    "zh": "阿尤布王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/阿尤布王朝"
+  },
+  "eg_badarian": {
+    "group": "badarian",
+    "zh": "巴达里文化",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%B7%B4%E8%BE%BE%E9%87%8C%E6%96%87%E5%8C%96"
+  },
+  "eg_dynasty_1": {
+    "zh": "埃及第一王朝"
+  },
+  "eg_dynasty_2": {
+    "zh": "埃及第二王朝"
+  },
+  "eg_egypt_arab_rep": {
+    "zh": "阿拉伯埃及共和国"
+  },
+  "eg_egypt_eyalet": {
+    "zh": "奥斯曼帝国埃及行省"
+  },
+  "eg_egypt_k": {
+    "zh": "埃及王国"
+  },
+  "eg_egypt_khedivate": {
+    "zh": "埃及赫迪夫领"
+  },
+  "eg_egypt_rep": {
+    "zh": "埃及共和国"
+  },
+  "eg_egypt_sultanate": {
+    "zh": "埃及苏丹国"
+  },
+  "eg_inter_occupation": {
+    "zh": "埃及两次占领之间的时期"
+  },
+  "eg_kushite": {
+    "zh": "埃及库施时期"
+  },
+  "eg_mamluk_sultanate_1": {
+    "zh": "埃及马穆鲁克苏丹国第一期"
+  },
+  "eg_mamluk_sultanate_2": {
+    "zh": "埃及马穆鲁克苏丹国第二期"
+  },
+  "eg_mamluk_sultanate_3": {
+    "zh": "埃及马穆鲁克苏丹国第三期"
+  },
+  "eg_middle_k": {
+    "zh": "埃及中王国"
+  },
+  "eg_naqada_1": {
+    "zh": "涅伽达第一期"
+  },
+  "eg_naqada_2": {
+    "zh": "涅伽达第二期"
+  },
+  "eg_naqada_3": {
+    "zh": "埃及第零王朝"
+  },
+  "eg_new_k_1": {
+    "zh": "埃及新王国图特摩斯时期"
+  },
+  "eg_new_k_2": {
+    "zh": "埃及新王国拉美西斯时期"
+  },
+  "eg_old_k_1": {
+    "zh": "埃及古王国盛期"
+  },
+  "eg_old_k_2": {
+    "zh": "埃及古王国晚期"
+  },
+  "eg_ptolemaic_k_1": {
+    "zh": "托勒密王国第一期"
+  },
+  "eg_ptolemaic_k_2": {
+    "zh": "托勒密王国第二期"
+  },
+  "eg_regions": {
+    "zh": "埃及地方割据时期"
+  },
+  "eg_saite": {
+    "zh": "埃及赛斯时期"
+  },
+  "eg_thebes_hyksos": {
+    "zh": "埃及底比斯－喜克索斯时期"
+  },
+  "eg_thebes_libyan": {
+    "zh": "埃及底比斯－利比亚时期"
+  },
+  "eg_thulunid_ikhshidid": {
+    "group": "tulunid",
+    "zh": "图伦王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/图伦王朝"
+  },
+  "eg_united_arab_rep": {
+    "zh": "阿拉伯联合共和国"
+  },
+  "ei_ireland_rep": {
+    "group": "ireland",
+    "zh": "爱尔兰",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%88%B1%E5%B0%94%E5%85%B0"
+  },
+  "er_medri_bahri": {
+    "zh": "梅德里巴赫里王国"
+  },
+  "es_aragon_crown": {
+    "zh": "阿拉贡王冠领"
+  },
+  "es_aragon_k": {
+    "zh": "阿拉贡王国"
+  },
+  "es_asturias_k": {
+    "group": "asturias",
+    "zh": "阿斯图里亚斯王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%98%BF%E6%96%AF%E5%9B%BE%E9%87%8C%E4%BA%9A%E6%96%AF%E7%8E%8B%E5%9B%BD"
+  },
+  "es_castile_crown": {
+    "zh": "卡斯蒂利亚王冠领"
+  },
+  "es_castile_k": {
+    "zh": "卡斯蒂利亚王国"
+  },
+  "es_cordoba_cal": {
+    "zh": "科尔多瓦哈里发国"
+  },
+  "es_cordoba_emirate": {
+    "zh": "科尔多瓦埃米尔国"
+  },
+  "es_galicia_k": {
+    "group": "galicia-kingdom",
+    "zh": "加利西亚王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8A%A0%E5%88%A9%E8%A5%BF%E4%BA%9A%E7%8E%8B%E5%9B%BD"
+  },
+  "es_k_modern": {
+    "zh": "西班牙王国"
+  },
+  "es_leon_castille": {
+    "zh": "莱昂与卡斯蒂利亚"
+  },
+  "es_leon_k": {
+    "zh": "莱昂王国"
+  },
+  "es_second_rep": {
+    "zh": "西班牙第二共和国"
+  },
+  "es_spanish_emp_1": {
+    "zh": "西班牙帝国第一期"
+  },
+  "es_spanish_emp_2": {
+    "zh": "西班牙帝国第二期"
+  },
+  "es_spanish_emp_3": {
+    "zh": "西班牙帝国第三期"
+  },
+  "es_spanish_state": {
+    "zh": "西班牙国"
+  },
+  "es_taifas": {
+    "group": "taifa",
+    "zh": "泰法诸国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%B3%B0%E6%B3%95"
+  },
+  "es_visigothic_k": {
+    "group": "visigothic",
+    "zh": "西哥特王国",
+    "wiki": "https://zh.wikipedia.org/wiki/西哥特王国"
+  },
+  "et_aksum_emp_1": {
+    "zh": "阿克苏姆第一期"
+  },
+  "et_aksum_emp_2": {
+    "zh": "阿克苏姆第二期"
+  },
+  "et_aksum_emp_3": {
+    "zh": "阿克苏姆第三期"
+  },
+  "et_aussa_sultanate": {
+    "zh": "奥萨苏丹国早期"
+  },
+  "et_ethiopian_k": {
+    "zh": "埃塞俄比亚王国"
+  },
+  "et_ethiopian_k_2": {
+    "zh": "埃塞俄比亚王国第二期"
+  },
+  "et_ethiopian_k_3": {
+    "zh": "埃塞俄比亚王国第三期"
+  },
+  "et_funj_sultanate": {
+    "group": "funj",
+    "zh": "丰吉苏丹国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E4%B8%B0%E5%90%89%E8%8B%8F%E4%B8%B9%E5%9B%BD"
+  },
+  "et_gomma_k": {
+    "zh": "戈马王国"
+  },
+  "et_gumma_k": {
+    "zh": "古马王国"
+  },
+  "et_habesha": {
+    "zh": "哈贝沙人"
+  },
+  "et_hadiya_sultanate": {
+    "zh": "哈迪亚苏丹国"
+  },
+  "et_harar_emirate": {
+    "zh": "哈勒尔埃米尔国"
+  },
+  "et_harla_k": {
+    "zh": "哈尔拉王国"
+  },
+  "et_jimma_k": {
+    "zh": "吉马王国"
+  },
+  "et_kaffa_k": {
+    "zh": "卡法王国"
+  },
+  "et_showa_sultanate": {
+    "zh": "绍阿苏丹国"
+  },
+  "et_zagwe": {
+    "group": "zagwe",
+    "zh": "扎格维王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/扎格维王朝"
+  },
+  "fm_truk_1": {
+    "zh": "楚克群岛早期"
+  },
+  "fm_truk_2": {
+    "zh": "楚克群岛晚期"
+  },
+  "fr_angevin_emp": {
+    "zh": "安茹帝国"
+  },
+  "fr_aquitaine_duc_1": {
+    "zh": "阿基坦公国第一期"
+  },
+  "fr_aquitania_duc_2": {
+    "zh": "阿基坦公国第二期"
+  },
+  "fr_arles_k": {
+    "group": "arles",
+    "zh": "阿尔勒王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%98%BF%E5%B0%94%E5%8B%92%E7%8E%8B%E5%9B%BD"
+  },
+  "fr_atlantic_complex": {
+    "zh": "大西洋文化群"
+  },
+  "fr_beaker_eba": {
+    "zh": "钟形杯文化"
+  },
+  "fr_bourbon_k_1": {
+    "zh": "波旁王朝早期的法国"
+  },
+  "fr_bourbon_k_2": {
+    "zh": "波旁王朝晚期的法国"
+  },
+  "fr_burgundian_k": {
+    "group": "burgundy",
+    "zh": "勃艮第王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8B%83%E8%89%AE%E7%AC%AC%E7%8E%8B%E5%9B%BD"
+  },
+  "fr_capetian_k_1": {
+    "zh": "法兰西王国形成期"
+  },
+  "fr_capetian_k_2": {
+    "zh": "卡佩王朝晚期的法国"
+  },
+  "fr_carolingian_emp_1": {
+    "zh": "加洛林帝国第一期"
+  },
+  "fr_carolingian_emp_2": {
+    "zh": "加洛林帝国第二期"
+  },
+  "fr_france_modern_1": {
+    "zh": "近现代法国第一期"
+  },
+  "fr_france_modern_2": {
+    "zh": "近现代法国第二期"
+  },
+  "fr_france_napoleonic": {
+    "zh": "拿破仑时期的法国"
+  },
+  "fr_hallstatt_a_b1": {
+    "zh": "哈尔施塔特甲期至乙一期"
+  },
+  "fr_hallstatt_b2_3": {
+    "zh": "哈尔施塔特乙二至乙三期"
+  },
+  "fr_hallstatt_c": {
+    "zh": "哈尔施塔特丙期"
+  },
+  "fr_hallstatt_d": {
+    "zh": "哈尔施塔特丁期"
+  },
+  "fr_la_tene_a_b1": {
+    "zh": "拉泰讷甲期至乙一期"
+  },
+  "fr_la_tene_b2_c1": {
+    "zh": "拉泰讷乙二期至丙一期"
+  },
+  "fr_la_tene_c2_d": {
+    "zh": "拉泰讷丙二期至丁期"
+  },
+  "fr_merovingian_emp_1": {
+    "zh": "墨洛温王朝早期"
+  },
+  "fr_merovingian_emp_2": {
+    "zh": "墨洛温王朝中期"
+  },
+  "fr_merovingian_emp_3": {
+    "zh": "加洛林王朝形成期"
+  },
+  "fr_normandy_duc": {
+    "group": "normandy",
+    "zh": "诺曼底公国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%AF%BA%E6%9B%BC%E5%BA%95%E5%85%AC%E5%9B%BD"
+  },
+  "fr_valois_k_1": {
+    "zh": "瓦卢瓦王朝早期的法国"
+  },
+  "fr_valois_k_2": {
+    "zh": "瓦卢瓦王朝晚期的法国"
+  },
+  "gb_alba_k": {
+    "zh": "阿尔巴王国"
+  },
+  "gb_anglo_saxon_1": {
+    "zh": "盎格鲁－撒克逊英格兰第一期"
+  },
+  "gb_anglo_saxon_2": {
+    "zh": "盎格鲁－撒克逊英格兰"
+  },
+  "gb_british_emp_1": {
+    "zh": "大英帝国第一期"
+  },
+  "gb_british_emp_2": {
+    "zh": "大英帝国第二期"
+  },
+  "gb_brythonic_k": {
+    "zh": "布立吞诸王国"
+  },
+  "gb_dal_riata": {
+    "zh": "达尔里阿达王国"
+  },
+  "gb_danelaw": {
+    "zh": "丹麦法区"
+  },
+  "gb_england_norman": {
+    "zh": "诺曼时期的英格兰"
+  },
+  "gb_england_plantagenet": {
+    "zh": "金雀花王朝时期的英格兰"
+  },
+  "gb_scotland_k": {
+    "zh": "苏格兰王国"
+  },
+  "gb_tudor_stuart": {
+    "zh": "都铎与斯图亚特时期的英格兰"
+  },
+  "gb_uk_modern": {
+    "zh": "现代英国"
+  },
+  "ge_georgia_k_2": {
+    "zh": "格鲁吉亚王国"
+  },
+  "ge_georgia_k_3": {
+    "zh": "格鲁吉亚王国第三期"
+  },
+  "gh_akan": {
+    "zh": "阿散蒂兴起前的阿肯社会"
+  },
+  "gh_ashanti_emp": {
+    "zh": "阿散蒂帝国"
+  },
+  "gm_kaabu_emp": {
+    "zh": "卡布王国"
+  },
+  "gr_achaea_principality": {
+    "group": "achaea",
+    "zh": "亚该亚公国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E4%BA%9A%E8%AF%A5%E4%BA%9A%E5%85%AC%E5%9B%BD"
+  },
+  "gr_antigonid_emp": {
+    "zh": "安提柯王朝"
+  },
+  "gr_crete_archaic": {
+    "zh": "克里特 · 古风时代"
+  },
+  "gr_crete_classical": {
+    "zh": "克里特 · 古典时代"
+  },
+  "gr_crete_emirate": {
+    "group": "emirate-of-crete",
+    "zh": "克里特埃米尔国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%85%8B%E9%87%8C%E7%89%B9%E5%9F%83%E7%B1%B3%E5%B0%94%E5%9B%BD"
+  },
+  "gr_crete_geometric": {
+    "zh": "克里特 · 几何时代"
+  },
+  "gr_crete_hellenistic": {
+    "zh": "克里特 · 希腊化时代"
+  },
+  "gr_crete_mono_palace": {
+    "zh": "克里特 · 单宫殿期"
+  },
+  "gr_crete_new_palace": {
+    "zh": "克里特 · 新宫殿期"
+  },
+  "gr_crete_nl": {
+    "zh": "克里特新石器时代"
+  },
+  "gr_crete_old_palace": {
+    "zh": "克里特 · 古宫殿期"
+  },
+  "gr_crete_post_palace_1": {
+    "zh": "克里特 · 后宫殿期"
+  },
+  "gr_crete_post_palace_2": {
+    "zh": "克里特 · 后宫殿末期"
+  },
+  "gr_crete_pre_palace": {
+    "zh": "克里特 · 前宫殿期"
+  },
+  "gr_epirus_despot": {
+    "group": "epirus",
+    "zh": "伊庇鲁斯专制国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E4%BC%8A%E5%BA%87%E9%B2%81%E6%96%AF%E4%B8%93%E5%88%B6%E5%9B%BD"
+  },
+  "gr_macedonian_emp": {
+    "zh": "马其顿帝国"
+  },
+  "gt_tikal_early_classic": {
+    "zh": "蒂卡尔古典期早段"
+  },
+  "gt_tikal_early_postclassic": {
+    "zh": "蒂卡尔后古典期早段"
+  },
+  "gt_tikal_late_classic": {
+    "zh": "蒂卡尔古典期晚段"
+  },
+  "gt_tikal_terminal_classic": {
+    "zh": "蒂卡尔古典期末段"
+  },
+  "gu_futa_jallon": {
+    "zh": "富塔贾隆"
+  },
+  "hr_croatia_k": {
+    "group": "croatia",
+    "zh": "克罗地亚王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%85%8B%E7%BD%97%E5%9C%B0%E4%BA%9A%E7%8E%8B%E5%9B%BD"
+  },
+  "hu_arpad_dyn": {
+    "zh": "阿尔帕德王朝时期的匈牙利"
+  },
+  "hu_avar_khaganate": {
+    "group": "avar-khaganate",
+    "zh": "阿瓦尔汗国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%98%BF%E7%93%A6%E5%B0%94%E6%B1%97%E5%9B%BD"
+  },
+  "hu_first_rep": {
+    "zh": "匈牙利第一共和国"
+  },
+  "hu_hun_k": {
+    "group": "hunnic",
+    "zh": "匈人帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8C%88%E4%BA%BA%E5%B8%9D%E5%9B%BD"
+  },
+  "hu_hungary_principality": {
+    "zh": "匈牙利大公国"
+  },
+  "hu_hungary_rep": {
+    "zh": "匈牙利共和国"
+  },
+  "hu_k_modern": {
+    "zh": "匈牙利王国"
+  },
+  "hu_later_dyn": {
+    "zh": "安茹及后续王朝时期的匈牙利"
+  },
+  "hu_soviet": {
+    "zh": "苏联影响下的匈牙利"
+  },
+  "ib_banu_ghaniya": {
+    "zh": "加尼亚家族"
+  },
+  "ic_wattara_emp": {
+    "zh": "瓦塔拉帝国"
+  },
+  "id_buni": {
+    "zh": "爪哇布尼文化"
+  },
+  "id_iban_1": {
+    "zh": "布鲁克王朝以前的伊班人"
+  },
+  "id_iban_2": {
+    "zh": "布鲁克王朝及殖民时期的伊班人"
+  },
+  "id_indonesian_rep": {
+    "group": "indonesia",
+    "zh": "印度尼西亚",
+    "wiki": "https://zh.wikipedia.org/wiki/印度尼西亚"
+  },
+  "id_kalingga_k": {
+    "group": "kalingga",
+    "zh": "诃陵",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%AF%83%E9%99%B5"
+  },
+  "id_kediri_k": {
+    "group": "kediri",
+    "zh": "谏义里王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%B0%8F%E4%B9%89%E9%87%8C%E7%8E%8B%E5%9B%BD"
+  },
+  "id_majapahit_k": {
+    "group": "majapahit",
+    "zh": "满者伯夷",
+    "wiki": "https://zh.wikipedia.org/wiki/满者伯夷"
+  },
+  "id_mataram_sultanate": {
+    "group": "mataram",
+    "zh": "马打兰苏丹国",
+    "wiki": "https://zh.wikipedia.org/wiki/马打兰苏丹国"
+  },
+  "id_medang_k": {
+    "group": "medang",
+    "zh": "马打兰王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%A9%AC%E6%89%93%E5%85%B0%E7%8E%8B%E5%9B%BD"
+  },
+  "id_srivijaya_emp": {
+    "group": "srivijaya",
+    "zh": "室利佛逝",
+    "wiki": "https://zh.wikipedia.org/wiki/室利佛逝"
+  },
+  "il_canaan": {
+    "group": "canaan",
+    "zh": "迦南",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%BF%A6%E5%8D%97"
+  },
+  "il_jerusalem_k_1": {
+    "zh": "耶路撒冷王国第一期"
+  },
+  "il_jerusalem_k_2": {
+    "zh": "耶路撒冷王国第二期"
+  },
+  "il_judea": {
+    "group": "judah",
+    "zh": "哈斯蒙尼时期的犹太"
+  },
+  "il_yisrael": {
+    "group": "israel-kingdom",
+    "zh": "以色列王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E4%BB%A5%E8%89%B2%E5%88%97%E7%8E%8B%E5%9B%BD"
+  },
+  "in_achik_1": {
+    "zh": "加罗人早期"
+  },
+  "in_achik_2": {
+    "zh": "加罗人晚期"
+  },
+  "in_ahmadnagar_sultanate": {
+    "zh": "艾哈迈德讷格尔苏丹国"
+  },
+  "in_ayodhya_k": {
+    "zh": "阿逾陀王国"
+  },
+  "in_badami_chalukya_emp": {
+    "zh": "巴达米遮娄其王朝"
+  },
+  "in_bahmani_sultanate": {
+    "group": "bahmani",
+    "zh": "巴赫曼尼苏丹国",
+    "wiki": "https://zh.wikipedia.org/wiki/巴赫曼尼苏丹国"
+  },
+  "in_bijapur_sultanate": {
+    "zh": "比贾布尔苏丹国"
+  },
+  "in_carnatic_sul": {
+    "zh": "卡纳提克苏丹国"
+  },
+  "in_chandela_k": {
+    "zh": "旃陀罗王国"
+  },
+  "in_chauhana_dyn": {
+    "zh": "乔汉王朝"
+  },
+  "in_chaulukya_dyn": {
+    "zh": "古吉拉特遮娄其王朝"
+  },
+  "in_cheras_1": {
+    "group": "chera",
+    "zh": "哲罗王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%93%B2%E7%BD%97%E7%8E%8B%E6%9C%9D"
+  },
+  "in_chola_emp": {
+    "zh": "朱罗帝国"
+  },
+  "in_cholas_1": {
+    "zh": "早期朱罗"
+  },
+  "in_deccan_ia": {
+    "zh": "德干铁器时代"
+  },
+  "in_deccan_nl": {
+    "zh": "德干新石器时代"
+  },
+  "in_delhi_sultanate": {
+    "group": "delhi-sultanate",
+    "zh": "德里苏丹国",
+    "wiki": "https://zh.wikipedia.org/wiki/德里苏丹国"
+  },
+  "in_east_india_co": {
+    "group": "east-india-company",
+    "zh": "东印度公司",
+    "wiki": "https://zh.wikipedia.org/wiki/%E4%B8%9C%E5%8D%B0%E5%BA%A6%E5%85%AC%E5%8F%B8"
+  },
+  "in_gahadavala_dyn": {
+    "zh": "加哈达瓦拉王朝"
+  },
+  "in_ganga_ca": {
+    "zh": "恒河中游铜石并用时代"
+  },
+  "in_ganga_k": {
+    "zh": "恒伽王国"
+  },
+  "in_ganga_nl": {
+    "zh": "恒河中游新石器时代"
+  },
+  "in_gangaridai": {
+    "zh": "恒河里代人"
+  },
+  "in_gauda_k": {
+    "zh": "高达王国"
+  },
+  "in_gupta_emp": {
+    "group": "gupta",
+    "zh": "笈多王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/笈多王朝"
+  },
+  "in_gurjara_pratihara_dyn": {
+    "group": "pratihara",
+    "zh": "瞿折罗－普腊蒂哈腊王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/普腊蒂哈腊王朝"
+  },
+  "in_harsha_emp": {
+    "group": "harsha",
+    "zh": "戒日帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/戒日王"
+  },
+  "in_hoysala_k": {
+    "group": "hoysala",
+    "zh": "曷萨拉王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/曷萨拉王朝"
+  },
+  "in_kadamba_emp": {
+    "group": "kadamba",
+    "zh": "卡丹巴王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E4%B8%B9%E5%B7%B4%E7%8E%8B%E6%9C%9D"
+  },
+  "in_kakatiya_dyn": {
+    "group": "kakatiya",
+    "zh": "卡卡提亚王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E5%8D%A1%E6%8F%90%E4%BA%9A%E7%8E%8B%E6%9C%9D"
+  },
+  "in_kalabhra_dyn": {
+    "group": "kalabhra",
+    "zh": "卡拉布拉王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E6%8B%89%E5%B8%83%E6%8B%89%E7%8E%8B%E6%9C%9D"
+  },
+  "in_kalachuri_emp": {
+    "zh": "卡利亚尼卡拉丘里王朝"
+  },
+  "in_kalyani_chalukya_emp": {
+    "zh": "西遮娄其王朝"
+  },
+  "in_kamarupa_k": {
+    "group": "kamarupa",
+    "zh": "迦摩缕波",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%BF%A6%E6%91%A9%E7%BC%95%E6%B3%A2"
+  },
+  "in_kampili_k": {
+    "zh": "坎皮利王国"
+  },
+  "in_kannauj_varman_dyn": {
+    "zh": "曲女城伐摩王朝"
+  },
+  "in_kanva_dyn": {
+    "group": "kanva",
+    "zh": "甘婆王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%94%98%E5%A9%86%E7%8E%8B%E6%9C%9D"
+  },
+  "in_karkota_dyn": {
+    "group": "karkota",
+    "zh": "卡尔科塔王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E5%B0%94%E7%A7%91%E5%A1%94%E7%8E%8B%E6%9C%9D"
+  },
+  "in_kashmiri_sultanate": {
+    "zh": "克什米尔苏丹国"
+  },
+  "in_lohara_dyn": {
+    "zh": "洛哈拉王朝"
+  },
+  "in_madurai_nayaks": {
+    "zh": "马杜赖纳亚克王朝"
+  },
+  "in_magadha_k": {
+    "group": "magadha",
+    "zh": "摩揭陀",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%91%A9%E6%8F%AD%E9%99%80"
+  },
+  "in_mahajanapada": {
+    "group": "mahajanapadas",
+    "zh": "古印度十六大国时期"
+  },
+  "in_maitraka_dyn": {
+    "zh": "迈特拉卡王朝"
+  },
+  "in_maratha_emp": {
+    "group": "maratha",
+    "zh": "马拉塔帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/马拉塔帝国"
+  },
+  "in_maukhari_dyn": {
+    "zh": "莫克里王朝"
+  },
+  "in_mauryan_emp": {
+    "group": "maurya",
+    "zh": "孔雀王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/孔雀王朝"
+  },
+  "in_mughal_emp": {
+    "group": "mughal",
+    "zh": "莫卧儿帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/莫卧儿帝国"
+  },
+  "in_mysore_k": {
+    "group": "mysore",
+    "zh": "迈索尔王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%BF%88%E7%B4%A2%E5%B0%94%E7%8E%8B%E5%9B%BD"
+  },
+  "in_nanda_dyn": {
+    "group": "nanda",
+    "zh": "难陀王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/难陀王朝"
+  },
+  "in_pala_emp": {
+    "group": "pala",
+    "zh": "波罗王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/波罗王朝"
+  },
+  "in_pallava_emp_2": {
+    "group": "pallava",
+    "zh": "帕拉瓦王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%B8%95%E6%8B%89%E7%93%A6%E7%8E%8B%E6%9C%9D"
+  },
+  "in_pandya_emp_1": {
+    "zh": "早期潘地亚"
+  },
+  "in_pandya_emp_2": {
+    "zh": "潘地亚王朝"
+  },
+  "in_pandya_emp_3": {
+    "zh": "潘地亚帝国"
+  },
+  "in_paramara_dyn": {
+    "group": "paramara",
+    "zh": "帕拉玛拉王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%B8%95%E6%8B%89%E7%8E%9B%E6%8B%89%E7%8E%8B%E6%9C%9D"
+  },
+  "in_post_mauryan_k": {
+    "zh": "孔雀王朝以后的诸国"
+  },
+  "in_rashtrakuta_emp": {
+    "group": "rashtrakuta",
+    "zh": "罗湿陀罗拘陀",
+    "wiki": "https://zh.wikipedia.org/wiki/罗湿陀罗拘陀王朝"
+  },
+  "in_satavahana_emp": {
+    "group": "satavahana",
+    "zh": "萨塔瓦哈纳",
+    "wiki": "https://zh.wikipedia.org/wiki/萨塔瓦哈纳王朝"
+  },
+  "in_sharqi_dyn": {
+    "zh": "沙尔基王朝"
+  },
+  "in_sunga_emp": {
+    "group": "shunga",
+    "zh": "巽伽王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/巽伽王朝"
+  },
+  "in_sur_emp": {
+    "group": "sur",
+    "zh": "苏尔王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%8B%8F%E5%B0%94%E7%8E%8B%E6%9C%9D"
+  },
+  "in_thanjavur_maratha_k": {
+    "zh": "坦贾武尔马拉塔王国"
+  },
+  "in_thanjavur_nayaks": {
+    "zh": "坦贾武尔纳亚克王朝"
+  },
+  "in_utpala_dyn": {
+    "zh": "优钵罗王朝"
+  },
+  "in_vakataka_k": {
+    "group": "vakataka",
+    "zh": "瓦卡塔卡王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%93%A6%E5%8D%A1%E5%A1%94%E5%8D%A1%E7%8E%8B%E6%9C%9D"
+  },
+  "in_vanga_k": {
+    "zh": "旁伽王朝（古孟加拉）"
+  },
+  "in_vijayanagara_emp": {
+    "group": "vijayanagara",
+    "zh": "毗奢耶那伽罗",
+    "wiki": "https://zh.wikipedia.org/wiki/毗奢耶那伽罗帝国"
+  },
+  "in_yadava_dyn": {
+    "zh": "雅达瓦王朝"
+  },
+  "in_yaudheya_rep": {
+    "zh": "耀德耶共和国"
+  },
+  "iq_abbasid_cal_1": {
+    "zh": "阿拔斯哈里发国第一期"
+  },
+  "iq_abbasid_cal_2": {
+    "zh": "阿拔斯哈里发国第二期"
+  },
+  "iq_akkad_emp": {
+    "group": "akkad",
+    "zh": "阿卡德帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/阿卡德帝国"
+  },
+  "iq_babylonia_1": {
+    "zh": "阿摩利时期的巴比伦"
+  },
+  "iq_babylonia_2": {
+    "zh": "加喜特时期的巴比伦"
+  },
+  "iq_bazi_dyn": {
+    "zh": "巴齐王朝"
+  },
+  "iq_dynasty_e": {
+    "zh": "巴比伦埃王朝"
+  },
+  "iq_early_dynastic": {
+    "zh": "美索不达米亚早王朝时期"
+  },
+  "iq_iraq_rep": {
+    "group": "iraq-modern",
+    "zh": "伊拉克",
+    "wiki": "https://zh.wikipedia.org/wiki/伊拉克"
+  },
+  "iq_isin_dynasty2": {
+    "zh": "伊辛第二王朝"
+  },
+  "iq_isin_larsa": {
+    "zh": "伊辛－拉尔萨时期"
+  },
+  "iq_lakhmid_k": {
+    "group": "lakhmids",
+    "zh": "拉赫姆王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%8B%89%E8%B5%AB%E5%A7%86%E7%8E%8B%E5%9B%BD"
+  },
+  "iq_middle_assyrian_emp": {
+    "zh": "中亚述帝国"
+  },
+  "iq_neo_assyrian_emp": {
+    "zh": "新亚述帝国"
+  },
+  "iq_neo_babylonian_emp": {
+    "group": "neo-babylonian",
+    "zh": "新巴比伦",
+    "wiki": "https://zh.wikipedia.org/wiki/新巴比伦王国"
+  },
+  "iq_parthian_emp_2": {
+    "zh": "安息帝国第二期"
+  },
+  "iq_so_mesopotamia_nl": {
+    "zh": "南美索不达米亚新石器时代"
+  },
+  "iq_ubaid": {
+    "zh": "欧贝德文化"
+  },
+  "iq_ur_dyn_3": {
+    "zh": "乌尔第三王朝"
+  },
+  "iq_uruk": {
+    "zh": "乌鲁克时期"
+  },
+  "ir_achaemenid_emp": {
+    "group": "achaemenid",
+    "zh": "阿契美尼德帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/阿契美尼德帝国"
+  },
+  "ir_ak_koyunlu": {
+    "group": "aq-qoyunlu",
+    "zh": "白羊王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%99%BD%E7%BE%8A%E7%8E%8B%E6%9C%9D"
+  },
+  "ir_atropatene_k": {
+    "group": "atropatene",
+    "zh": "阿特罗巴特那",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%98%BF%E7%89%B9%E7%BD%97%E5%B7%B4%E7%89%B9%E9%82%A3"
+  },
+  "ir_buyid_confederation": {
+    "group": "buyid",
+    "zh": "白益王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/白益王朝"
+  },
+  "ir_elam_1": {
+    "zh": "埃兰 · 阿万王朝第一期"
+  },
+  "ir_elam_2": {
+    "zh": "埃兰 · 西马什基时期"
+  },
+  "ir_elam_3": {
+    "zh": "埃兰 · 苏卡尔马赫早期"
+  },
+  "ir_elam_4": {
+    "zh": "埃兰 · 苏卡尔马赫晚期"
+  },
+  "ir_elam_5": {
+    "zh": "埃兰 · 基迪努时期"
+  },
+  "ir_elam_6": {
+    "zh": "埃兰 · 伊吉哈尔基时期"
+  },
+  "ir_elam_7": {
+    "zh": "埃兰 · 舒特鲁克时期"
+  },
+  "ir_elam_8": {
+    "zh": "埃兰 · 危机时期"
+  },
+  "ir_elymais_2": {
+    "zh": "埃利迈斯第二期"
+  },
+  "ir_il_khanate": {
+    "group": "ilkhanate",
+    "zh": "伊儿汗国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E4%BC%8A%E5%84%BF%E6%B1%97%E5%9B%BD"
+  },
+  "ir_islamic_rep": {
+    "zh": "伊朗伊斯兰共和国"
+  },
+  "ir_jayarid_khanate": {
+    "group": "jalayirid",
+    "zh": "哲拉伊尔王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%93%B2%E6%8B%89%E4%BC%8A%E5%B0%94%E7%8E%8B%E6%9C%9D"
+  },
+  "ir_median_emp": {
+    "group": "median",
+    "zh": "米底王国",
+    "wiki": "https://zh.wikipedia.org/wiki/米底王国"
+  },
+  "ir_neo_elam_1": {
+    "zh": "埃兰 · 第一期"
+  },
+  "ir_neo_elam_2": {
+    "zh": "埃兰 · 第二期"
+  },
+  "ir_neo_elam_3": {
+    "zh": "埃兰 · 第三期"
+  },
+  "ir_pahlavi_dyn": {
+    "group": "pahlavi",
+    "zh": "巴列维王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/巴列维王朝"
+  },
+  "ir_parthian_emp_1": {
+    "zh": "安息帝国第一期"
+  },
+  "ir_qajar_dyn": {
+    "group": "qajar",
+    "zh": "卡扎尔王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/卡扎尔王朝"
+  },
+  "ir_safavid_emp": {
+    "group": "safavid",
+    "zh": "萨法维王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/萨法维王朝"
+  },
+  "ir_saffarid_emp": {
+    "group": "saffarid",
+    "zh": "萨法尔王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%90%A8%E6%B3%95%E5%B0%94%E7%8E%8B%E6%9C%9D"
+  },
+  "ir_sassanid_emp_1": {
+    "zh": "萨珊帝国第一期"
+  },
+  "ir_sassanid_emp_2": {
+    "zh": "萨珊帝国第二期"
+  },
+  "ir_seleucid_emp": {
+    "group": "seleucid",
+    "zh": "塞琉古帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/塞琉古帝国"
+  },
+  "ir_seljuk_sultanate": {
+    "group": "seljuk",
+    "zh": "塞尔柱帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/塞尔柱帝国"
+  },
+  "ir_susa_1": {
+    "zh": "苏萨 · 第一期"
+  },
+  "ir_susa_2": {
+    "zh": "苏萨 · 第二期"
+  },
+  "ir_susa_3": {
+    "zh": "苏萨 · 第三期"
+  },
+  "ir_susiana_a": {
+    "zh": "苏西亚纳甲期"
+  },
+  "ir_susiana_archaic": {
+    "zh": "苏西亚纳穆罕默德·贾法尔期"
+  },
+  "ir_susiana_b": {
+    "zh": "苏西亚纳乙期"
+  },
+  "ir_susiana_formative": {
+    "zh": "伊朗地区形成期"
+  },
+  "ir_susiana_pre_ceramic": {
+    "zh": "伊朗地区前陶期"
+  },
+  "ir_susiana_ubaid_1": {
+    "zh": "苏西亚纳 · 欧贝德早期"
+  },
+  "ir_susiana_ubaid_2": {
+    "zh": "苏西亚纳 · 欧贝德晚期"
+  },
+  "is_icelandic_commonwealth": {
+    "group": "iceland",
+    "zh": "冰岛",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%86%B0%E5%B2%9B"
+  },
+  "it_florence_rep": {
+    "group": "florence",
+    "zh": "佛罗伦萨共和国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E4%BD%9B%E7%BD%97%E4%BC%A6%E8%90%A8%E5%85%B1%E5%92%8C%E5%9B%BD"
+  },
+  "it_genoa_rep_1": {
+    "zh": "热那亚共和国第一期"
+  },
+  "it_genoa_rep_2": {
+    "zh": "热那亚共和国第二期"
+  },
+  "it_genoa_rep_3": {
+    "zh": "热那亚共和国第三期"
+  },
+  "it_italian_k": {
+    "group": "italy",
+    "zh": "意大利",
+    "wiki": "https://zh.wikipedia.org/wiki/意大利"
+  },
+  "it_italian_rep": {
+    "zh": "意大利共和国"
+  },
+  "it_italy_k": {
+    "zh": "古代晚期的意大利王国"
+  },
+  "it_latium_ba": {
+    "zh": "拉丁姆 · 青铜时代"
+  },
+  "it_latium_ca": {
+    "zh": "拉丁姆 · 铜器时代"
+  },
+  "it_latium_ia": {
+    "zh": "拉丁姆 · 铁器时代"
+  },
+  "it_lombard_k": {
+    "group": "lombard",
+    "zh": "伦巴第王国",
+    "wiki": "https://zh.wikipedia.org/wiki/伦巴第王国"
+  },
+  "it_milan_duc_1": {
+    "zh": "米兰公国第一期"
+  },
+  "it_milan_duc_2": {
+    "zh": "米兰公国第二期"
+  },
+  "it_naples_k": {
+    "zh": "那不勒斯王国"
+  },
+  "it_ostrogoth_k": {
+    "zh": "东哥特王国"
+  },
+  "it_papal_state_1": {
+    "zh": "教宗国中世纪盛期"
+  },
+  "it_papal_state_2": {
+    "zh": "文艺复兴时期的教宗国"
+  },
+  "it_papal_state_3": {
+    "zh": "近代早期的教宗国（一）"
+  },
+  "it_papal_state_4": {
+    "zh": "近代早期的教宗国（二）"
+  },
+  "it_ravenna_exarchate": {
+    "group": "exarchate-ravenna",
+    "zh": "拉文纳总督区",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%8B%89%E6%96%87%E7%BA%B3%E6%80%BB%E7%9D%A3%E5%8C%BA"
+  },
+  "it_republic_restoration": {
+    "zh": "意大利共和国复辟时期（原资料分期）"
+  },
+  "it_roman_k": {
+    "group": "roman-kingdom",
+    "zh": "罗马王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%BD%97%E9%A9%AC%E7%8E%8B%E5%9B%BD"
+  },
+  "it_roman_principate": {
+    "group": "roman-empire",
+    "zh": "罗马帝国元首制时期",
+    "wiki": "https://zh.wikipedia.org/wiki/罗马帝国"
+  },
+  "it_roman_rep_1": {
+    "group": "roman-republic",
+    "zh": "罗马共和国早期",
+    "wiki": "https://zh.wikipedia.org/wiki/罗马共和国"
+  },
+  "it_roman_rep_2": {
+    "group": "roman-republic",
+    "zh": "罗马共和国中期",
+    "wiki": "https://zh.wikipedia.org/wiki/罗马共和国"
+  },
+  "it_roman_rep_3": {
+    "group": "roman-republic",
+    "zh": "罗马共和国晚期",
+    "wiki": "https://zh.wikipedia.org/wiki/罗马共和国"
+  },
+  "it_sicily_k_1": {
+    "zh": "诺曼时期的西西里"
+  },
+  "it_sicily_k_2": {
+    "zh": "霍亨斯陶芬与安茹王朝时期的西西里"
+  },
+  "it_st_peter_rep_1": {
+    "zh": "圣彼得共和国第一期"
+  },
+  "it_st_peter_rep_2": {
+    "zh": "罗马圣彼得共和国第二期"
+  },
+  "it_tuscany_grand_duc": {
+    "group": "tuscany",
+    "zh": "托斯卡纳大公国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%89%98%E6%96%AF%E5%8D%A1%E7%BA%B3%E5%A4%A7%E5%85%AC%E5%9B%BD"
+  },
+  "it_two_sicilies_k": {
+    "zh": "两西西里王国"
+  },
+  "it_venetian_rep_3": {
+    "zh": "威尼斯共和国第三期"
+  },
+  "it_venetian_rep_4": {
+    "zh": "威尼斯共和国第四期"
+  },
+  "it_western_roman_emp": {
+    "group": "western-roman",
+    "zh": "西罗马帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/西罗马帝国"
+  },
+  "jo_ghassanid_k": {
+    "zh": "加萨尼王国"
+  },
+  "jo_nabataean_k": {
+    "group": "nabataean",
+    "zh": "纳巴泰王国",
+    "wiki": "https://zh.wikipedia.org/wiki/纳巴泰王国"
+  },
+  "jp_ashikaga": {
+    "group": "muromachi",
+    "zh": "室町幕府",
+    "wiki": "https://zh.wikipedia.org/wiki/室町幕府"
+  },
+  "jp_asuka": {
+    "group": "asuka",
+    "zh": "飞鸟时代",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%A3%9E%E9%B8%9F%E6%97%B6%E4%BB%A3"
+  },
+  "jp_azuchi_momoyama": {
+    "group": "azuchi-momoyama",
+    "zh": "安土桃山时代",
+    "wiki": "https://zh.wikipedia.org/wiki/安土桃山时代"
+  },
+  "jp_heian": {
+    "group": "heian",
+    "zh": "日本平安时代",
+    "wiki": "https://zh.wikipedia.org/wiki/平安时代",
+    "summary": "以京都为中心，贵族文化与假名文学高度繁荣。"
+  },
+  "jp_japan_modern": {
+    "group": "japan",
+    "zh": "日本",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC"
+  },
+  "jp_japan_occupation": {
+    "zh": "盟军占领下的日本"
+  },
+  "jp_japanese_emp": {
+    "group": "empire-of-japan",
+    "zh": "大日本帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E6%97%A5%E6%9C%AC%E5%B8%9D%E5%9B%BD"
+  },
+  "jp_jomon_1": {
+    "zh": "日本绳文草创期"
+  },
+  "jp_jomon_2": {
+    "zh": "日本绳文早期"
+  },
+  "jp_jomon_3": {
+    "zh": "日本绳文前期"
+  },
+  "jp_jomon_4": {
+    "zh": "日本绳文中期"
+  },
+  "jp_jomon_5": {
+    "zh": "日本绳文后期"
+  },
+  "jp_jomon_6": {
+    "zh": "日本绳文晚期"
+  },
+  "jp_kamakura": {
+    "group": "kamakura",
+    "zh": "镰仓幕府",
+    "wiki": "https://zh.wikipedia.org/wiki/镰仓幕府"
+  },
+  "jp_kofun": {
+    "group": "kofun",
+    "zh": "古坟时代",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8F%A4%E5%9D%9F%E6%97%B6%E4%BB%A3"
+  },
+  "jp_nara": {
+    "group": "nara",
+    "zh": "奈良时代",
+    "wiki": "https://zh.wikipedia.org/wiki/奈良时代"
+  },
+  "jp_sengoku_jidai": {
+    "group": "sengoku",
+    "zh": "日本战国时代",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%88%98%E5%9B%BD%E6%97%B6%E4%BB%A3_(%E6%97%A5%E6%9C%AC)"
+  },
+  "jp_tokugawa_shogunate": {
+    "group": "edo",
+    "zh": "江户幕府",
+    "wiki": "https://zh.wikipedia.org/wiki/江户幕府"
+  },
+  "jp_yayoi": {
+    "group": "yayoi",
+    "zh": "弥生时代",
+    "wiki": "https://zh.wikipedia.org/wiki/弥生时代"
+  },
+  "kg_kara_khanid_dyn": {
+    "group": "kara-khanid",
+    "zh": "喀喇汗王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/喀喇汗国"
+  },
+  "kg_western_turk_khaganate": {
+    "zh": "西突厥汗国"
+  },
+  "kh_angkor_1": {
+    "zh": "吴哥早期"
+  },
+  "kh_angkor_2": {
+    "zh": "吴哥古典期"
+  },
+  "kh_angkor_3": {
+    "zh": "吴哥晚期"
+  },
+  "kh_cambodia_ba": {
+    "zh": "柬埔寨青铜时代"
+  },
+  "kh_cambodia_ia": {
+    "zh": "柬埔寨铁器时代"
+  },
+  "kh_chenla": {
+    "group": "chenla",
+    "zh": "真腊",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%9C%9F%E8%85%8A"
+  },
+  "kh_funan_1": {
+    "zh": "扶南第一期"
+  },
+  "kh_funan_2": {
+    "zh": "扶南第二期"
+  },
+  "kh_khmer_k": {
+    "zh": "高棉王国"
+  },
+  "ko_korean_democratic_peoples_rep": {
+    "group": "north-korea",
+    "zh": "朝鲜民主主义人民共和国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%9C%9D%E9%B2%9C%E6%B0%91%E4%B8%BB%E4%B8%BB%E4%B9%89%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD"
+  },
+  "ko_korean_rep": {
+    "group": "korea-modern",
+    "zh": "大韩民国",
+    "wiki": "https://zh.wikipedia.org/wiki/朝鲜半岛"
+  },
+  "kr_balhae_k": {
+    "group": "balhae",
+    "zh": "渤海国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%B8%A4%E6%B5%B7%E5%9B%BD"
+  },
+  "kr_goguryeo_k": {
+    "group": "goguryeo",
+    "zh": "高句丽",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%AB%98%E5%8F%A5%E4%B8%BD"
+  },
+  "kr_goryeo_k": {
+    "group": "goryeo",
+    "zh": "高丽",
+    "wiki": "https://zh.wikipedia.org/wiki/高丽",
+    "summary": "统一朝鲜半岛的王朝，以青瓷和佛教文化闻名。"
+  },
+  "kr_joseon": {
+    "group": "joseon",
+    "zh": "朝鲜王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/朝鲜王朝"
+  },
+  "kz_andronovo": {
+    "group": "andronovo",
+    "zh": "安德罗诺沃文化",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%AE%89%E5%BE%B7%E7%BD%97%E8%AF%BA%E6%B2%83%E6%96%87%E5%8C%96"
+  },
+  "kz_chionite": {
+    "zh": "匈尼特人"
+  },
+  "kz_kazakh_khanate_1": {
+    "zh": "哈萨克汗国第一期"
+  },
+  "kz_kazakh_khanate_2": {
+    "zh": "哈萨克汗国第二期"
+  },
+  "kz_kimek_conf": {
+    "zh": "基马克－钦察联盟"
+  },
+  "kz_oghuz_state": {
+    "zh": "乌古斯叶护国"
+  },
+  "kz_oirat": {
+    "group": "oirat",
+    "zh": "瓦剌",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%93%A6%E5%89%8C"
+  },
+  "kz_yueban": {
+    "zh": "悦般"
+  },
+  "la_lan_xang_k": {
+    "group": "lan-xang",
+    "zh": "澜沧王国",
+    "wiki": "https://zh.wikipedia.org/wiki/澜沧王国"
+  },
+  "lb_phoenician_emp": {
+    "group": "phoenicia",
+    "zh": "腓尼基城邦",
+    "wiki": "https://zh.wikipedia.org/wiki/腓尼基"
+  },
+  "lt_lithuania_grand_duc": {
+    "group": "lithuania",
+    "zh": "立陶宛大公国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%AB%8B%E9%99%B6%E5%AE%9B%E5%A4%A7%E5%85%AC%E5%9B%BD"
+  },
+  "ma_alawi_dyn_1": {
+    "zh": "阿拉维王朝第一期"
+  },
+  "ma_alawi_dyn_2": {
+    "zh": "阿拉维王朝第二期"
+  },
+  "ma_almohad_emp": {
+    "group": "almohad",
+    "zh": "穆瓦希德王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%A9%86%E7%93%A6%E5%B8%8C%E5%BE%B7%E7%8E%8B%E6%9C%9D"
+  },
+  "ma_almoravid_dyn": {
+    "group": "almoravid",
+    "zh": "穆拉比特王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%A9%86%E6%8B%89%E6%AF%94%E7%89%B9%E7%8E%8B%E6%9C%9D"
+  },
+  "ma_idrisid_dyn": {
+    "group": "idrisid",
+    "zh": "伊德里斯王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E4%BC%8A%E5%BE%B7%E9%87%8C%E6%96%AF%E7%8E%8B%E6%9C%9D"
+  },
+  "ma_marinid_dyn": {
+    "group": "marinid",
+    "zh": "马林王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%A9%AC%E6%9E%97%E7%8E%8B%E6%9C%9D"
+  },
+  "ma_mauretania": {
+    "zh": "毛里塔尼亚古国"
+  },
+  "ma_saadi_sultanate": {
+    "group": "saadi",
+    "zh": "萨阿德王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%90%A8%E9%98%BF%E5%BE%B7%E7%8E%8B%E6%9C%9D"
+  },
+  "ma_wattasid_dyn": {
+    "group": "wattasid",
+    "zh": "瓦塔斯王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%93%A6%E5%A1%94%E6%96%AF%E7%8E%8B%E6%9C%9D"
+  },
+  "md_moldavia_principality_1": {
+    "zh": "摩尔达维亚公国第一期"
+  },
+  "md_moldavia_principality_2": {
+    "zh": "摩尔达维亚公国第二期"
+  },
+  "md_moldavia_principality_3": {
+    "zh": "摩尔达维亚公国第三期"
+  },
+  "ml_bamana_k": {
+    "zh": "班巴拉王国"
+  },
+  "ml_jenne_jeno_1": {
+    "zh": "杰内杰诺第一期"
+  },
+  "ml_jenne_jeno_2": {
+    "zh": "杰内杰诺第二期"
+  },
+  "ml_jenne_jeno_3": {
+    "zh": "杰内杰诺第三期"
+  },
+  "ml_jenne_jeno_4": {
+    "zh": "杰内杰诺第四期"
+  },
+  "ml_mali_emp": {
+    "group": "mali",
+    "zh": "马里帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/马里帝国"
+  },
+  "ml_segou_k": {
+    "zh": "塞古王国"
+  },
+  "ml_songhai_1": {
+    "zh": "桑海帝国"
+  },
+  "ml_songhai_2": {
+    "zh": "桑海帝国阿斯基亚王朝"
+  },
+  "mm_ava_k": {
+    "group": "ava",
+    "zh": "阿瓦王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%98%BF%E7%93%A6%E7%8E%8B%E6%9C%9D"
+  },
+  "mm_bagan": {
+    "group": "pagan",
+    "zh": "蒲甘王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/蒲甘王朝"
+  },
+  "mn_hunnu_early": {
+    "zh": "早期匈奴"
+  },
+  "mn_hunnu_emp": {
+    "zh": "匈奴帝国联盟"
+  },
+  "mn_hunnu_late": {
+    "zh": "晚期匈奴"
+  },
+  "mn_khitan_1": {
+    "group": "liao",
+    "zh": "辽朝",
+    "wiki": "https://zh.wikipedia.org/wiki/辽朝",
+    "summary": "契丹建立的北族王朝，兼采草原制度与中原行政体系。"
+  },
+  "mn_mongol_early": {
+    "group": "early-mongols",
+    "zh": "早期蒙古诸部",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%92%99%E5%8F%A4%E5%8E%86%E5%8F%B2",
+    "summary": "蒙古高原上逐步结成联盟的部族。1206 年，铁木真统一诸部，建立蒙古帝国。"
+  },
+  "mn_mongol_emp": {
+    "group": "mongol-empire",
+    "zh": "蒙古帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/蒙古帝国",
+    "summary": "世界史上最大陆地帝国，重塑欧亚贸易与政治格局。"
+  },
+  "mn_mongol_late": {
+    "group": "late-mongols",
+    "zh": "元以后蒙古诸部",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%92%99%E5%8F%A4%E5%8E%86%E5%8F%B2"
+  },
+  "mn_mongolia_peoples_rep": {
+    "group": "mongolia",
+    "zh": "蒙古人民共和国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%92%99%E5%8F%A4%E5%9B%BD"
+  },
+  "mn_rouran_khaganate": {
+    "group": "rouran",
+    "zh": "柔然",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%9F%94%E7%84%B6"
+  },
+  "mn_shiwei": {
+    "group": "shiwei",
+    "zh": "室韦",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%AE%A4%E9%9F%A6"
+  },
+  "mn_turk_khaganate_1": {
+    "zh": "东突厥汗国"
+  },
+  "mn_turk_khaganate_2": {
+    "zh": "后突厥汗国"
+  },
+  "mn_uygur_khaganate": {
+    "group": "uighur-khaganate",
+    "zh": "回鹘汗国",
+    "wiki": "https://zh.wikipedia.org/wiki/回鹘汗国"
+  },
+  "mn_xianbei": {
+    "group": "xianbei",
+    "zh": "鲜卑",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%B2%9C%E5%8D%91"
+  },
+  "mn_zungharian_emp": {
+    "group": "zunghar",
+    "zh": "准噶尔汗国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%87%86%E5%99%B6%E5%B0%94%E6%B1%97%E5%9B%BD"
+  },
+  "mr_wagadu_1": {
+    "zh": "瓦加杜帝国早期"
+  },
+  "mr_wagadu_2": {
+    "zh": "瓦加杜帝国中期"
+  },
+  "mr_wagadu_3": {
+    "zh": "瓦加杜帝国晚期"
+  },
+  "mw_early_maravi": {
+    "zh": "马拉维早期"
+  },
+  "mw_maravi_emp": {
+    "zh": "马拉维帝国"
+  },
+  "mw_northern_maravi_k": {
+    "zh": "北马拉维王国"
+  },
+  "mw_pre_maravi": {
+    "zh": "马拉维形成以前"
+  },
+  "mx_aztec_emp": {
+    "zh": "阿兹特克帝国"
+  },
+  "mx_basin_of_mexico_1": {
+    "zh": "墨西哥谷地 · 古风期"
+  },
+  "mx_basin_of_mexico_10": {
+    "zh": "墨西哥谷地后古典中期"
+  },
+  "mx_basin_of_mexico_2": {
+    "zh": "墨西哥谷地 · 形成期初段"
+  },
+  "mx_basin_of_mexico_3": {
+    "zh": "墨西哥谷地 · 形成期早段"
+  },
+  "mx_basin_of_mexico_4": {
+    "zh": "墨西哥谷地 · 形成期中段"
+  },
+  "mx_basin_of_mexico_5": {
+    "zh": "墨西哥谷地 · 形成期晚段"
+  },
+  "mx_basin_of_mexico_6": {
+    "zh": "墨西哥谷地 · 形成期末段"
+  },
+  "mx_basin_of_mexico_7": {
+    "zh": "墨西哥谷地 · 古典期"
+  },
+  "mx_basin_of_mexico_8": {
+    "zh": "墨西哥谷地 · 古典过渡期"
+  },
+  "mx_maya_classic": {
+    "zh": "古典期玛雅"
+  },
+  "mx_mexico_1": {
+    "zh": "墨西哥合众国早期"
+  },
+  "mx_mexico_2": {
+    "zh": "墨西哥合众国晚期"
+  },
+  "mx_monte_alban_1_early": {
+    "zh": "阿尔班山 · 第一期早段"
+  },
+  "mx_monte_alban_1_late": {
+    "zh": "阿尔班山 · 第一期晚段"
+  },
+  "mx_monte_alban_2": {
+    "zh": "阿尔班山 · 第二期"
+  },
+  "mx_monte_alban_3_a": {
+    "zh": "阿尔班山 · 第三期"
+  },
+  "mx_monte_alban_3_b_4": {
+    "zh": "阿尔班山第三期乙段至第四期"
+  },
+  "mx_monte_alban_5": {
+    "zh": "阿尔班山 · 第五期"
+  },
+  "mx_monte_alban_5_a": {
+    "zh": "阿尔班山 · 第五期后古典早段"
+  },
+  "mx_monte_alban_5_b": {
+    "zh": "阿尔班山 · 第五期后古典晚段"
+  },
+  "mx_rosario": {
+    "zh": "瓦哈卡罗萨里奥期"
+  },
+  "mx_san_jose": {
+    "zh": "瓦哈卡圣何塞期"
+  },
+  "mx_tierras_largas": {
+    "zh": "瓦哈卡蒂耶拉斯拉尔加斯期"
+  },
+  "mx_toltec": {
+    "group": "toltec",
+    "zh": "托尔特克",
+    "wiki": "https://zh.wikipedia.org/wiki/托尔特克"
+  },
+  "mx_united_mexican_states_1": {
+    "zh": "墨西哥合众国第一期"
+  },
+  "my_malacca_sultanate": {
+    "zh": "马六甲苏丹国"
+  },
+  "my_malacca_sultanate_22222": {
+    "zh": "马六甲苏丹国"
+  },
+  "ni_allada_k": {
+    "zh": "阿拉达王国"
+  },
+  "ni_aro": {
+    "zh": "阿罗"
+  },
+  "ni_benin_emp": {
+    "group": "benin-kingdom",
+    "zh": "贝宁王国",
+    "wiki": "https://zh.wikipedia.org/wiki/贝宁王国"
+  },
+  "ni_bornu_emp": {
+    "zh": "加涅姆－博尔努"
+  },
+  "ni_dahomey_k": {
+    "zh": "达荷美王国"
+  },
+  "ni_formative_yoruba": {
+    "zh": "约鲁巴形成期晚段"
+  },
+  "ni_hausa_k": {
+    "group": "hausa",
+    "zh": "豪萨诸城邦",
+    "wiki": "https://zh.wikipedia.org/wiki/豪萨诸城邦"
+  },
+  "ni_igala_k": {
+    "zh": "伊加拉"
+  },
+  "ni_igodomingodo": {
+    "zh": "伊戈多米戈多王国"
+  },
+  "ni_kwararafa": {
+    "zh": "夸拉拉法"
+  },
+  "ni_nok_1": {
+    "zh": "诺克文化中晚期"
+  },
+  "ni_nok_2": {
+    "zh": "诺克文化中晚期"
+  },
+  "ni_nri_k": {
+    "zh": "恩里王国"
+  },
+  "ni_oyo_emp_1": {
+    "zh": "奥约"
+  },
+  "ni_oyo_emp_2": {
+    "zh": "奥约帝国"
+  },
+  "ni_proto_yoruba": {
+    "zh": "原始约鲁巴社会"
+  },
+  "ni_proto_yoruboid": {
+    "zh": "原始约鲁巴语支社会"
+  },
+  "ni_sokoto_cal": {
+    "group": "sokoto",
+    "zh": "索科托哈里发",
+    "wiki": "https://zh.wikipedia.org/wiki/索科托哈里发"
+  },
+  "ni_whydah_k": {
+    "zh": "维达王国"
+  },
+  "ni_wukari_fed": {
+    "zh": "武卡里联邦"
+  },
+  "ni_yoruba_classic": {
+    "group": "ife",
+    "zh": "伊费",
+    "wiki": "https://zh.wikipedia.org/wiki/%E4%BC%8A%E8%B4%B9"
+  },
+  "nl_dutch_emp_1": {
+    "zh": "荷兰帝国"
+  },
+  "nl_dutch_emp_2": {
+    "zh": "荷兰帝国晚期"
+  },
+  "no_norway_k_1": {
+    "zh": "挪威王国早期"
+  },
+  "no_norway_k_2": {
+    "zh": "挪威王国第二期"
+  },
+  "no_norway_k_modern": {
+    "zh": "近现代挪威王国"
+  },
+  "no_viking_settlements": {
+    "group": "viking",
+    "zh": "维京世界",
+    "wiki": "https://zh.wikipedia.org/wiki/维京时代"
+  },
+  "om_azd": {
+    "zh": "阿曼阿兹德部落"
+  },
+  "om_busaidi_imamate_1": {
+    "zh": "阿曼与马斯喀特伊玛目国"
+  },
+  "om_nabhani_imamate": {
+    "zh": "阿曼伊玛目国"
+  },
+  "om_yaruba_imamate": {
+    "zh": "雅鲁巴王朝时期的阿曼"
+  },
+  "pa_cocle_1": {
+    "zh": "大科克莱早期"
+  },
+  "pa_cocle_2": {
+    "zh": "大科克莱中期"
+  },
+  "pa_cocle_3": {
+    "zh": "大科克莱晚期"
+  },
+  "pa_la_mula_sarigua": {
+    "zh": "拉穆拉－萨里瓜文化"
+  },
+  "pa_monagrillo": {
+    "zh": "莫纳格里略文化"
+  },
+  "pe_cuzco_1": {
+    "zh": "库斯科形成期晚段"
+  },
+  "pe_cuzco_2": {
+    "zh": "库斯科早期中间期（一）"
+  },
+  "pe_cuzco_3": {
+    "zh": "库斯科早期中间期（二）"
+  },
+  "pe_cuzco_5": {
+    "zh": "库斯科晚期中间期（一）"
+  },
+  "pe_cuzco_6": {
+    "zh": "库斯科晚期中间期（二）"
+  },
+  "pe_inca_emp": {
+    "group": "inca",
+    "zh": "印加帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/印加帝国"
+  },
+  "pe_wari_emp": {
+    "group": "wari",
+    "zh": "瓦里帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/瓦里文化"
+  },
+  "pg_orokaiva_colonial": {
+    "zh": "殖民时期的奥罗凯瓦人"
+  },
+  "pg_orokaiva_pre_colonial": {
+    "zh": "殖民以前的奥罗凯瓦人"
+  },
+  "ph_philippines_rep": {
+    "group": "philippines",
+    "zh": "菲律宾",
+    "wiki": "https://zh.wikipedia.org/wiki/菲律宾"
+  },
+  "pk_indo_greek_k": {
+    "group": "indo-greek",
+    "zh": "印度-希腊王国",
+    "wiki": "https://zh.wikipedia.org/wiki/印度-希腊王国"
+  },
+  "pk_indo_parthian_k": {
+    "group": "indo-parthian",
+    "zh": "印度-帕提亚王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8D%B0%E5%BA%A6-%E5%B8%95%E6%8F%90%E4%BA%9A%E7%8E%8B%E5%9B%BD"
+  },
+  "pk_kachi_ca": {
+    "zh": "卡奇平原 · 铜石并用时代"
+  },
+  "pk_kachi_enl": {
+    "zh": "卡奇平原 · 无陶新石器时代"
+  },
+  "pk_kachi_lnl": {
+    "zh": "卡奇平原 · 有陶新石器时代"
+  },
+  "pk_kachi_post_urban": {
+    "zh": "卡奇平原 · 后城市期"
+  },
+  "pk_kachi_pre_urban": {
+    "zh": "卡奇平原 · 前城市期"
+  },
+  "pk_kachi_proto_historic": {
+    "zh": "卡奇平原 · 原史时期"
+  },
+  "pk_kachi_urban_1": {
+    "zh": "卡奇平原 · 城市期（一）"
+  },
+  "pk_kachi_urban_2": {
+    "zh": "卡奇平原 · 城市期（二）"
+  },
+  "pk_pakistan_islamic_rep": {
+    "group": "pakistan",
+    "zh": "巴基斯坦",
+    "wiki": "https://zh.wikipedia.org/wiki/巴基斯坦"
+  },
+  "pk_samma_dyn": {
+    "zh": "信德萨玛王朝"
+  },
+  "pk_sind_abbasid_fatimid": {
+    "zh": "信德的阿拔斯－法蒂玛时期"
+  },
+  "pk_western_satraps": {
+    "group": "western-kshatrapas",
+    "zh": "西萨特拉普",
+    "wiki": "https://zh.wikipedia.org/wiki/西萨特拉普"
+  },
+  "pl_jagiellonian_dyn": {
+    "zh": "波兰－立陶宛王国"
+  },
+  "pl_piast_dyn_1": {
+    "zh": "波兰皮雅斯特王朝第一期"
+  },
+  "pl_piast_dyn_2": {
+    "zh": "波兰皮雅斯特王朝第二期"
+  },
+  "pl_poland_lithuania_commonwealth": {
+    "zh": "波兰立陶宛联邦"
+  },
+  "pl_poland_rep": {
+    "zh": "波兰共和国（1990年起的资料分期）"
+  },
+  "pl_polish_peoples_rep": {
+    "zh": "波兰人民共和国"
+  },
+  "pl_polish_rep_1": {
+    "zh": "波兰共和国第一期"
+  },
+  "pl_teutonic_order": {
+    "group": "teutonic-order",
+    "zh": "条顿骑士团",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%9D%A1%E9%A1%BF%E9%AA%91%E5%A3%AB%E5%9B%A2"
+  },
+  "pt_portugal_k": {
+    "zh": "葡萄牙王国"
+  },
+  "pt_portuguese_emp_1": {
+    "zh": "文艺复兴时期的葡萄牙帝国"
+  },
+  "pt_portuguese_emp_2": {
+    "zh": "近代早期的葡萄牙帝国"
+  },
+  "pt_suebi_k": {
+    "group": "suebi",
+    "zh": "苏维汇王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%8B%8F%E7%BB%B4%E6%B1%87%E7%8E%8B%E5%9B%BD"
+  },
+  "ro_transylvania_principality": {
+    "zh": "特兰西瓦尼亚公国"
+  },
+  "ro_wallachia_principality_1": {
+    "zh": "瓦拉几亚公国第一期"
+  },
+  "ro_wallachia_principality_2": {
+    "zh": "瓦拉几亚公国第二期"
+  },
+  "ro_wallachia_principality_3": {
+    "zh": "瓦拉几亚公国第三期"
+  },
+  "rs_gepid_k": {
+    "group": "gepids",
+    "zh": "格皮德王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%A0%BC%E7%9A%AE%E5%BE%B7%E7%8E%8B%E5%9B%BD"
+  },
+  "rs_serbia_k": {
+    "group": "serbia",
+    "zh": "塞尔维亚",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A"
+  },
+  "ru_astrakhan_khanate": {
+    "group": "astrakhan",
+    "zh": "阿斯特拉罕汗国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%98%BF%E6%96%AF%E7%89%B9%E6%8B%89%E7%BD%95%E6%B1%97%E5%9B%BD"
+  },
+  "ru_crimean_khanate": {
+    "group": "crimean-khanate",
+    "zh": "克里米亚汗国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%85%8B%E9%87%8C%E7%B1%B3%E4%BA%9A%E6%B1%97%E5%9B%BD"
+  },
+  "ru_golden_horde": {
+    "group": "golden-horde",
+    "zh": "金帐汗国",
+    "wiki": "https://zh.wikipedia.org/wiki/金帐汗国"
+  },
+  "ru_kazan_khanate": {
+    "group": "kazan-khanate",
+    "zh": "喀山汗国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%96%80%E5%B1%B1%E6%B1%97%E5%9B%BD"
+  },
+  "ru_khazar_emp": {
+    "group": "khazar",
+    "zh": "可萨汗国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8F%AF%E8%90%A8%E6%B1%97%E5%9B%BD"
+  },
+  "ru_moskva_mongolian_period": {
+    "zh": "蒙古时期的莫斯科大公国"
+  },
+  "ru_moskva_rurik_dyn": {
+    "zh": "留里克王朝时期的莫斯科大公国"
+  },
+  "ru_novgorod_land": {
+    "zh": "基辅罗斯时期的诺夫哥罗德"
+  },
+  "ru_novgorod_rep": {
+    "zh": "诺夫哥罗德共和国"
+  },
+  "ru_romanov_dyn_1": {
+    "zh": "罗曼诺夫王朝时期的俄国（一）"
+  },
+  "ru_romanov_dyn_2": {
+    "zh": "罗曼诺夫王朝时期的俄国（二）"
+  },
+  "ru_russian_federation": {
+    "group": "russia-modern",
+    "zh": "俄罗斯",
+    "wiki": "https://zh.wikipedia.org/wiki/俄罗斯"
+  },
+  "ru_ryazan_principality": {
+    "group": "ryazan",
+    "zh": "梁赞公国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%A2%81%E8%B5%9E%E5%85%AC%E5%9B%BD"
+  },
+  "ru_sakha_early": {
+    "zh": "萨哈早期"
+  },
+  "ru_sakha_late": {
+    "zh": "萨哈晚期"
+  },
+  "ru_sibir_khanate": {
+    "group": "sibir-khanate",
+    "zh": "西伯利亚汗国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E4%BC%AF%E5%88%A9%E4%BA%9A%E6%B1%97%E5%9B%BD"
+  },
+  "ru_soviet_union": {
+    "group": "soviet-union",
+    "zh": "苏联",
+    "wiki": "https://zh.wikipedia.org/wiki/苏联"
+  },
+  "ru_vladimir_suzdal": {
+    "group": "vladimir-suzdal",
+    "zh": "弗拉基米尔-苏兹达尔公国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%BC%97%E6%8B%89%E5%9F%BA%E7%B1%B3%E5%B0%94-%E8%8B%8F%E5%85%B9%E8%BE%BE%E5%B0%94%E5%85%AC%E5%9B%BD"
+  },
+  "rw_bugesera_k": {
+    "zh": "布盖塞拉王国"
+  },
+  "rw_gisaka_k": {
+    "zh": "吉萨卡王国"
+  },
+  "rw_mubari_k": {
+    "zh": "穆巴里王国"
+  },
+  "rw_ndorwa_k": {
+    "zh": "恩多尔瓦王国"
+  },
+  "rw_rwanda_rep": {
+    "group": "rwanda",
+    "zh": "卢旺达",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8D%A2%E6%97%BA%E8%BE%BE"
+  },
+  "sa_rashidun_dyn": {
+    "group": "rashidun",
+    "zh": "正统哈里发",
+    "wiki": "https://zh.wikipedia.org/wiki/正统哈里发"
+  },
+  "sa_south_africa_rep": {
+    "group": "south-africa",
+    "zh": "南非",
+    "wiki": "https://zh.wikipedia.org/wiki/南非"
+  },
+  "sd_alodia": {
+    "group": "alodia",
+    "zh": "阿洛迪亚王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%98%BF%E6%B4%9B%E8%BF%AA%E4%BA%9A%E7%8E%8B%E5%9B%BD"
+  },
+  "sd_makuria_k_1": {
+    "zh": "马库里亚王国第一期"
+  },
+  "sd_makuria_k_2": {
+    "zh": "马库里亚王国第二期"
+  },
+  "sd_makuria_k_3": {
+    "zh": "马库里亚王国第三期"
+  },
+  "sd_meroe": {
+    "group": "meroe",
+    "zh": "麦罗埃王国",
+    "wiki": "https://zh.wikipedia.org/wiki/麦罗埃"
+  },
+  "se_baol_k": {
+    "zh": "巴奥尔王国"
+  },
+  "se_cayor_k": {
+    "zh": "卡约尔王国"
+  },
+  "se_futa_toro_imamate": {
+    "zh": "富塔托罗伊玛目国"
+  },
+  "se_great_fulo_emp": {
+    "zh": "登扬克王国"
+  },
+  "se_jolof_emp": {
+    "zh": "乔洛夫帝国"
+  },
+  "se_jolof_k": {
+    "zh": "乔洛夫王国"
+  },
+  "se_saloum_k": {
+    "zh": "萨卢姆王国"
+  },
+  "se_sine_k": {
+    "zh": "锡讷王国"
+  },
+  "se_waalo_k": {
+    "zh": "瓦洛王国"
+  },
+  "si_early_modern_interior": {
+    "zh": "近代早期的塞拉利昂"
+  },
+  "si_freetown_1": {
+    "zh": "弗里敦"
+  },
+  "si_mane_emp": {
+    "zh": "马内人"
+  },
+  "si_pre_sape": {
+    "zh": "萨佩以前的塞拉利昂"
+  },
+  "si_sape": {
+    "zh": "萨佩人"
+  },
+  "sl_anuradhapura_1": {
+    "zh": "阿努拉德普勒第一期"
+  },
+  "sl_anuradhapura_2": {
+    "zh": "阿努拉德普勒第二期"
+  },
+  "sl_anuradhapura_3": {
+    "zh": "阿努拉德普勒第三期"
+  },
+  "sl_anuradhapura_4": {
+    "zh": "阿努拉德普勒第四期"
+  },
+  "sl_dambadeniya": {
+    "zh": "丹巴德尼亚王国"
+  },
+  "sl_jaffa_k": {
+    "group": "jaffna",
+    "zh": "贾夫纳王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%B4%BE%E5%A4%AB%E7%BA%B3%E7%8E%8B%E5%9B%BD"
+  },
+  "sl_polonnaruva": {
+    "group": "polonnaruwa",
+    "zh": "波隆纳鲁瓦王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%B3%A2%E9%9A%86%E7%BA%B3%E9%B2%81%E7%93%A6%E7%8E%8B%E5%9B%BD"
+  },
+  "sl_sri_lanka": {
+    "group": "sri-lanka",
+    "zh": "斯里兰卡",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%96%AF%E9%87%8C%E5%85%B0%E5%8D%A1"
+  },
+  "so_adal_sultanate": {
+    "group": "adal",
+    "zh": "阿达尔苏丹国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%98%BF%E8%BE%BE%E5%B0%94%E8%8B%8F%E4%B8%B9%E5%9B%BD"
+  },
+  "so_ajuran_sultanate": {
+    "group": "ajuran",
+    "zh": "阿朱兰苏丹国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%98%BF%E6%9C%B1%E5%85%B0%E8%8B%8F%E4%B8%B9%E5%9B%BD"
+  },
+  "so_geledi_sultanate": {
+    "zh": "格勒迪苏丹国"
+  },
+  "so_habr_yunis": {
+    "zh": "哈布尔尤尼斯苏丹国"
+  },
+  "so_ifat_sultanate": {
+    "group": "ifat",
+    "zh": "伊法特苏丹国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E4%BC%8A%E6%B3%95%E7%89%B9%E8%8B%8F%E4%B8%B9%E5%9B%BD"
+  },
+  "so_isaaq_sultanate": {
+    "zh": "伊萨克苏丹国"
+  },
+  "so_majeerteen_sultanate": {
+    "zh": "马杰尔廷苏丹国"
+  },
+  "so_tunni_sultanate": {
+    "zh": "通尼苏丹国"
+  },
+  "sr_yugoslavia": {
+    "group": "yugoslavia",
+    "zh": "南斯拉夫",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8D%97%E6%96%AF%E6%8B%89%E5%A4%AB"
+  },
+  "su_finland_rep": {
+    "group": "finland",
+    "zh": "芬兰",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%8A%AC%E5%85%B0"
+  },
+  "sv_scandinavian_minor_k": {
+    "zh": "斯堪的纳维亚诸小国"
+  },
+  "sv_sweden_k_modern": {
+    "zh": "近现代瑞典王国"
+  },
+  "sv_swedish_emp": {
+    "group": "swedish-empire",
+    "zh": "瑞典帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%91%9E%E5%85%B8%E5%B8%9D%E5%9B%BD"
+  },
+  "sv_swedish_k_1": {
+    "zh": "瑞典王国第一期"
+  },
+  "sv_swedish_k_2": {
+    "zh": "瑞典王国第二期"
+  },
+  "sv_united_k_sweden_and_norway": {
+    "zh": "瑞典－挪威联合王国"
+  },
+  "sy_mitanni_k": {
+    "group": "mittani",
+    "zh": "米坦尼",
+    "wiki": "https://zh.wikipedia.org/wiki/米坦尼"
+  },
+  "sy_syria_modern": {
+    "group": "syria",
+    "zh": "叙利亚",
+    "wiki": "https://zh.wikipedia.org/wiki/叙利亚"
+  },
+  "sy_umayyad_cal": {
+    "group": "umayyad",
+    "zh": "倭马亚哈里发",
+    "wiki": "https://zh.wikipedia.org/wiki/倭马亚王朝"
+  },
+  "td_kanem": {
+    "zh": "加涅姆帝国"
+  },
+  "th_ayutthaya": {
+    "group": "ayutthaya",
+    "zh": "阿瑜陀耶王国",
+    "wiki": "https://zh.wikipedia.org/wiki/阿瑜陀耶王国"
+  },
+  "th_haribhunjaya_k": {
+    "group": "hariphunchai",
+    "zh": "哈利奔猜",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%93%88%E5%88%A9%E5%A5%94%E7%8C%9C"
+  },
+  "th_lavo_k_1": {
+    "zh": "罗斛王国第一期"
+  },
+  "th_lavo_k_2": {
+    "zh": "罗斛王国第二期"
+  },
+  "th_rattanakosin": {
+    "zh": "拉达那哥欣王国"
+  },
+  "th_reform_period_thailand": {
+    "zh": "泰国改革时期"
+  },
+  "th_sukhotai": {
+    "group": "sukhothai",
+    "zh": "素可泰王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%B4%A0%E5%8F%AF%E6%B3%B0%E7%8E%8B%E5%9B%BD"
+  },
+  "tj_sarasm": {
+    "group": "sarazm",
+    "zh": "萨拉兹姆",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%90%A8%E6%8B%89%E5%85%B9%E5%A7%86"
+  },
+  "tm_kara_khitai_khanate": {
+    "group": "kara-khitai",
+    "zh": "西辽",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E8%BE%BD"
+  },
+  "tm_khwarezmid_emp": {
+    "group": "khwarazm",
+    "zh": "花剌子模帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/花剌子模"
+  },
+  "tn_aghlabid_dyn": {
+    "group": "aghlabid",
+    "zh": "阿格拉布王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%98%BF%E6%A0%BC%E6%8B%89%E5%B8%83%E7%8E%8B%E6%9C%9D"
+  },
+  "tn_carthage_emp": {
+    "group": "carthage",
+    "zh": "迦太基",
+    "wiki": "https://zh.wikipedia.org/wiki/迦太基"
+  },
+  "tn_fatimid_cal": {
+    "group": "fatimid",
+    "zh": "法蒂玛王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/法蒂玛王朝"
+  },
+  "tn_hafsid_dyn": {
+    "group": "hafsid",
+    "zh": "哈夫斯王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%93%88%E5%A4%AB%E6%96%AF%E7%8E%8B%E6%9C%9D"
+  },
+  "tn_tunisia_rep": {
+    "group": "tunisia",
+    "zh": "突尼斯",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%AA%81%E5%B0%BC%E6%96%AF"
+  },
+  "tn_zirid_dyn": {
+    "group": "zirid",
+    "zh": "齐里王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%BD%90%E9%87%8C%E7%8E%8B%E6%9C%9D"
+  },
+  "tr_byzantine_emp_1": {
+    "group": "byzantine",
+    "zh": "拜占庭帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/拜占庭帝国"
+  },
+  "tr_byzantine_emp_2": {
+    "group": "byzantine",
+    "zh": "拜占庭帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/拜占庭帝国"
+  },
+  "tr_byzantine_emp_3": {
+    "group": "byzantine",
+    "zh": "拜占庭帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/拜占庭帝国"
+  },
+  "tr_candar_bey": {
+    "zh": "詹达尔侯国"
+  },
+  "tr_cappadocia_2": {
+    "group": "cappadocia",
+    "zh": "卡帕多细亚",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E5%B8%95%E5%A4%9A%E7%BB%86%E4%BA%9A"
+  },
+  "tr_central_anatolia_mba": {
+    "zh": "安纳托利亚中部青铜时代中期"
+  },
+  "tr_east_roman_emp": {
+    "group": "byzantine",
+    "zh": "东罗马帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/拜占庭帝国"
+  },
+  "tr_hatti_new_k": {
+    "zh": "赫梯新王国"
+  },
+  "tr_hatti_old_k": {
+    "zh": "赫梯古王国"
+  },
+  "tr_karaman_bey": {
+    "zh": "卡拉曼侯国"
+  },
+  "tr_konya_eba": {
+    "zh": "科尼亚平原 · 青铜时代早期"
+  },
+  "tr_konya_eca": {
+    "zh": "科尼亚平原 · 铜石并用时代早期"
+  },
+  "tr_konya_enl": {
+    "zh": "科尼亚平原 · 新石器时代早期"
+  },
+  "tr_konya_lba": {
+    "zh": "科尼亚平原青铜时代晚期（二）"
+  },
+  "tr_konya_lca": {
+    "zh": "科尼亚平原 · 铜石并用时代晚期"
+  },
+  "tr_konya_lnl": {
+    "zh": "科尼亚平原 · 新石器时代晚期"
+  },
+  "tr_konya_mnl": {
+    "zh": "科尼亚平原 · 有陶新石器时代"
+  },
+  "tr_latin_emp": {
+    "group": "latin-empire",
+    "zh": "拉丁帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%8B%89%E4%B8%81%E5%B8%9D%E5%9B%BD"
+  },
+  "tr_lydia_k": {
+    "group": "lydia",
+    "zh": "吕底亚",
+    "wiki": "https://zh.wikipedia.org/wiki/吕底亚"
+  },
+  "tr_lysimachus_k": {
+    "zh": "利西马科斯王国"
+  },
+  "tr_neo_hittite_k": {
+    "zh": "新赫梯诸国"
+  },
+  "tr_ottoman_emirate": {
+    "zh": "奥斯曼贝伊国"
+  },
+  "tr_ottoman_emp_1": {
+    "zh": "奥斯曼帝国第一期"
+  },
+  "tr_ottoman_emp_2": {
+    "zh": "奥斯曼帝国第二期"
+  },
+  "tr_ottoman_emp_3": {
+    "zh": "奥斯曼帝国第三期"
+  },
+  "tr_ottoman_emp_4": {
+    "zh": "奥斯曼帝国第四期"
+  },
+  "tr_ottoman_emp_4_copy": {
+    "zh": "奥斯曼时期的也门"
+  },
+  "tr_pergamon_k": {
+    "group": "pergamon",
+    "zh": "帕加马王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%B8%95%E5%8A%A0%E9%A9%AC%E7%8E%8B%E5%9B%BD"
+  },
+  "tr_phrygian_k": {
+    "group": "phrygian",
+    "zh": "弗里吉亚王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%BC%97%E9%87%8C%E5%90%89%E4%BA%9A"
+  },
+  "tr_qara_qoyunlu": {
+    "group": "qara-qoyunlu",
+    "zh": "黑羊王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%BB%91%E7%BE%8A%E7%8E%8B%E6%9C%9D"
+  },
+  "tr_ramadanid_emirate": {
+    "zh": "拉马赞侯国"
+  },
+  "tr_roman_dominate": {
+    "group": "roman-empire",
+    "zh": "罗马帝国君主制时期",
+    "wiki": "https://zh.wikipedia.org/wiki/罗马帝国"
+  },
+  "tr_rum_sultanate": {
+    "group": "rum",
+    "zh": "罗姆苏丹国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%BD%97%E5%A7%86%E8%8B%8F%E4%B8%B9%E5%9B%BD"
+  },
+  "tr_tabal_k": {
+    "zh": "塔巴尔诸王国"
+  },
+  "tr_trebizond_emp": {
+    "group": "trebizond",
+    "zh": "特拉比松帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%89%B9%E6%8B%89%E6%AF%94%E6%9D%BE%E5%B8%9D%E5%9B%BD"
+  },
+  "tr_turkey_rep": {
+    "group": "turkey",
+    "zh": "土耳其",
+    "wiki": "https://zh.wikipedia.org/wiki/土耳其"
+  },
+  "tr_urartu_k": {
+    "group": "urartu",
+    "zh": "乌拉尔图",
+    "wiki": "https://zh.wikipedia.org/wiki/乌拉尔图"
+  },
+  "tz_buhayo_k": {
+    "zh": "布哈亚诸国"
+  },
+  "tz_early_tana_1": {
+    "zh": "塔纳早期（一）"
+  },
+  "tz_early_tana_2": {
+    "zh": "塔纳早期（二）"
+  },
+  "tz_east_africa_ia_1": {
+    "zh": "东非铁器时代早期"
+  },
+  "tz_east_africa_ia_2": {
+    "zh": "东非铁器时代晚期"
+  },
+  "tz_karagwe_k": {
+    "zh": "卡拉圭王国"
+  },
+  "tz_milansi_k": {
+    "zh": "菲帕人米兰西王国"
+  },
+  "tz_tana": {
+    "zh": "塔纳古典期"
+  },
+  "ua_galicia_volhynia_principality": {
+    "group": "galicia-volhynia",
+    "zh": "加利西亚-沃里尼亚王国",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%8A%A0%E5%88%A9%E8%A5%BF%E4%BA%9A-%E6%B2%83%E9%87%8C%E5%B0%BC%E4%BA%9A%E7%8E%8B%E5%9B%BD"
+  },
+  "ua_kievan_rus": {
+    "zh": "基辅罗斯"
+  },
+  "ua_skythian_k_3": {
+    "group": "scythian",
+    "zh": "斯基泰",
+    "wiki": "https://zh.wikipedia.org/wiki/%E6%96%AF%E5%9F%BA%E6%B3%B0%E4%BA%BA"
+  },
+  "ug_buganda_k_1": {
+    "zh": "布干达第一期"
+  },
+  "ug_buganda_k_2": {
+    "zh": "布干达第二期"
+  },
+  "ug_bunyoro_k_1": {
+    "zh": "契韦齐王朝"
+  },
+  "ug_bunyoro_k_2": {
+    "zh": "比托王朝"
+  },
+  "ug_early_nyoro": {
+    "zh": "尼奥罗早期"
+  },
+  "ug_nkore_k_1": {
+    "zh": "恩科雷"
+  },
+  "ug_nkore_k_2": {
+    "zh": "恩科雷"
+  },
+  "ug_toro_k": {
+    "zh": "托罗王国"
+  },
+  "us_antebellum": {
+    "zh": "内战以前的美国"
+  },
+  "us_aztec_puebloan": {
+    "zh": "阿兹特克区域体系"
+  },
+  "us_cahokia_1": {
+    "zh": "卡霍基亚洛曼－斯特灵期"
+  },
+  "us_cahokia_2": {
+    "zh": "卡霍基亚穆尔黑德期"
+  },
+  "us_cahokia_3": {
+    "zh": "卡霍基亚 · 桑德普雷里期"
+  },
+  "us_chaco_1": {
+    "zh": "查科区域体系早期"
+  },
+  "us_chaco_2": {
+    "zh": "查科区域体系晚期"
+  },
+  "us_early_illinois_confederation": {
+    "zh": "伊利诺伊联盟早期"
+  },
+  "us_emergent_mississippian_1": {
+    "zh": "卡霍基亚 · 密西西比文化兴起期（一）"
+  },
+  "us_emergent_mississippian_2": {
+    "zh": "卡霍基亚密西西比文化兴起期（二）"
+  },
+  "us_haudenosaunee_1": {
+    "zh": "豪德诺索尼联盟早期"
+  },
+  "us_haudenosaunee_2": {
+    "zh": "豪德诺索尼联盟晚期"
+  },
+  "us_hawaii_1": {
+    "zh": "夏威夷早期社会"
+  },
+  "us_hawaii_2": {
+    "zh": "夏威夷群岛第二期"
+  },
+  "us_hawaii_3": {
+    "zh": "夏威夷群岛第三期"
+  },
+  "us_hawaii_k": {
+    "zh": "后卡美哈梅哈时期的夏威夷王国"
+  },
+  "us_hohokam_culture": {
+    "group": "hohokam",
+    "zh": "霍霍卡姆文化",
+    "wiki": "https://zh.wikipedia.org/wiki/%E9%9C%8D%E9%9C%8D%E5%8D%A1%E5%A7%86%E6%96%87%E5%8C%96"
+  },
+  "us_kamehameha_k": {
+    "zh": "夏威夷王国卡美哈梅哈时期"
+  },
+  "us_late_illinois_confederation": {
+    "zh": "伊利诺伊联盟晚期"
+  },
+  "us_oneota": {
+    "group": "mississippian",
+    "zh": "密西西比文化",
+    "wiki": "https://zh.wikipedia.org/wiki/密西西比文化"
+  },
+  "us_proto_haudenosaunee": {
+    "zh": "豪德诺索尼联盟形成期"
+  },
+  "us_united_states_of_america_reconstruction": {
+    "zh": "美国重建至进步时代"
+  },
+  "us_usa_modern": {
+    "zh": "当代美国"
+  },
+  "us_woodland_1": {
+    "zh": "卡霍基亚 · 林地早期"
+  },
+  "us_woodland_2": {
+    "zh": "卡霍基亚 · 林地中期"
+  },
+  "us_woodland_3": {
+    "zh": "卡霍基亚 · 林地晚期（一）"
+  },
+  "us_woodland_4": {
+    "zh": "卡霍基亚 · 林地晚期（二）"
+  },
+  "us_woodland_5": {
+    "zh": "卡霍基亚 · 林地晚期（三）"
+  },
+  "uz_chagatai_khanate": {
+    "group": "chagatai",
+    "zh": "察合台汗国",
+    "wiki": "https://zh.wikipedia.org/wiki/察合台汗国"
+  },
+  "uz_janid_dyn": {
+    "group": "bukhara",
+    "zh": "布哈拉汗国",
+    "wiki": "https://zh.wikipedia.org/wiki/布哈拉汗国"
+  },
+  "uz_kangju": {
+    "group": "kangju",
+    "zh": "康居",
+    "wiki": "https://zh.wikipedia.org/wiki/%E5%BA%B7%E5%B1%85"
+  },
+  "uz_khwarasm_1": {
+    "group": "ancient-khwarazm",
+    "zh": "古代花剌子模",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%8A%B1%E5%89%8C%E5%AD%90%E6%A8%A1"
+  },
+  "uz_koktepe_1": {
+    "zh": "科克特佩第一期"
+  },
+  "uz_koktepe_2": {
+    "zh": "科克特佩第二期"
+  },
+  "uz_samanid_emp": {
+    "group": "samanid",
+    "zh": "萨曼王朝",
+    "wiki": "https://zh.wikipedia.org/wiki/%E8%90%A8%E6%9B%BC%E7%8E%8B%E6%9C%9D"
+  },
+  "uz_shaybanid_k": {
+    "zh": "昔班尼王朝"
+  },
+  "uz_sogdiana_city_states": {
+    "group": "sogdia",
+    "zh": "粟特城邦",
+    "wiki": "https://zh.wikipedia.org/wiki/粟特"
+  },
+  "uz_timurid_emp": {
+    "group": "timurid",
+    "zh": "帖木儿帝国",
+    "wiki": "https://zh.wikipedia.org/wiki/帖木儿帝国"
+  },
+  "ve_venezuela_rep_1": {
+    "group": "venezuela",
+    "zh": "委内瑞拉",
+    "wiki": "https://zh.wikipedia.org/wiki/委内瑞拉"
+  },
+  "vt_nguyen_dyn": {
+    "group": "nguyen-vietnam",
+    "zh": "阮朝",
+    "wiki": "https://zh.wikipedia.org/wiki/阮朝"
+  },
+  "vt_vietnam_democratic_rep": {
+    "zh": "越南民主共和国"
+  },
+  "vt_vietnam_rep": {
+    "zh": "越南共和国"
+  },
+  "vt_vietnam_socialist_rep": {
+    "zh": "越南社会主义共和国"
+  },
+  "ye_himyar_1": {
+    "zh": "希木叶尔第一期"
+  },
+  "ye_himyar_2": {
+    "zh": "希木叶尔第二期"
+  },
+  "ye_qasimid_dyn": {
+    "zh": "也门卡西姆王朝"
+  },
+  "ye_qasimid_dyn_222222": {
+    "zh": "卡西姆王朝（待核条目）"
+  },
+  "ye_qatabanian_commonwealth": {
+    "group": "qataban",
+    "zh": "盖特班",
+    "wiki": "https://zh.wikipedia.org/wiki/%E7%9B%96%E7%89%B9%E7%8F%AD"
+  },
+  "ye_rasulid_dyn": {
+    "zh": "拉苏勒王朝"
+  },
+  "ye_saba_k": {
+    "zh": "萨巴与杜赖丹王国"
+  },
+  "ye_sabaean_commonwealth": {
+    "zh": "萨巴共同体"
+  },
+  "ye_tahirid_dyn": {
+    "zh": "也门塔希尔王朝"
+  },
+  "ye_warlords": {
+    "zh": "也门诸侯割据时期"
+  },
+  "ye_yemen_lba": {
+    "zh": "也门青铜时代晚期"
+  },
+  "ye_yemen_lnl": {
+    "zh": "也门新石器时代"
+  },
+  "ye_ziyad_dyn": {
+    "zh": "也门齐亚德王朝"
+  },
+  "zi_great_zimbabwe": {
+    "group": "great-zimbabwe",
+    "zh": "大津巴布韦",
+    "wiki": "https://zh.wikipedia.org/wiki/大津巴布韦"
+  },
+  "zi_mutapa": {
+    "group": "mutapa",
+    "zh": "穆塔帕王国",
+    "wiki": "https://zh.wikipedia.org/wiki/穆塔帕王国"
+  },
+  "zi_torwa_rozvi": {
+    "zh": "托尔瓦－罗兹维"
+  },
+  "zi_toutswe": {
+    "zh": "图茨韦文化"
+  }
+}
