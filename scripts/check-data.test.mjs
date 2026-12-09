@@ -15,6 +15,60 @@ const { entries, geo, time } = vm.runInContext(
 const source = new Map(raw.map((p) => [p.id, p])),
   owners = new Map(entries.flatMap((e) => e.slices.map((s) => [s.seshatId, e])));
 const at = (id, y) => time.atYear(owners.get(id), y);
+test("all catalog titles, map titles, periods, places and relationships have Chinese names", async () => {
+  const labels = await json("boundary-names.zh");
+  const check = (s) => {
+    assert.match(s, /\p{Script=Han}/u);
+    assert.doesNotMatch(s.replace(/\p{Script=Han}/gu, ""), /[\p{L}\p{Nl}]/u, s);
+  };
+  for (const r of index.rows) {
+    const name = labels[r.name];
+    check(typeof name === "string" ? name : name[r.wd]);
+  }
+  assert.equal(audit.counts.translated, raw.length);
+  assert.equal(Object.keys(labels).length, new Set(index.rows.map((r) => r.name)).size);
+  for (const e of entries) {
+    check(e.name);
+    for (const s of e.slices) {
+      check(s.label);
+      if (s.nga) check(s.ngaZh);
+      [...s.preceding, ...s.succeeding].forEach(check);
+    }
+    for (const b of e.boundaries) {
+      check(b.label);
+      if (b.memberOf) check(b.memberLabel);
+    }
+  }
+  assert.equal(owners.get(52).name, "莫纳格里略文化");
+  assert.equal(owners.get(671).name, "达荷美王国");
+  assert.equal(labels["Qi Kingdom"].Q11180205, "齐国（秦末）");
+  assert.equal(labels["Qi Kingdom"].Q1319681, "岐国（五代）");
+  assert.equal(labels["Cuban Nationalists"], "古巴独立派");
+});
+test("modern name changes follow the display year and the island correction uses the right location", () => {
+  const titles = (sourceName, y) =>
+    Array.from(entries)
+      .filter((e) => e.en === sourceName)
+      .map((e) => time.atYear(e, y)?.name)
+      .filter(Boolean);
+  assert.deepEqual(titles("Former Yugoslav Republic of Macedonia", 2018), ["前南斯拉夫马其顿共和国"]);
+  assert.deepEqual(titles("Former Yugoslav Republic of Macedonia", 2019), ["北马其顿共和国"]);
+  assert.deepEqual(titles("People's Republic of Angola", 1991), ["安哥拉人民共和国"]);
+  for (const y of [1992, 1996, 2024, 2026])
+    assert.deepEqual(titles("People's Republic of Angola", y), ["安哥拉共和国"]);
+  const island = time.atYear(
+    entries.find((e) => e.en === "Saint Kitts"),
+    2026,
+  );
+  assert.equal(island.boundaries[0].row, 12906);
+  assert.equal(island.polygons.length, 1);
+  const ring = island.polygons[0][0];
+  const xs = ring.map(([x]) => x),
+    ys = ring.map(([, y]) => y);
+  assert.ok(Math.min(...xs) < -62.75 && -62.75 < Math.max(...xs));
+  assert.ok(Math.min(...ys) < 17.33 && 17.33 < Math.max(...ys));
+  assert.ok(xs.every((x) => x > -63));
+});
 test("every upstream polity is traceable, including homonyms, missing coordinates and held records", () => {
   assert.equal(owners.size, source.size);
   assert.deepEqual(new Set(owners.keys()), new Set(source.keys()));

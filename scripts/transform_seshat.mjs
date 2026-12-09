@@ -3,7 +3,14 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { DISPLAY_PHASES } from "./canonical.mjs";
-import { notes, regionLabels, familyNames, boundariesZh, mapEditions } from "./editions.mjs";
+import {
+  notes,
+  regionLabels,
+  samplingAreas,
+  familyNames,
+  mapEditions,
+  searchNames,
+} from "./editions.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = async (name) =>
@@ -16,18 +23,21 @@ for (const [name, expected] of Object.entries(manifest)) {
   if (createHash("sha256").update(content).digest("hex") !== expected)
     throw Error("Source snapshot differs from the verified edition: " + name);
 }
-const [records, regions, macros, pre, suc, index, names, wd] = await Promise.all(
-  [
-    "polities",
-    "regions",
-    "macro_regions",
-    "preceding_entities",
-    "succeeding_entities",
-    "boundary-index",
-    "editorial-names",
-    "wikidata-labels",
-  ].map(read),
-);
+const [records, regions, macros, pre, suc, index, names, boundaryNames, corrections, wd] =
+  await Promise.all(
+    [
+      "polities",
+      "regions",
+      "macro_regions",
+      "preceding_entities",
+      "succeeding_entities",
+      "boundary-index",
+      "editorial-names",
+      "boundary-names.zh",
+      "boundary-corrections",
+      "wikidata-labels",
+    ].map(read),
+  );
 const groups = new Map(),
   source = new Map(),
   recordById = new Map(),
@@ -53,11 +63,24 @@ const audit = {
   relationIssues: [],
   reviewed: notes,
   reviewedMapNames: mapEditions,
+  correctedLocations: Object.keys(corrections).map(Number),
   repairedGeometryRows: index.repaired,
   rejectedGeometryRows: index.rejected,
 };
 const geoRegion = new Map(macros.map((m) => [m.id, m.name]));
-const exact = (text) => (text || "").normalize("NFKC").toLowerCase().replace(/[‘]/g, "'").trim();
+function requireChinese(label, sourceName) {
+  if (
+    !label ||
+    !/\p{Script=Han}/u.test(label) ||
+    /[\p{L}\p{Nl}]/u.test(label.replace(/\p{Script=Han}/gu, ""))
+  )
+    throw Error("Missing Chinese title for " + sourceName);
+  return label;
+}
+function boundaryTitle(name, wd) {
+  const value = boundaryNames[name];
+  return requireChinese(typeof value === "string" ? value : value?.[wd], name + " " + (wd || ""));
+}
 const group = (id, init) => {
   if (!groups.has(id)) groups.set(id, { id, ...init, slices: [], boundaries: [] });
   return groups.get(id);
@@ -69,10 +92,12 @@ for (const p of records) {
   if (source.has(p.name) || recordById.has(p.id)) throw Error("Duplicate upstream ID " + p.name);
   const local = names[p.name] || {},
     note = notes[p.name],
-    label = local.zh || p.long_name;
+    label = requireChinese(local.zh, p.name);
   const macro = geoRegion.get(p.home_seshat_region?.mac_region) || p.home_nga?.world_region || "World";
   const where = p.home_seshat_region?.name || "Somewhere",
     id = local.group || "s-" + p.id;
+  requireChinese(regionLabels[macro], macro);
+  requireChinese(regionLabels[where], where);
   const e = group(id, {
     name: familyNames[id] || label,
     en: p.long_name,
@@ -106,7 +131,7 @@ for (const p of records) {
       seshatId: p.id,
       slug: p.name,
       name: p.long_name,
-      label: phase.label || label,
+      label: requireChinese(phase.label || label, p.name),
       start,
       end,
       sourceStart: p.start_year,
@@ -114,6 +139,7 @@ for (const p of records) {
       lat: hasPoint ? lat : null,
       lng: hasPoint ? lng : null,
       nga: hasPoint ? nga.name : null,
+      ...(hasPoint ? { ngaZh: requireChinese(samplingAreas[nga.name], nga.name) } : {}),
       region: where,
       ...(phase.wiki ? { wiki: phase.wiki } : {}),
       ...(phase.summary ? { summary: phase.summary } : {}),
@@ -161,32 +187,28 @@ for (const [kind, rows, key] of [
 }
 
 const boundaries = new Map();
-Object.assign(boundariesZh, {
-  "Đại Việt": "大越",
-  Chámpa: "占城",
-  Tibetans: "吐蕃诸部",
-  "Yenisei Kyrgyz": "叶尼塞黠戛斯",
-});
 function independentPart(row, from, to, edit) {
   const key = JSON.stringify([row.name, row.wd, edit?.label ?? ""]);
   if (!boundaries.has(key)) {
-    const translation = wd[row.wd];
-    const name =
-      edit?.label ||
-      boundariesZh[row.name] ||
-      (exact(row.name) === exact(translation?.en) ? translation.zh : row.name);
+    const name = requireChinese(edit?.label || row.label, row.name);
+    const alias = searchNames[row.name];
     boundaries.set(
       key,
-      group("c-" + row.row + (edit ? "-" + from : ""), {
-        source: "clio",
-        name,
-        en: row.name,
-        sphere: "",
-        region: "",
-        ...(edit ? { note: edit } : {}),
-        ...(translation?.zh ? { alias: translation.zh } : {}),
-        ...(row.wd ? { wd: row.wd } : {}),
-      }),
+      group(
+        "c-" +
+          row.row +
+          (edit && !(edit.keepWholeRowId && from === row.from && to === row.to) ? "-" + from : ""),
+        {
+          source: "clio",
+          name,
+          en: row.name,
+          sphere: "",
+          region: "",
+          ...(edit ? { note: edit } : {}),
+          ...(alias && alias !== name ? { alias } : {}),
+          ...(row.wd ? { wd: row.wd } : {}),
+        },
+      ),
     );
   }
   boundaries.get(key).boundaries.push({ ...row, from, to, sourceFrom: row.from, sourceTo: row.to });
@@ -204,7 +226,20 @@ function independent(row, from, to) {
   }
   if (cursor <= to) independentPart(row, cursor, to);
 }
-for (const row of index.rows) {
+for (const raw of index.rows) {
+  const row = { ...raw, label: boundaryTitle(raw.name, raw.wd) };
+  if (raw.memberOf)
+    row.memberLabel = raw.memberOf
+      .split(";")
+      .map((name) => boundaryTitle(name))
+      .join("、");
+  const correction = corrections[row.row];
+  if (correction) {
+    if (correction.original !== row.name)
+      throw Error("Location correction no longer matches row " + row.row);
+    row.geom = correction.geometry;
+    row.correction = { text: correction.text, url: correction.url };
+  }
   const owner = source.get(row.sid);
   const intervals = [];
   if (owner && !owner.e.catalogOnly) {
@@ -277,6 +312,7 @@ counts.withLinkedShapes = new Set(
   [...groups.values()].flatMap((e) => e.boundaries.map((b) => b.record).filter(Boolean)),
 ).size;
 counts.labels = Object.keys(wd).length;
+counts.boundaryTitles = Object.keys(boundaryNames).length;
 const limits = [
   Math.min(...[...groups.values()].map((e) => e.start)),
   Math.max(...[...groups.values()].map((e) => e.end)),

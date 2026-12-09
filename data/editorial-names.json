@@ -75,10 +75,10 @@
     "zh": "奥地利第二共和国"
   },
   "at_habsburg_1": {
-    "zh": "奥地利哈布斯堡王朝Ⅰ期"
+    "zh": "奥地利哈布斯堡王朝第一期"
   },
   "at_habsburg_2": {
-    "zh": "奥地利哈布斯堡王朝Ⅱ期"
+    "zh": "奥地利哈布斯堡王朝第二期"
   },
   "at_interwar_austria": {
     "zh": "两次世界大战之间的奥地利"
@@ -122,19 +122,19 @@
     "zh": "莫西诸国"
   },
   "bf_west_burkina_faso_red_1": {
-    "zh": "布基纳法索西部红期Ⅰ"
+    "zh": "布基纳法索西部红期（一）"
   },
   "bf_west_burkina_faso_red_2": {
-    "zh": "布基纳法索西部红期Ⅱ和Ⅲ"
+    "zh": "布基纳法索西部红期（二）和（三）"
   },
   "bf_west_burkina_faso_red_4": {
-    "zh": "布基纳法索西部红期Ⅳ"
+    "zh": "布基纳法索西部红期（四）"
   },
   "bf_west_burkina_faso_yellow_5": {
-    "zh": "布基纳法索西部黄期Ⅰ"
+    "zh": "布基纳法索西部黄期（一）"
   },
   "bf_west_burkina_faso_yellow_6": {
-    "zh": "布基纳法索西部黄期Ⅱ"
+    "zh": "布基纳法索西部黄期（二）"
   },
   "bg_bulgaria_early": {
     "zh": "保加利亚早期"
@@ -469,6 +469,9 @@
     "zh": "哥伦比亚",
     "wiki": "https://zh.wikipedia.org/wiki/哥伦比亚"
   },
+  "co_neguanje": {
+    "zh": "内古安赫文化"
+  },
   "co_tairona": {
     "group": "tairona",
     "zh": "泰罗纳",
@@ -541,10 +544,10 @@
     "zh": "神圣罗马帝国分裂时期"
   },
   "de_empire_minor_1": {
-    "zh": "神圣罗马帝国诸小邦Ⅰ期"
+    "zh": "神圣罗马帝国诸小邦第一期"
   },
   "de_empire_minor_2": {
-    "zh": "神圣罗马帝国诸小邦Ⅱ期"
+    "zh": "神圣罗马帝国诸小邦第二期"
   },
   "de_germany_dem_rep": {
     "zh": "德意志民主共和国"
@@ -656,22 +659,22 @@
     "zh": "埃及库施时期"
   },
   "eg_mamluk_sultanate_1": {
-    "zh": "埃及马穆鲁克苏丹国Ⅰ期"
+    "zh": "埃及马穆鲁克苏丹国第一期"
   },
   "eg_mamluk_sultanate_2": {
-    "zh": "埃及马穆鲁克苏丹国Ⅱ期"
+    "zh": "埃及马穆鲁克苏丹国第二期"
   },
   "eg_mamluk_sultanate_3": {
-    "zh": "埃及马穆鲁克苏丹国Ⅲ期"
+    "zh": "埃及马穆鲁克苏丹国第三期"
   },
   "eg_middle_k": {
     "zh": "埃及中王国"
   },
   "eg_naqada_1": {
-    "zh": "涅伽达Ⅰ期"
+    "zh": "涅伽达第一期"
   },
   "eg_naqada_2": {
-    "zh": "涅伽达Ⅱ期"
+    "zh": "涅伽达第二期"
   },
   "eg_naqada_3": {
     "zh": "埃及第零王朝"
@@ -689,10 +692,10 @@
     "zh": "埃及古王国晚期"
   },
   "eg_ptolemaic_k_1": {
-    "zh": "托勒密王国Ⅰ期"
+    "zh": "托勒密王国第一期"
   },
   "eg_ptolemaic_k_2": {
-    "zh": "托勒密王国Ⅱ期"
+    "zh": "托勒密王国第二期"
   },
   "eg_regions": {
     "zh": "埃及地方割据时期"
@@ -718,6 +721,9 @@
     "group": "ireland",
     "zh": "爱尔兰",
     "wiki": "https://zh.wikipedia.org/wiki/%E7%88%B1%E5%B0%94%E5%85%B0"
+  },
+  "er_medri_bahri": {
+    "zh": "梅德里巴赫里王国"
   },
   "es_aragon_crown": {
     "zh": "阿拉贡王冠领"
@@ -760,13 +766,13 @@
     "zh": "西班牙第二共和国"
   },
   "es_spanish_emp_1": {
-    "zh": "西班牙帝国Ⅰ期"
+    "zh": "西班牙帝国第一期"
   },
   "es_spanish_emp_2": {
-    "zh": "西班牙帝国Ⅱ期"
+    "zh": "西班牙帝国第二期"
   },
   "es_spanish_emp_3": {
-    "zh": "西班牙帝国Ⅲ期"
+    "zh": "西班牙帝国第三期"
   },
   "es_spanish_state": {
     "zh": "西班牙国"
@@ -782,13 +788,13 @@
     "wiki": "https://zh.wikipedia.org/wiki/西哥特王国"
   },
   "et_aksum_emp_1": {
-    "zh": "阿克苏姆Ⅰ期"
+    "zh": "阿克苏姆第一期"
   },
   "et_aksum_emp_2": {
-    "zh": "阿克苏姆Ⅱ期"
+    "zh": "阿克苏姆第二期"
   },
   "et_aksum_emp_3": {
-    "zh": "阿克苏姆Ⅲ期"
+    "zh": "阿克苏姆第三期"
   },
   "et_aussa_sultanate": {
     "zh": "奥萨苏丹国早期"
@@ -797,10 +803,10 @@
     "zh": "埃塞俄比亚王国"
   },
   "et_ethiopian_k_2": {
-    "zh": "埃塞俄比亚王国Ⅱ期"
+    "zh": "埃塞俄比亚王国第二期"
   },
   "et_ethiopian_k_3": {
-    "zh": "埃塞俄比亚王国Ⅲ期"
+    "zh": "埃塞俄比亚王国第三期"
   },
   "et_funj_sultanate": {
     "group": "funj",
@@ -849,10 +855,10 @@
     "zh": "安茹帝国"
   },
   "fr_aquitaine_duc_1": {
-    "zh": "阿基坦公国Ⅰ期"
+    "zh": "阿基坦公国第一期"
   },
   "fr_aquitania_duc_2": {
-    "zh": "阿基坦公国Ⅱ期"
+    "zh": "阿基坦公国第二期"
   },
   "fr_arles_k": {
     "group": "arles",
@@ -883,40 +889,40 @@
     "zh": "卡佩王朝晚期的法国"
   },
   "fr_carolingian_emp_1": {
-    "zh": "加洛林帝国Ⅰ期"
+    "zh": "加洛林帝国第一期"
   },
   "fr_carolingian_emp_2": {
-    "zh": "加洛林帝国Ⅱ期"
+    "zh": "加洛林帝国第二期"
   },
   "fr_france_modern_1": {
-    "zh": "近现代法国Ⅰ期"
+    "zh": "近现代法国第一期"
   },
   "fr_france_modern_2": {
-    "zh": "近现代法国Ⅱ期"
+    "zh": "近现代法国第二期"
   },
   "fr_france_napoleonic": {
     "zh": "拿破仑时期的法国"
   },
   "fr_hallstatt_a_b1": {
-    "zh": "哈尔施塔特 A 至 B1 期"
+    "zh": "哈尔施塔特甲期至乙一期"
   },
   "fr_hallstatt_b2_3": {
-    "zh": "哈尔施塔特 B2 至 B3 期"
+    "zh": "哈尔施塔特乙二至乙三期"
   },
   "fr_hallstatt_c": {
-    "zh": "哈尔施塔特 C 期"
+    "zh": "哈尔施塔特丙期"
   },
   "fr_hallstatt_d": {
-    "zh": "哈尔施塔特 D 期"
+    "zh": "哈尔施塔特丁期"
   },
   "fr_la_tene_a_b1": {
-    "zh": "拉泰讷 A 至 B1 期"
+    "zh": "拉泰讷甲期至乙一期"
   },
   "fr_la_tene_b2_c1": {
-    "zh": "拉泰讷 B2 至 C1 期"
+    "zh": "拉泰讷乙二期至丙一期"
   },
   "fr_la_tene_c2_d": {
-    "zh": "拉泰讷 C2 至 D 期"
+    "zh": "拉泰讷丙二期至丁期"
   },
   "fr_merovingian_emp_1": {
     "zh": "墨洛温王朝早期"
@@ -942,16 +948,16 @@
     "zh": "阿尔巴王国"
   },
   "gb_anglo_saxon_1": {
-    "zh": "盎格鲁－撒克逊英格兰Ⅰ期"
+    "zh": "盎格鲁－撒克逊英格兰第一期"
   },
   "gb_anglo_saxon_2": {
     "zh": "盎格鲁－撒克逊英格兰"
   },
   "gb_british_emp_1": {
-    "zh": "大英帝国Ⅰ期"
+    "zh": "大英帝国第一期"
   },
   "gb_british_emp_2": {
-    "zh": "大英帝国Ⅱ期"
+    "zh": "大英帝国第二期"
   },
   "gb_brythonic_k": {
     "zh": "布立吞诸王国"
@@ -981,7 +987,7 @@
     "zh": "格鲁吉亚王国"
   },
   "ge_georgia_k_3": {
-    "zh": "格鲁吉亚王国Ⅲ期"
+    "zh": "格鲁吉亚王国第三期"
   },
   "gh_akan": {
     "zh": "阿散蒂兴起前的阿肯社会"
@@ -1153,10 +1159,10 @@
     "wiki": "https://zh.wikipedia.org/wiki/%E8%BF%A6%E5%8D%97"
   },
   "il_jerusalem_k_1": {
-    "zh": "耶路撒冷王国Ⅰ期"
+    "zh": "耶路撒冷王国第一期"
   },
   "il_jerusalem_k_2": {
-    "zh": "耶路撒冷王国Ⅱ期"
+    "zh": "耶路撒冷王国第二期"
   },
   "il_judea": {
     "group": "judah",
@@ -1166,6 +1172,12 @@
     "group": "israel-kingdom",
     "zh": "以色列王国",
     "wiki": "https://zh.wikipedia.org/wiki/%E4%BB%A5%E8%89%B2%E5%88%97%E7%8E%8B%E5%9B%BD"
+  },
+  "in_achik_1": {
+    "zh": "加罗人早期"
+  },
+  "in_achik_2": {
+    "zh": "加罗人晚期"
   },
   "in_ahmadnagar_sultanate": {
     "zh": "艾哈迈德讷格尔苏丹国"
@@ -1223,6 +1235,9 @@
     "zh": "东印度公司",
     "wiki": "https://zh.wikipedia.org/wiki/%E4%B8%9C%E5%8D%B0%E5%BA%A6%E5%85%AC%E5%8F%B8"
   },
+  "in_gahadavala_dyn": {
+    "zh": "加哈达瓦拉王朝"
+  },
   "in_ganga_ca": {
     "zh": "恒河中游铜石并用时代"
   },
@@ -1231,6 +1246,9 @@
   },
   "in_ganga_nl": {
     "zh": "恒河中游新石器时代"
+  },
+  "in_gangaridai": {
+    "zh": "恒河里代人"
   },
   "in_gauda_k": {
     "zh": "高达王国"
@@ -1411,7 +1429,7 @@
     "wiki": "https://zh.wikipedia.org/wiki/%E7%93%A6%E5%8D%A1%E5%A1%94%E5%8D%A1%E7%8E%8B%E6%9C%9D"
   },
   "in_vanga_k": {
-    "zh": "孟加王朝（Vanga）"
+    "zh": "旁伽王朝（古孟加拉）"
   },
   "in_vijayanagara_emp": {
     "group": "vijayanagara",
@@ -1425,10 +1443,10 @@
     "zh": "耀德耶共和国"
   },
   "iq_abbasid_cal_1": {
-    "zh": "阿拔斯哈里发国Ⅰ期"
+    "zh": "阿拔斯哈里发国第一期"
   },
   "iq_abbasid_cal_2": {
-    "zh": "阿拔斯哈里发国Ⅱ期"
+    "zh": "阿拔斯哈里发国第二期"
   },
   "iq_akkad_emp": {
     "group": "akkad",
@@ -1443,6 +1461,9 @@
   },
   "iq_bazi_dyn": {
     "zh": "巴齐王朝"
+  },
+  "iq_dynasty_e": {
+    "zh": "巴比伦埃王朝"
   },
   "iq_early_dynastic": {
     "zh": "美索不达米亚早王朝时期"
@@ -1475,7 +1496,7 @@
     "wiki": "https://zh.wikipedia.org/wiki/新巴比伦王国"
   },
   "iq_parthian_emp_2": {
-    "zh": "安息帝国Ⅱ期"
+    "zh": "安息帝国第二期"
   },
   "iq_so_mesopotamia_nl": {
     "zh": "南美索不达米亚新石器时代"
@@ -1510,7 +1531,7 @@
     "wiki": "https://zh.wikipedia.org/wiki/白益王朝"
   },
   "ir_elam_1": {
-    "zh": "埃兰 · 阿万王朝Ⅰ期"
+    "zh": "埃兰 · 阿万王朝第一期"
   },
   "ir_elam_2": {
     "zh": "埃兰 · 西马什基时期"
@@ -1534,7 +1555,7 @@
     "zh": "埃兰 · 危机时期"
   },
   "ir_elymais_2": {
-    "zh": "埃利迈斯Ⅱ期"
+    "zh": "埃利迈斯第二期"
   },
   "ir_il_khanate": {
     "group": "ilkhanate",
@@ -1555,13 +1576,13 @@
     "wiki": "https://zh.wikipedia.org/wiki/米底王国"
   },
   "ir_neo_elam_1": {
-    "zh": "埃兰 · Ⅰ期"
+    "zh": "埃兰 · 第一期"
   },
   "ir_neo_elam_2": {
-    "zh": "埃兰 · Ⅱ期"
+    "zh": "埃兰 · 第二期"
   },
   "ir_neo_elam_3": {
-    "zh": "埃兰 · Ⅲ期"
+    "zh": "埃兰 · 第三期"
   },
   "ir_pahlavi_dyn": {
     "group": "pahlavi",
@@ -1569,7 +1590,7 @@
     "wiki": "https://zh.wikipedia.org/wiki/巴列维王朝"
   },
   "ir_parthian_emp_1": {
-    "zh": "安息帝国Ⅰ期"
+    "zh": "安息帝国第一期"
   },
   "ir_qajar_dyn": {
     "group": "qajar",
@@ -1587,10 +1608,10 @@
     "wiki": "https://zh.wikipedia.org/wiki/%E8%90%A8%E6%B3%95%E5%B0%94%E7%8E%8B%E6%9C%9D"
   },
   "ir_sassanid_emp_1": {
-    "zh": "萨珊帝国Ⅰ期"
+    "zh": "萨珊帝国第一期"
   },
   "ir_sassanid_emp_2": {
-    "zh": "萨珊帝国Ⅱ期"
+    "zh": "萨珊帝国第二期"
   },
   "ir_seleucid_emp": {
     "group": "seleucid",
@@ -1603,19 +1624,22 @@
     "wiki": "https://zh.wikipedia.org/wiki/塞尔柱帝国"
   },
   "ir_susa_1": {
-    "zh": "苏萨 · Ⅰ期"
+    "zh": "苏萨 · 第一期"
   },
   "ir_susa_2": {
-    "zh": "苏萨 · Ⅱ期"
+    "zh": "苏萨 · 第二期"
   },
   "ir_susa_3": {
-    "zh": "苏萨 · Ⅲ期"
+    "zh": "苏萨 · 第三期"
   },
   "ir_susiana_a": {
-    "zh": "苏西亚纳 · A 期"
+    "zh": "苏西亚纳甲期"
+  },
+  "ir_susiana_archaic": {
+    "zh": "苏西亚纳穆罕默德·贾法尔期"
   },
   "ir_susiana_b": {
-    "zh": "苏西亚纳 · B 期"
+    "zh": "苏西亚纳乙期"
   },
   "ir_susiana_formative": {
     "zh": "伊朗地区形成期"
@@ -1640,13 +1664,13 @@
     "wiki": "https://zh.wikipedia.org/wiki/%E4%BD%9B%E7%BD%97%E4%BC%A6%E8%90%A8%E5%85%B1%E5%92%8C%E5%9B%BD"
   },
   "it_genoa_rep_1": {
-    "zh": "热那亚共和国Ⅰ期"
+    "zh": "热那亚共和国第一期"
   },
   "it_genoa_rep_2": {
-    "zh": "热那亚共和国Ⅱ期"
+    "zh": "热那亚共和国第二期"
   },
   "it_genoa_rep_3": {
-    "zh": "热那亚共和国Ⅲ期"
+    "zh": "热那亚共和国第三期"
   },
   "it_italian_k": {
     "group": "italy",
@@ -1674,10 +1698,10 @@
     "wiki": "https://zh.wikipedia.org/wiki/伦巴第王国"
   },
   "it_milan_duc_1": {
-    "zh": "米兰公国Ⅰ期"
+    "zh": "米兰公国第一期"
   },
   "it_milan_duc_2": {
-    "zh": "米兰公国Ⅱ期"
+    "zh": "米兰公国第二期"
   },
   "it_naples_k": {
     "zh": "那不勒斯王国"
@@ -1692,10 +1716,10 @@
     "zh": "文艺复兴时期的教宗国"
   },
   "it_papal_state_3": {
-    "zh": "近代早期的教宗国Ⅰ"
+    "zh": "近代早期的教宗国（一）"
   },
   "it_papal_state_4": {
-    "zh": "近代早期的教宗国Ⅱ"
+    "zh": "近代早期的教宗国（二）"
   },
   "it_ravenna_exarchate": {
     "group": "exarchate-ravenna",
@@ -1737,10 +1761,10 @@
     "zh": "霍亨斯陶芬与安茹王朝时期的西西里"
   },
   "it_st_peter_rep_1": {
-    "zh": "圣彼得共和国Ⅰ期"
+    "zh": "圣彼得共和国第一期"
   },
   "it_st_peter_rep_2": {
-    "zh": "罗马圣彼得共和国Ⅱ期"
+    "zh": "罗马圣彼得共和国第二期"
   },
   "it_tuscany_grand_duc": {
     "group": "tuscany",
@@ -1751,10 +1775,10 @@
     "zh": "两西西里王国"
   },
   "it_venetian_rep_3": {
-    "zh": "威尼斯共和国Ⅲ期"
+    "zh": "威尼斯共和国第三期"
   },
   "it_venetian_rep_4": {
-    "zh": "威尼斯共和国Ⅳ期"
+    "zh": "威尼斯共和国第四期"
   },
   "it_western_roman_emp": {
     "group": "western-roman",
@@ -1880,10 +1904,10 @@
     "wiki": "https://zh.wikipedia.org/wiki/%E7%9C%9F%E8%85%8A"
   },
   "kh_funan_1": {
-    "zh": "扶南Ⅰ期"
+    "zh": "扶南第一期"
   },
   "kh_funan_2": {
-    "zh": "扶南Ⅱ期"
+    "zh": "扶南第二期"
   },
   "kh_khmer_k": {
     "zh": "高棉王国"
@@ -1928,10 +1952,10 @@
     "zh": "匈尼特人"
   },
   "kz_kazakh_khanate_1": {
-    "zh": "哈萨克汗国Ⅰ期"
+    "zh": "哈萨克汗国第一期"
   },
   "kz_kazakh_khanate_2": {
-    "zh": "哈萨克汗国Ⅱ期"
+    "zh": "哈萨克汗国第二期"
   },
   "kz_kimek_conf": {
     "zh": "基马克－钦察联盟"
@@ -1963,10 +1987,10 @@
     "wiki": "https://zh.wikipedia.org/wiki/%E7%AB%8B%E9%99%B6%E5%AE%9B%E5%A4%A7%E5%85%AC%E5%9B%BD"
   },
   "ma_alawi_dyn_1": {
-    "zh": "阿拉维王朝Ⅰ期"
+    "zh": "阿拉维王朝第一期"
   },
   "ma_alawi_dyn_2": {
-    "zh": "阿拉维王朝Ⅱ期"
+    "zh": "阿拉维王朝第二期"
   },
   "ma_almohad_emp": {
     "group": "almohad",
@@ -2002,25 +2026,25 @@
     "wiki": "https://zh.wikipedia.org/wiki/%E7%93%A6%E5%A1%94%E6%96%AF%E7%8E%8B%E6%9C%9D"
   },
   "md_moldavia_principality_1": {
-    "zh": "摩尔达维亚公国Ⅰ期"
+    "zh": "摩尔达维亚公国第一期"
   },
   "md_moldavia_principality_2": {
-    "zh": "摩尔达维亚公国Ⅱ期"
+    "zh": "摩尔达维亚公国第二期"
   },
   "md_moldavia_principality_3": {
-    "zh": "摩尔达维亚公国Ⅲ期"
+    "zh": "摩尔达维亚公国第三期"
   },
   "ml_bamana_k": {
     "zh": "班巴拉王国"
   },
   "ml_jenne_jeno_1": {
-    "zh": "杰内杰诺Ⅰ期"
+    "zh": "杰内杰诺第一期"
   },
   "ml_jenne_jeno_2": {
-    "zh": "杰内杰诺Ⅱ期"
+    "zh": "杰内杰诺第二期"
   },
   "ml_jenne_jeno_3": {
-    "zh": "杰内杰诺Ⅲ期"
+    "zh": "杰内杰诺第三期"
   },
   "ml_jenne_jeno_4": {
     "zh": "杰内杰诺第四期"
@@ -2178,28 +2202,28 @@
     "zh": "墨西哥合众国晚期"
   },
   "mx_monte_alban_1_early": {
-    "zh": "阿尔班山 · Ⅰ期早段"
+    "zh": "阿尔班山 · 第一期早段"
   },
   "mx_monte_alban_1_late": {
-    "zh": "阿尔班山 · Ⅰ期晚段"
+    "zh": "阿尔班山 · 第一期晚段"
   },
   "mx_monte_alban_2": {
-    "zh": "阿尔班山 · Ⅱ期"
+    "zh": "阿尔班山 · 第二期"
   },
   "mx_monte_alban_3_a": {
-    "zh": "阿尔班山 · Ⅲ期"
+    "zh": "阿尔班山 · 第三期"
   },
   "mx_monte_alban_3_b_4": {
-    "zh": "阿尔班山 · ⅢB与Ⅳ期"
+    "zh": "阿尔班山第三期乙段至第四期"
   },
   "mx_monte_alban_5": {
-    "zh": "阿尔班山 · Ⅴ期"
+    "zh": "阿尔班山 · 第五期"
   },
   "mx_monte_alban_5_a": {
-    "zh": "阿尔班山 · Ⅴ期后古典早段"
+    "zh": "阿尔班山 · 第五期后古典早段"
   },
   "mx_monte_alban_5_b": {
-    "zh": "阿尔班山 · Ⅴ期后古典晚段"
+    "zh": "阿尔班山 · 第五期后古典晚段"
   },
   "mx_rosario": {
     "zh": "瓦哈卡罗萨里奥期"
@@ -2207,13 +2231,16 @@
   "mx_san_jose": {
     "zh": "瓦哈卡圣何塞期"
   },
+  "mx_tierras_largas": {
+    "zh": "瓦哈卡蒂耶拉斯拉尔加斯期"
+  },
   "mx_toltec": {
     "group": "toltec",
     "zh": "托尔特克",
     "wiki": "https://zh.wikipedia.org/wiki/托尔特克"
   },
   "mx_united_mexican_states_1": {
-    "zh": "墨西哥合众国Ⅰ期"
+    "zh": "墨西哥合众国第一期"
   },
   "my_malacca_sultanate": {
     "zh": "马六甲苏丹国"
@@ -2235,6 +2262,9 @@
   "ni_bornu_emp": {
     "zh": "加涅姆－博尔努"
   },
+  "ni_dahomey_k": {
+    "zh": "达荷美王国"
+  },
   "ni_formative_yoruba": {
     "zh": "约鲁巴形成期晚段"
   },
@@ -2246,6 +2276,9 @@
   "ni_igala_k": {
     "zh": "伊加拉"
   },
+  "ni_igodomingodo": {
+    "zh": "伊戈多米戈多王国"
+  },
   "ni_kwararafa": {
     "zh": "夸拉拉法"
   },
@@ -2255,11 +2288,20 @@
   "ni_nok_2": {
     "zh": "诺克文化中晚期"
   },
+  "ni_nri_k": {
+    "zh": "恩里王国"
+  },
   "ni_oyo_emp_1": {
     "zh": "奥约"
   },
+  "ni_oyo_emp_2": {
+    "zh": "奥约帝国"
+  },
   "ni_proto_yoruba": {
     "zh": "原始约鲁巴社会"
+  },
+  "ni_proto_yoruboid": {
+    "zh": "原始约鲁巴语支社会"
   },
   "ni_sokoto_cal": {
     "group": "sokoto",
@@ -2287,7 +2329,7 @@
     "zh": "挪威王国早期"
   },
   "no_norway_k_2": {
-    "zh": "挪威王国Ⅱ期"
+    "zh": "挪威王国第二期"
   },
   "no_norway_k_modern": {
     "zh": "近现代挪威王国"
@@ -2318,20 +2360,26 @@
   "pa_cocle_3": {
     "zh": "大科克莱晚期"
   },
+  "pa_la_mula_sarigua": {
+    "zh": "拉穆拉－萨里瓜文化"
+  },
+  "pa_monagrillo": {
+    "zh": "莫纳格里略文化"
+  },
   "pe_cuzco_1": {
     "zh": "库斯科形成期晚段"
   },
   "pe_cuzco_2": {
-    "zh": "库斯科早期中间期Ⅰ"
+    "zh": "库斯科早期中间期（一）"
   },
   "pe_cuzco_3": {
-    "zh": "库斯科早期中间期Ⅱ"
+    "zh": "库斯科早期中间期（二）"
   },
   "pe_cuzco_5": {
-    "zh": "库斯科晚期中间期Ⅰ"
+    "zh": "库斯科晚期中间期（一）"
   },
   "pe_cuzco_6": {
-    "zh": "库斯科晚期中间期Ⅱ"
+    "zh": "库斯科晚期中间期（二）"
   },
   "pe_inca_emp": {
     "group": "inca",
@@ -2383,10 +2431,10 @@
     "zh": "卡奇平原 · 原史时期"
   },
   "pk_kachi_urban_1": {
-    "zh": "卡奇平原 · 城市期Ⅰ"
+    "zh": "卡奇平原 · 城市期（一）"
   },
   "pk_kachi_urban_2": {
-    "zh": "卡奇平原 · 城市期Ⅱ"
+    "zh": "卡奇平原 · 城市期（二）"
   },
   "pk_pakistan_islamic_rep": {
     "group": "pakistan",
@@ -2408,10 +2456,10 @@
     "zh": "波兰－立陶宛王国"
   },
   "pl_piast_dyn_1": {
-    "zh": "波兰皮雅斯特王朝Ⅰ期"
+    "zh": "波兰皮雅斯特王朝第一期"
   },
   "pl_piast_dyn_2": {
-    "zh": "波兰皮雅斯特王朝Ⅱ期"
+    "zh": "波兰皮雅斯特王朝第二期"
   },
   "pl_poland_lithuania_commonwealth": {
     "zh": "波兰立陶宛联邦"
@@ -2423,7 +2471,7 @@
     "zh": "波兰人民共和国"
   },
   "pl_polish_rep_1": {
-    "zh": "波兰共和国Ⅰ期"
+    "zh": "波兰共和国第一期"
   },
   "pl_teutonic_order": {
     "group": "teutonic-order",
@@ -2448,13 +2496,13 @@
     "zh": "特兰西瓦尼亚公国"
   },
   "ro_wallachia_principality_1": {
-    "zh": "瓦拉几亚公国Ⅰ期"
+    "zh": "瓦拉几亚公国第一期"
   },
   "ro_wallachia_principality_2": {
-    "zh": "瓦拉几亚公国Ⅱ期"
+    "zh": "瓦拉几亚公国第二期"
   },
   "ro_wallachia_principality_3": {
-    "zh": "瓦拉几亚公国Ⅲ期"
+    "zh": "瓦拉几亚公国第三期"
   },
   "rs_gepid_k": {
     "group": "gepids",
@@ -2504,10 +2552,10 @@
     "zh": "诺夫哥罗德共和国"
   },
   "ru_romanov_dyn_1": {
-    "zh": "罗曼诺夫王朝时期的俄国Ⅰ"
+    "zh": "罗曼诺夫王朝时期的俄国（一）"
   },
   "ru_romanov_dyn_2": {
-    "zh": "罗曼诺夫王朝时期的俄国Ⅱ"
+    "zh": "罗曼诺夫王朝时期的俄国（二）"
   },
   "ru_russian_federation": {
     "group": "russia-modern",
@@ -2540,6 +2588,18 @@
     "zh": "弗拉基米尔-苏兹达尔公国",
     "wiki": "https://zh.wikipedia.org/wiki/%E5%BC%97%E6%8B%89%E5%9F%BA%E7%B1%B3%E5%B0%94-%E8%8B%8F%E5%85%B9%E8%BE%BE%E5%B0%94%E5%85%AC%E5%9B%BD"
   },
+  "rw_bugesera_k": {
+    "zh": "布盖塞拉王国"
+  },
+  "rw_gisaka_k": {
+    "zh": "吉萨卡王国"
+  },
+  "rw_mubari_k": {
+    "zh": "穆巴里王国"
+  },
+  "rw_ndorwa_k": {
+    "zh": "恩多尔瓦王国"
+  },
   "rw_rwanda_rep": {
     "group": "rwanda",
     "zh": "卢旺达",
@@ -2561,13 +2621,13 @@
     "wiki": "https://zh.wikipedia.org/wiki/%E9%98%BF%E6%B4%9B%E8%BF%AA%E4%BA%9A%E7%8E%8B%E5%9B%BD"
   },
   "sd_makuria_k_1": {
-    "zh": "马库里亚王国Ⅰ期"
+    "zh": "马库里亚王国第一期"
   },
   "sd_makuria_k_2": {
-    "zh": "马库里亚王国Ⅱ期"
+    "zh": "马库里亚王国第二期"
   },
   "sd_makuria_k_3": {
-    "zh": "马库里亚王国Ⅲ期"
+    "zh": "马库里亚王国第三期"
   },
   "sd_meroe": {
     "group": "meroe",
@@ -2607,20 +2667,29 @@
   "si_freetown_1": {
     "zh": "弗里敦"
   },
+  "si_mane_emp": {
+    "zh": "马内人"
+  },
   "si_pre_sape": {
     "zh": "萨佩以前的塞拉利昂"
   },
+  "si_sape": {
+    "zh": "萨佩人"
+  },
   "sl_anuradhapura_1": {
-    "zh": "阿努拉德普勒Ⅰ期"
+    "zh": "阿努拉德普勒第一期"
   },
   "sl_anuradhapura_2": {
-    "zh": "阿努拉德普勒Ⅱ期"
+    "zh": "阿努拉德普勒第二期"
   },
   "sl_anuradhapura_3": {
-    "zh": "阿努拉德普勒Ⅲ期"
+    "zh": "阿努拉德普勒第三期"
   },
   "sl_anuradhapura_4": {
-    "zh": "阿努拉德普勒Ⅳ期"
+    "zh": "阿努拉德普勒第四期"
+  },
+  "sl_dambadeniya": {
+    "zh": "丹巴德尼亚王国"
   },
   "sl_jaffa_k": {
     "group": "jaffna",
@@ -2649,6 +2718,9 @@
   },
   "so_geledi_sultanate": {
     "zh": "格勒迪苏丹国"
+  },
+  "so_habr_yunis": {
+    "zh": "哈布尔尤尼斯苏丹国"
   },
   "so_ifat_sultanate": {
     "group": "ifat",
@@ -2686,10 +2758,10 @@
     "wiki": "https://zh.wikipedia.org/wiki/%E7%91%9E%E5%85%B8%E5%B8%9D%E5%9B%BD"
   },
   "sv_swedish_k_1": {
-    "zh": "瑞典王国Ⅰ期"
+    "zh": "瑞典王国第一期"
   },
   "sv_swedish_k_2": {
-    "zh": "瑞典王国Ⅱ期"
+    "zh": "瑞典王国第二期"
   },
   "sv_united_k_sweden_and_norway": {
     "zh": "瑞典－挪威联合王国"
@@ -2723,10 +2795,10 @@
     "wiki": "https://zh.wikipedia.org/wiki/%E5%93%88%E5%88%A9%E5%A5%94%E7%8C%9C"
   },
   "th_lavo_k_1": {
-    "zh": "罗斛王国Ⅰ期"
+    "zh": "罗斛王国第一期"
   },
   "th_lavo_k_2": {
-    "zh": "罗斛王国Ⅱ期"
+    "zh": "罗斛王国第二期"
   },
   "th_rattanakosin": {
     "zh": "拉达那哥欣王国"
@@ -2834,7 +2906,7 @@
     "zh": "科尼亚平原 · 新石器时代早期"
   },
   "tr_konya_lba": {
-    "zh": "科尼亚平原青铜时代晚期Ⅱ"
+    "zh": "科尼亚平原青铜时代晚期（二）"
   },
   "tr_konya_lca": {
     "zh": "科尼亚平原 · 铜石并用时代晚期"
@@ -2865,16 +2937,16 @@
     "zh": "奥斯曼贝伊国"
   },
   "tr_ottoman_emp_1": {
-    "zh": "奥斯曼帝国Ⅰ期"
+    "zh": "奥斯曼帝国第一期"
   },
   "tr_ottoman_emp_2": {
-    "zh": "奥斯曼帝国Ⅱ期"
+    "zh": "奥斯曼帝国第二期"
   },
   "tr_ottoman_emp_3": {
-    "zh": "奥斯曼帝国Ⅲ期"
+    "zh": "奥斯曼帝国第三期"
   },
   "tr_ottoman_emp_4": {
-    "zh": "奥斯曼帝国Ⅳ期"
+    "zh": "奥斯曼帝国第四期"
   },
   "tr_ottoman_emp_4_copy": {
     "zh": "奥斯曼时期的也门"
@@ -2925,11 +2997,14 @@
     "zh": "乌拉尔图",
     "wiki": "https://zh.wikipedia.org/wiki/乌拉尔图"
   },
+  "tz_buhayo_k": {
+    "zh": "布哈亚诸国"
+  },
   "tz_early_tana_1": {
-    "zh": "塔纳早期Ⅰ"
+    "zh": "塔纳早期（一）"
   },
   "tz_early_tana_2": {
-    "zh": "塔纳早期Ⅱ"
+    "zh": "塔纳早期（二）"
   },
   "tz_east_africa_ia_1": {
     "zh": "东非铁器时代早期"
@@ -2939,6 +3014,9 @@
   },
   "tz_karagwe_k": {
     "zh": "卡拉圭王国"
+  },
+  "tz_milansi_k": {
+    "zh": "菲帕人米兰西王国"
   },
   "tz_tana": {
     "zh": "塔纳古典期"
@@ -2957,10 +3035,10 @@
     "wiki": "https://zh.wikipedia.org/wiki/%E6%96%AF%E5%9F%BA%E6%B3%B0%E4%BA%BA"
   },
   "ug_buganda_k_1": {
-    "zh": "布干达Ⅰ期"
+    "zh": "布干达第一期"
   },
   "ug_buganda_k_2": {
-    "zh": "布干达Ⅱ期"
+    "zh": "布干达第二期"
   },
   "ug_bunyoro_k_1": {
     "zh": "契韦齐王朝"
@@ -3005,10 +3083,10 @@
     "zh": "伊利诺伊联盟早期"
   },
   "us_emergent_mississippian_1": {
-    "zh": "卡霍基亚 · 密西西比文化兴起期Ⅰ"
+    "zh": "卡霍基亚 · 密西西比文化兴起期（一）"
   },
   "us_emergent_mississippian_2": {
-    "zh": "卡霍基亚密西西比文化兴起期Ⅱ"
+    "zh": "卡霍基亚密西西比文化兴起期（二）"
   },
   "us_haudenosaunee_1": {
     "zh": "豪德诺索尼联盟早期"
@@ -3020,10 +3098,10 @@
     "zh": "夏威夷早期社会"
   },
   "us_hawaii_2": {
-    "zh": "夏威夷群岛Ⅱ期"
+    "zh": "夏威夷群岛第二期"
   },
   "us_hawaii_3": {
-    "zh": "夏威夷群岛Ⅲ期"
+    "zh": "夏威夷群岛第三期"
   },
   "us_hawaii_k": {
     "zh": "后卡美哈梅哈时期的夏威夷王国"
@@ -3060,13 +3138,13 @@
     "zh": "卡霍基亚 · 林地中期"
   },
   "us_woodland_3": {
-    "zh": "卡霍基亚 · 林地晚期Ⅰ"
+    "zh": "卡霍基亚 · 林地晚期（一）"
   },
   "us_woodland_4": {
-    "zh": "卡霍基亚 · 林地晚期Ⅱ"
+    "zh": "卡霍基亚 · 林地晚期（二）"
   },
   "us_woodland_5": {
-    "zh": "卡霍基亚 · 林地晚期Ⅲ"
+    "zh": "卡霍基亚 · 林地晚期（三）"
   },
   "uz_chagatai_khanate": {
     "group": "chagatai",
@@ -3089,10 +3167,10 @@
     "wiki": "https://zh.wikipedia.org/wiki/%E8%8A%B1%E5%89%8C%E5%AD%90%E6%A8%A1"
   },
   "uz_koktepe_1": {
-    "zh": "科克特佩Ⅰ期"
+    "zh": "科克特佩第一期"
   },
   "uz_koktepe_2": {
-    "zh": "科克特佩Ⅱ期"
+    "zh": "科克特佩第二期"
   },
   "uz_samanid_emp": {
     "group": "samanid",
@@ -3132,10 +3210,10 @@
     "zh": "越南社会主义共和国"
   },
   "ye_himyar_1": {
-    "zh": "希木叶尔Ⅰ期"
+    "zh": "希木叶尔第一期"
   },
   "ye_himyar_2": {
-    "zh": "希木叶尔Ⅱ期"
+    "zh": "希木叶尔第二期"
   },
   "ye_qasimid_dyn": {
     "zh": "也门卡西姆王朝"
@@ -3184,5 +3262,8 @@
   },
   "zi_torwa_rozvi": {
     "zh": "托尔瓦－罗兹维"
+  },
+  "zi_toutswe": {
+    "zh": "图茨韦文化"
   }
 }

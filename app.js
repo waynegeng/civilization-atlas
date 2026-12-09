@@ -97,7 +97,9 @@
     time.render(y);
     const entities = HISTORY_REGIONS.filter((e) => AtlasChronology.covered(e, y));
     const ids = entities.flatMap((e) =>
-      e.boundaries.filter((b) => b.from <= y && y <= b.to).map((b) => b.g),
+      AtlasChronology.boundariesAt(e, y)
+        .filter((b) => !b.geom)
+        .map((b) => b.g),
     );
     const status = $("#map-status");
     status.hidden = true;
@@ -112,6 +114,11 @@
       if (version !== revision) return false;
       active = entities.map((e) => AtlasChronology.atYear(e, y));
       selected = active.some((i) => i.id === preferred) ? preferred : "";
+      const previous = byId.get(preferred);
+      if (!selected && previous?.source === "clio" && previous.wd) {
+        selected =
+          active.find((i) => i.entity.en === previous.en && i.entity.wd === previous.wd)?.id || "";
+      }
       map.render(active, selected);
       if (!selected) {
         selected =
@@ -154,18 +161,17 @@
           p.sourceStart === 0 || p.sourceEnd === 0
             ? String(p.sourceStart) + " 至 " + String(p.sourceEnd) + "（上游原值）"
             : span(p.sourceStart, p.sourceEnd);
-        const extra = p.nga ? "采样区 " + esc(p.nga) : "未提供采样区坐标";
+        const extra = p.ngaZh ? "采样区 " + esc(p.ngaZh) : "未提供采样区坐标";
         return (
           '<div class="e-row"><strong>' +
-          link(url, "Seshat #" + p.seshatId) +
+          link(url, "政权资料第 " + p.seshatId + " 号") +
           "</strong> · " +
-          esc(p.name) +
+          esc(p.label) +
           "<br>原始时段 " +
           esc(orig) +
           "<br>" +
-          esc(p.slug) +
-          " · " +
           extra +
+          rawSource("p-" + p.seshatId, [p.name, p.slug, p.nga]) +
           "</div>"
         );
       })
@@ -174,16 +180,20 @@
       .map(
         (b) =>
           '<div class="e-row"><strong>' +
-          esc(b.name) +
+          esc(b.label) +
           "</strong> · 原表第 " +
           b.row +
           " 行<br>原图适用 " +
           span(b.sourceFrom, b.sourceTo) +
-          (b.record ? "<br>按 Seshat ID " + esc(b.sid) + " 关联" : "<br>独立疆界记录") +
-          (b.memberOf ? "<br>上游隶属 " + esc(b.memberOf) : "") +
+          (b.record ? "<br>对应政权资料第 " + esc(b.record) + " 号" : "<br>独立疆界记录") +
+          (b.memberLabel ? "<br>原图所列隶属 " + esc(b.memberLabel) : "") +
           (b.wd
-            ? " · " + link("https://www.wikidata.org/wiki/" + encodeURIComponent(b.wd), b.wd)
+            ? " · " + link("https://www.wikidata.org/wiki/" + encodeURIComponent(b.wd), "维基数据")
             : "") +
+          (b.correction
+            ? "<p>" + esc(b.correction.text) + " " + link(b.correction.url, "校订底图") + "</p>"
+            : "") +
+          rawSource("b-" + b.row, [b.name, b.sid, b.wd, b.memberOf]) +
           "</div>",
       )
       .join("");
@@ -193,9 +203,10 @@
         ? "仅有采样区位置"
         : "仅有文字与年代";
     const brief = bounds.length
-      ? "Cliopatria · " + span(bounds[0].sourceFrom, bounds[0].sourceTo)
+      ? (bounds[0].correction ? "岛屿轮廓已校订 · " : "疆界原图 · ") +
+        span(bounds[0].sourceFrom, bounds[0].sourceTo)
       : i.points.length
-        ? "图上圆点标记 Seshat 采样区的位置。"
+        ? "图上圆点标出全球历史数据库的采样位置。"
         : "这一年没有可定位的地图资料。";
     return (
       '<section class="rail-section"><h2>地图依据</h2><div class="evidence-box"><strong>' +
@@ -203,12 +214,19 @@
       "</strong><p>" +
       esc(brief) +
       "</p>" +
+      (i.selectedYear !== i.referenceYear
+        ? '<p class="reference-note">' +
+          i.selectedYear +
+          " 年沿用 " +
+          i.referenceYear +
+          " 年的条目与地图。</p>"
+        : "") +
       "<details><summary>展开来源（" +
       (records.length + bounds.length) +
       " 条原始记录）</summary>" +
       recs +
       rows +
-      (bounds.length ? link(clio, "Cliopatria v0.2.2 原表") : "") +
+      (bounds.length ? link(clio, "历史疆界数据库原表（0.2.2 版）") : "") +
       (i.capital
         ? '<div class="e-row">都城 ' +
           esc(i.capital.name) +
@@ -219,6 +237,18 @@
           "</div>"
         : "") +
       "</details></div></section>"
+    );
+  }
+  function rawSource(key, values) {
+    return (
+      '<details class="original-source" data-record="' +
+      esc(key) +
+      '"><summary>原文与编号</summary><p>' +
+      values
+        .filter(Boolean)
+        .map((v) => "<bdi>" + esc(v) + "</bdi>")
+        .join(" · ") +
+      "</p></details>"
     );
   }
   function renderDossier() {
@@ -233,11 +263,9 @@
       button.textContent = "地区 · " + name + " ↓";
       area.dataset.id = "";
       area.innerHTML =
-        '<div class="rail-overline"><span>Regional index</span><span>地区图录</span></div><h1>' +
+        '<div class="rail-overline">地区图录</div><h1>' +
         esc(name) +
-        '</h1><p class="eng">' +
-        esc(selectedRegion) +
-        '</p><div class="period-line"><strong>' +
+        '</h1><div class="period-line"><strong>' +
         year(current) +
         " 年</strong><span>" +
         members.length +
@@ -264,18 +292,23 @@
     const mobileFolio = $("#mobile-folio");
     mobileFolio.hidden = !i;
     if (i) mobileFolio.textContent = "档案 · " + i.name + " ↓";
-    const wasOpen = area.dataset.id === selected && !!area.querySelector(".evidence-box details[open]");
+    const wasOpen =
+      area.dataset.id === selected && !!area.querySelector(".evidence-box > details[open]");
+    const openedRecords = wasOpen
+      ? new Set(
+          Array.from(area.querySelectorAll(".original-source[open]"), (node) => node.dataset.record),
+        )
+      : null;
     area.dataset.id = selected;
     if (!i) {
       area.innerHTML =
-        '<div class="rail-overline"><span>Atlas folio</span><span>条目档案</span></div><h1>暂无记录</h1><p>当前年份没有可展示的条目。</p>';
+        '<div class="rail-overline">条目档案</div><h1>暂无记录</h1><p>当前年份没有可展示的条目。</p>';
       return;
     }
     const p = i.periods[0],
       b = i.boundaries[0],
       e = i.entity,
-      note = p?.note || e.note,
-      original = p?.name || e.en;
+      note = p?.note || e.note;
     const start = p?.start ?? b?.from,
       end = p?.end ?? b?.to;
     const chooser =
@@ -315,7 +348,7 @@
           '"></i><span>' +
           esc(a.name) +
           "</span><small>" +
-          (a.boundaries.length ? "疆界" : "采样区") +
+          (a.boundaries.length ? "疆界" : a.points.length ? "采样区" : "年代") +
           '</small><b class="arrow">↗</b></button>',
       )
       .join("");
@@ -331,17 +364,14 @@
       .join("");
     area.innerHTML =
       chooser +
-      '<div class="rail-overline"><span>Atlas folio</span><span>条目档案</span></div>' +
+      '<div class="rail-overline">条目档案</div>' +
       '<div class="file-path">' +
-      esc(where || "Cliopatria / 独立疆界") +
+      esc(where || "历史疆界数据库 / 独立疆界") +
       '</div><h1 class="' +
-      (i.name.length > 9 ? "long-name" : "") +
+      (i.name.length >= 7 ? "long-name" : "") +
       '">' +
       esc(i.name) +
-      "</h1>" +
-      '<p class="eng" lang="en">' +
-      esc(original === i.name && e.alias ? e.alias : original) +
-      '</p><div class="period-line"><strong>' +
+      '</h1><div class="period-line"><strong>' +
       span(start, end) +
       "</strong><span>" +
       (p || note ? "展示分期" : "本图覆盖") +
@@ -360,8 +390,11 @@
       '<div class="dossier-footer"><button class="text-btn" data-catalog>查阅图录</button>' +
       (i.wiki ? link(i.wiki, "延伸阅读") : "") +
       '<button class="text-btn back-map" data-back-map>返回地图 ↑</button></div>';
-    if (wasOpen && area.querySelector(".evidence-box details"))
-      area.querySelector(".evidence-box details").open = true;
+    if (wasOpen) {
+      area.querySelector(".evidence-box > details").open = true;
+      for (const node of area.querySelectorAll(".original-source"))
+        node.open = openedRecords.has(node.dataset.record);
+    }
   }
   $("#dossier").onclick = (e) => {
     const member = e.target.closest("[data-region-member]");

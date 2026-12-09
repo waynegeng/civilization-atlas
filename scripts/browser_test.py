@@ -40,6 +40,64 @@ def choose_year(page,y):
         expect(page.locator("#year-value")).to_have_text(str(abs(y)))
         page.wait_for_function("(year)=>new URLSearchParams(location.hash.slice(1)).get('year')===String(year)",arg=y)
 
+def check_recent_years(page,entry,photos,width):
+    # A fresh document exercises lazy-loaded geometry without warming the 2024 blocks.
+    page.goto("about:blank")
+    page.goto(entry+"#year=2026&entry=prc&view=atlas")
+    expect(page.locator("#dossier h1")).to_have_text("中华人民共和国")
+    expect(page.locator("#reference-year")).to_have_text("沿用 2024 年地图")
+    expect(page.locator("#year-value")).to_have_text("2026")
+    expect(page.locator(".evidence-box .reference-note")).to_contain_text("2026 年沿用 2024 年")
+    page.wait_for_function("""() => Object.values(inspectedMap._layers)
+        .some(l => l instanceof L.Polygon && l.options.fillColor === '#cfab59')""")
+    def polygons():
+        return page.evaluate("""() => HISTORY_REGIONS.map(e=>AtlasChronology.atYear(e,
+            Number(document.querySelector('#year-value').textContent))).filter(i=>i?.polygons.length)
+            .map(i=>[i.id,i.polygons.length,i.boundaries.map(b=>b.row)])""")
+    original=polygons()
+    assert len(original)==194
+    for y in [2025,2024,2025,2026]:
+        button="#step-back" if int(page.locator("#year-value").inner_text())>y else "#step-next"
+        page.locator(button).click()
+        page.wait_for_function("year => new URLSearchParams(location.hash.slice(1)).get('year')===String(year)",arg=y)
+        if y == 2024:
+            expect(page.locator("#reference-year")).to_be_hidden()
+        else:
+            expect(page.locator("#reference-year")).to_be_visible()
+        assert polygons()==original
+    if photos and width==1440:
+        page.locator("#extent").select_option("world")
+        page.screenshot(path=photos/"atlas-2026.png")
+    page.locator("#search-open").click()
+    page.locator("#catalog-scope").select_option("year")
+    expect(page.locator("#catalog-caption")).to_contain_text("2026 年 · 沿用 2024 年资料 · 共 206 条")
+    page.locator("#catalog-query").fill("737")
+    expect(page.locator(".row-name strong")).to_have_text("中华人民共和国")
+    page.locator(".index-row").click()
+    expect(page.locator("#year-value")).to_have_text("2026")
+    expect(page.locator("#dossier h1")).to_have_text("中华人民共和国")
+    page.locator("#search-open").click()
+    page.locator("#catalog-query").fill("United States of America")
+    expect(page.locator(".index-row").filter(has_text="美利坚合众国")).to_be_visible()
+    assert not page.evaluate(r"/\p{Script=Latin}/u.test(document.querySelector('#catalog-rows').innerText)")
+    page.locator(".index-row").filter(has_text="美利坚合众国").click()
+    expect(page.locator("#year-value")).to_have_text("2026")
+    expect(page.locator("#dossier h1")).to_have_text("美利坚合众国")
+    assert not page.evaluate(r"/\p{Script=Latin}/u.test(document.querySelector('#dossier').innerText)")
+    page.locator(".evidence-box > details > summary").click()
+    original_label=page.locator(".original-source p").first
+    expect(original_label).to_be_hidden()
+    page.locator(".original-source > summary").first.click()
+    expect(original_label).to_be_visible()
+    expect(original_label).to_contain_text("United States of America")
+    page.locator("#search-open").click()
+    page.locator("#catalog-scope").select_option("all")
+    page.locator("#catalog-query").fill("Monagrillo")
+    expect(page.locator(".row-name strong")).to_have_text("莫纳格里略文化")
+    page.locator(".index-row").click()
+    expect(page.locator("#dossier h1")).to_have_text("莫纳格里略文化")
+    expect(page.locator("#reference-year")).to_be_hidden()
+
 
 def run(entry,photos):
     with sync_playwright() as p:
@@ -65,9 +123,10 @@ def run(entry,photos):
                     page.locator("[data-back-map]").tap()
             if width==1440:
                 page.locator(".capital-label button").click()
-                expect(page.locator(".evidence-box details")).to_have_attribute("open","")
+                expect(page.locator(".evidence-box > details")).to_have_attribute("open","")
                 expect(page.locator(".evidence-box")).to_contain_text("3877")
-                expect(page.locator(".evidence-box")).to_contain_text("Seshat #425")
+                expect(page.locator(".evidence-box")).to_contain_text("政权资料第 425 号")
+                expect(page.locator(".original-source p").first).to_be_hidden()
                 page.locator("#extent").select_option("world")
                 page.get_by_role("button",name="查看东亚的同年条目").click()
                 expect(page.locator("#dossier h1")).to_have_text("东亚")
@@ -108,6 +167,8 @@ def run(entry,photos):
                 page.locator("#play").click()
                 expect(page.locator("#year-value")).to_have_text("1932",timeout=3500)
                 page.locator("#play").click()
+            if width in (1440,390):
+                check_recent_years(page,entry,photos,width)
             assert not errors,errors
             print(width,height,"offline map, layout and interaction checks passed",flush=True)
             ctx.close()

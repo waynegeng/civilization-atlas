@@ -2,11 +2,18 @@ const AtlasChronology = (() => {
   const ordinal = (year) => (year > 0 ? year - 1 : year);
   const yearAt = (index) => (index >= 0 ? index + 1 : index);
   const includes = (from, to, year) => from <= year && year <= to;
-  function atYear(entity, year) {
+  // Only these two display years repeat the last available atlas snapshot.
+  const referenceYear = (year) => (year === 2025 || year === 2026 ? 2024 : year);
+  const boundariesAt = (entity, selectedYear) => {
+    const year = referenceYear(selectedYear);
+    return (entity.boundaries || []).filter((b) => includes(b.from, b.to, year));
+  };
+  function atYear(entity, selectedYear) {
+    const year = referenceYear(selectedYear);
     if (!year || !entity || entity.catalogOnly || !includes(entity.start, entity.end, year))
       return null;
     const boundaryOnly = entity.source === "clio";
-    const boundaries = (entity.boundaries || []).filter((b) => includes(b.from, b.to, year));
+    const boundaries = boundariesAt(entity, selectedYear);
     const periods = (entity.slices || [entity])
       .filter((p) => includes(p.start, p.end, year))
       .sort((a, b) => b.start - a.start);
@@ -32,6 +39,8 @@ const AtlasChronology = (() => {
     const capital = period.note?.capital;
     return {
       id: entity.id,
+      selectedYear,
+      referenceYear: year,
       name: period.label || entity.name,
       sphere: entity.sphere,
       entity,
@@ -44,11 +53,12 @@ const AtlasChronology = (() => {
       summary: period.summary || entity.summary,
     };
   }
-  function covered(entity, year) {
+  function covered(entity, selectedYear) {
+    const year = referenceYear(selectedYear);
     if (!year || entity.catalogOnly || !includes(entity.start, entity.end, year)) return false;
     return entity.source === "clio"
       ? entity.boundaries.some((b) => includes(b.from, b.to, year))
       : (entity.slices || [entity]).some((p) => includes(p.start, p.end, year));
   }
-  return { atYear, covered, ordinal, yearAt };
+  return { atYear, covered, boundariesAt, referenceYear, ordinal, yearAt };
 })();

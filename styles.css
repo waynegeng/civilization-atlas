@@ -105,12 +105,11 @@ a:hover {
   font: 600 25px/1.12 var(--serif);
   letter-spacing: 0.17em;
 }
-.wordmark-en {
+.wordmark-subtitle {
   font:
     10px/1.5 Georgia,
     serif;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: #d3c8a9;
   margin-top: 3px;
 }
@@ -379,13 +378,11 @@ a:hover {
   scrollbar-color: #c4c7b4 transparent;
   padding: 26px clamp(20px, 2.1vw, 35px) 22px;
 }
-.eyebrow,
 .rail-overline {
-  color: #677263;
-  font-size: 10px;
+  color: #346453;
+  font-size: 11px;
   font-weight: 650;
   letter-spacing: 0.17em;
-  text-transform: uppercase;
 }
 .rail-overline {
   display: flex;
@@ -393,37 +390,19 @@ a:hover {
   justify-content: space-between;
   margin-bottom: 14px;
 }
-.rail-overline span:first-child {
-  color: #346453;
-  font:
-    italic 14px Georgia,
-    var(--serif);
-  letter-spacing: 0.06em;
-  text-transform: none;
-}
-.rail-overline span:last-child {
-  font-size: 11px;
-  letter-spacing: 0.1em;
-}
 .dossier h1 {
   font: 600 clamp(30px, 3.5vw, 56px) / 1.18 var(--serif);
   letter-spacing: 0.03em;
   margin: 0;
   overflow-wrap: anywhere;
+  text-wrap: balance;
   color: #244137;
 }
 .dossier h1.long-name {
   font-size: clamp(25px, 2.3vw, 38px);
 }
-.dossier .eng {
-  font:
-    italic 17px/1.4 Georgia,
-    var(--serif);
-  color: #77755e;
-  margin: 5px 0 15px;
-  overflow-wrap: anywhere;
-}
 .period-line {
+  margin-top: 14px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -863,8 +842,8 @@ a:hover {
   .wordmark {
     font-size: 20px;
   }
-  .wordmark-en {
-    font-size: 8px;
+  .wordmark-subtitle {
+    font-size: 10px;
   }
   .topnav {
     gap: 16px;
@@ -893,9 +872,6 @@ a:hover {
   }
   .dossier h1 {
     font-size: 38px;
-  }
-  .dossier .eng {
-    margin-bottom: 10px;
   }
   .time-deck {
     padding: 10px 16px;
@@ -994,8 +970,8 @@ a:hover {
   .wordmark {
     font-size: 18px;
   }
-  .wordmark-en {
-    font-size: 7px;
+  .wordmark-subtitle {
+    font-size: 9px;
     letter-spacing: 0.05em;
   }
   .search-trigger {

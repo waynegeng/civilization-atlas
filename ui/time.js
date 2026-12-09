@@ -67,7 +67,9 @@ function createTimeDeck(setYear, current) {
     [1492, "哥伦布抵达美洲"],
     [1912, "中华民国成立"],
     [1949, "中华人民共和国成立"],
-    [max, "最近收录年份"],
+    [2024, "疆界原图末年"],
+    [2025, "沿用 " + c.referenceYear(2025) + " 年图"],
+    [max, c.referenceYear(max) === max ? "时间轴末年" : "沿用 " + c.referenceYear(max) + " 年图"],
   ];
   const event = $("#event-year");
   event.innerHTML =
@@ -178,6 +180,10 @@ function createTimeDeck(setYear, current) {
     render(y) {
       $("#era-sign").textContent = y < 0 ? "公元前" : "公元";
       $("#year-value").textContent = Math.abs(y);
+      const ref = c.referenceYear(y);
+      const badge = $("#reference-year");
+      badge.hidden = ref === y;
+      badge.textContent = ref === y ? "" : "沿用 " + ref + " 年地图";
       const p = interpolate(c.ordinal(y), false);
       slider.value = Math.round(p * 1e6);
       slider.style.setProperty("--progress", 100 * p + "%");

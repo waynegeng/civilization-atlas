@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 import math
-from shapely.geometry import MultiPolygon, Polygon
+from shapely.geometry import MultiPolygon, Point, Polygon, shape as from_geojson
 
 ROOT = Path(__file__).resolve().parents[1]
 ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
@@ -47,6 +47,14 @@ def main():
             geometries += 1
     assert geometries==counts["geometries"]
     print(f"{geometries} valid geometries, {rings} closed positive-area polygon rings checked")
+    corrections = json.loads((ROOT/"data/boundary-corrections.json").read_text(encoding="utf8"))
+    for row, item in corrections.items():
+        geometry = from_geojson(item["geometry"])
+        assert geometry.is_valid and geometry.area > 0, row
+    saint_kitts = from_geojson(corrections["12906"]["geometry"])
+    assert saint_kitts.contains(Point(-62.75, 17.33))
+    assert not saint_kitts.intersects(Point(-64.75, 17.75))
+    print(f"{len(corrections)} display correction checked against the island locator")
 
 
 if __name__=="__main__":

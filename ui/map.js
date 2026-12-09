@@ -103,7 +103,17 @@ function createAtlasMap(onPick, onRegion) {
     [35.5, 18, "地 中 海"],
   ];
   const seaGroup = L.layerGroup().addTo(map);
-  L.control.scale({ imperial: false, position: "bottomleft", maxWidth: 85 }).addTo(map);
+  const ChineseScale = L.Control.Scale.extend({
+    _updateScale(node, label, ratio) {
+      L.Control.Scale.prototype._updateScale.call(
+        this,
+        node,
+        label.replace(/ km$/, " 公里").replace(/ m$/, " 米"),
+        ratio,
+      );
+    },
+  });
+  new ChineseScale({ imperial: false, position: "bottomleft", maxWidth: 85 }).addTo(map);
   const shapes = L.layerGroup().addTo(map),
     labels = L.layerGroup().addTo(map);
   const boxes = new WeakMap();
@@ -158,7 +168,7 @@ function createAtlasMap(onPick, onRegion) {
       host = map.getContainer().getBoundingClientRect();
     const fixed = [
       ...document.querySelectorAll(
-        ".map-top,.mobile-folio,.zoom,.north,.map-bottom .legend,.map-credit,.leaflet-control-scale",
+        ".map-top,.mobile-folio,.zoom,.north,.map-bottom .legend,.map-credit,.reference-year,.leaflet-control-scale",
       ),
     ].map((el) => {
       const b = el.getBoundingClientRect();

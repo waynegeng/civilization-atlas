@@ -50,7 +50,7 @@ test("phase titles, original dates, transition years and gaps are distinct", () 
   assert.equal(at("ancient-khwarazm", -700).name, "古代花剌子模");
 });
 
-test("every gap between source intervals stays empty, including after the final record", () => {
+test("every gap between source intervals stays empty outside the two carry-forward years", () => {
   for (const entity of entities) {
     const spans =
       entity.source === "clio"
@@ -64,8 +64,31 @@ test("every gap between source intervals stays empty, including after the final 
       }
       end = Math.max(end, slice.end);
     }
-    assert.equal(chronology.atYear(entity, end + 1), null, entity.id);
+    if (chronology.referenceYear(end + 1) === end + 1)
+      assert.equal(chronology.atYear(entity, end + 1), null, entity.id);
   }
+});
+
+test("2025 and 2026 share the complete 2024 atlas with the original source years", () => {
+  const snapshot = (y) =>
+    entities
+      .filter((e) => chronology.covered(e, y))
+      .map((e) => {
+        const frame = chronology.atYear(e, y);
+        assert.equal(frame.selectedYear, y);
+        assert.equal(frame.referenceYear, 2024);
+        assert.deepEqual(frame.boundaries, chronology.boundariesAt(e, y));
+        return [frame.id, frame.name, frame.periods, frame.boundaries, frame.points, frame.capital];
+      });
+  const baseline = snapshot(2024);
+  assert.equal(baseline.length, 206);
+  assert.equal(baseline.filter(([, , , boundaries]) => boundaries.length).length, 194);
+  for (const y of [2025, 2026]) assert.deepEqual(snapshot(y), baseline);
+  for (const y of [-1, 1, 1000, 2023, 2027]) assert.equal(chronology.referenceYear(y), y);
+  const newerRecord = { source: "seshat", start: 2025, end: 2027 };
+  assert.equal(chronology.covered(newerRecord, 2025), false);
+  assert.equal(chronology.atYear(newerRecord, 2026), null);
+  assert.equal(chronology.covered(newerRecord, 2027), true);
 });
 
 test("a missing boundary uses the current record's point and older unsliced data still works", () => {

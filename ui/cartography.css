@@ -75,6 +75,25 @@
 .map-status button {
   text-decoration: underline;
 }
+.reference-year {
+  position: absolute;
+  z-index: 450;
+  left: 20px;
+  top: 58px;
+  padding: 3px 9px;
+  color: #594620;
+  background: #faf1d8;
+  border: 1px solid #b6a47c;
+  border-radius: 3px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.evidence-box .reference-note {
+  color: #685226;
+}
+.original-source p {
+  overflow-wrap: anywhere;
+}
 .legend .capital-key {
   display: none;
 }
@@ -106,6 +125,10 @@
   outline-offset: 0;
 }
 @media (max-width: 790px) {
+  .reference-year {
+    left: 12px;
+    top: 51px;
+  }
   .mobile-folio:not([hidden]) {
     display: block;
     position: absolute;

@@ -22,7 +22,7 @@
         </svg>
         <div>
           <div class="wordmark">文明图谱</div>
-          <div class="wordmark-en" lang="en">Civilization Atlas</div>
+          <div class="wordmark-subtitle">世界历史地图集</div>
         </div>
       </div>
       <nav class="topnav" aria-label="主导航">
@@ -61,7 +61,7 @@
           </div>
           <button id="mobile-folio" class="mobile-folio" hidden></button>
           <div class="north" aria-hidden="true">
-            <span>N</span
+            <span>北</span
             ><svg viewBox="0 0 28 48">
               <path d="M14 2 22 40 14 32 6 40Z" fill="#244b43" />
               <path d="M14 5v27l7 7Z" fill="#f6f0dc" />
@@ -76,8 +76,9 @@
               <span><i class="key polygon"></i>疆界</span><span><i class="key point"></i>采样区</span
               ><span class="capital-key"><i class="key capital"></i>都城</span>
             </div>
-            <span class="map-credit">Natural Earth · Cliopatria</span>
+            <span class="map-credit">自然地球地图集 · 历史疆界数据库</span>
           </div>
+          <div class="reference-year" id="reference-year" role="status" hidden></div>
           <div class="map-status" id="map-status" role="status" hidden></div>
         </section>
         <aside class="dossier" id="dossier" aria-label="选中条目的档案"></aside>
@@ -118,21 +119,20 @@
       </section>
       <section id="catalog-view" class="library page" hidden aria-labelledby="catalog-heading">
         <div class="page-inner">
-          <div class="eyebrow" lang="en">Catalogue</div>
           <h1 id="catalog-heading">历史图录</h1>
           <p class="page-deck">按中文名称、原名或资料编号查找政权与历史文化。</p>
           <div class="search-row">
             <input
               type="search"
               id="catalog-query"
-              placeholder="例如 北宋、Northern Song、425"
+              placeholder="例如 北宋、莫纳格里略文化、425"
               aria-label="搜索历史条目"
             /><select id="catalog-scope" aria-label="年代范围">
               <option value="all">所有年代</option>
               <option value="year">当前年份</option></select
             ><select id="catalog-source" aria-label="资料类型">
               <option value="">全部来源</option>
-              <option value="seshat">Seshat 记录</option>
+              <option value="seshat">政权与文化记录</option>
               <option value="clio">独立疆界记录</option>
             </select>
           </div>
