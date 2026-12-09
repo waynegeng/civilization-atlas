@@ -7,9 +7,11 @@ const context = vm.createContext({});
 for (const file of ["seshat_history_data.js", "chronology.js", "map-labels.js"]) {
   vm.runInContext(await readFile(new URL("../" + file, import.meta.url), "utf8"), context);
 }
-const {entities, chronology, labels} = vm.runInContext(
-  "({entities:HISTORY_REGIONS, chronology:AtlasChronology, labels:AtlasLabels})", context);
-const byId = new Map(entities.map(entity => [entity.id, entity]));
+const { entities, chronology, labels } = vm.runInContext(
+  "({entities:HISTORY_REGIONS, chronology:AtlasChronology, labels:AtlasLabels})",
+  context,
+);
+const byId = new Map(entities.map((entity) => [entity.id, entity]));
 const at = (id, year) => chronology.atYear(byId.get(id), year);
 
 test("Mongol records change at 1206 and retain the direction of succession", () => {
@@ -38,7 +40,10 @@ test("phase titles, original dates, transition years and gaps are distinct", () 
   assert.equal(at("western-xia", 1038).name, "西夏");
   assert.equal(at("song", 1000).name, "北宋");
   assert.equal(at("song", 1127).name, "南宋");
-  assert.deepEqual(Array.from(at("song", 1127).periods, p => p.label), ["南宋", "北宋"]);
+  assert.deepEqual(
+    Array.from(at("song", 1127).periods, (p) => p.label),
+    ["南宋", "北宋"],
+  );
   assert.equal(at("qi-state", 220), null);
   assert.equal(at("southern-qi", 490).name, "南齐");
   assert.equal(at("khwarazm", -700), null);
@@ -47,7 +52,11 @@ test("phase titles, original dates, transition years and gaps are distinct", () 
 
 test("every gap between source intervals stays empty, including after the final record", () => {
   for (const entity of entities) {
-    const sorted = [...entity.slices].sort((a, b) => a.start - b.start);
+    const spans =
+      entity.source === "clio"
+        ? entity.boundaries.map((b) => ({ start: b.from, end: b.to }))
+        : entity.slices;
+    const sorted = [...spans].sort((a, b) => a.start - b.start);
     let end = sorted[0].end;
     for (const slice of sorted.slice(1)) {
       if (slice.start > end + 1) {
@@ -60,12 +69,38 @@ test("every gap between source intervals stays empty, including after the final 
 });
 
 test("a missing boundary uses the current record's point and older unsliced data still works", () => {
-  const sample = { id:"sample", name:"Sample", start:1, end:20, lat:7, lng:8,
-    slices:[{start:1,end:10,lat:3,lng:4},{start:11,end:20,lat:5,lng:6}],
-    boundaries:[{from:1,to:1,geom:{type:"Polygon",coordinates:[[[0,0],[10,0],[5,5],[0,0]]]}}] };
+  const sample = {
+    id: "sample",
+    name: "Sample",
+    start: 1,
+    end: 20,
+    lat: 7,
+    lng: 8,
+    slices: [
+      { start: 1, end: 10, lat: 3, lng: 4 },
+      { start: 11, end: 20, lat: 5, lng: 6 },
+    ],
+    boundaries: [
+      {
+        from: 1,
+        to: 1,
+        geom: {
+          type: "Polygon",
+          coordinates: [
+            [
+              [0, 0],
+              [10, 0],
+              [5, 5],
+              [0, 0],
+            ],
+          ],
+        },
+      },
+    ],
+  };
   assert.equal(chronology.atYear(sample, 1).polygons.length, 1);
-  assert.deepEqual(Array.from(chronology.atYear(sample, 15).points[0]), [5,6]);
-  const legacy = { id:"older", name:"旧数据", start:-1, end:1, lat:0, lng:0 };
+  assert.deepEqual(Array.from(chronology.atYear(sample, 15).points[0]), [5, 6]);
+  const legacy = { id: "older", name: "旧数据", start: -1, end: 1, lat: 0, lng: 0 };
   assert.equal(chronology.atYear(legacy, -1).name, "旧数据");
   assert.equal(chronology.atYear(legacy, 0), null);
   assert.equal(chronology.yearAt(chronology.ordinal(-1) + 1), 1);
@@ -73,13 +108,26 @@ test("a missing boundary uses the current record's point and older unsliced data
 });
 
 test("anchors stay on a visible component and outside interior holes", () => {
-  const square = (w,s,e,n) => [[w,s],[e,s],[e,n],[w,n],[w,s]];
-  const item = {polygons:[[square(0,0,10,10),square(2,2,8,8)], [square(100,0,104,4)]], points:[[0,130]]};
-  const betweenIslands = {west:20,east:90,south:-5,north:15};
+  const square = (w, s, e, n) => [
+    [w, s],
+    [e, s],
+    [e, n],
+    [w, n],
+    [w, s],
+  ];
+  const item = {
+    polygons: [[square(0, 0, 10, 10), square(2, 2, 8, 8)], [square(100, 0, 104, 4)]],
+    points: [[0, 130]],
+  };
+  const betweenIslands = { west: 20, east: 90, south: -5, north: 15 };
   assert.equal(labels.candidates(item, betweenIslands).length, 0);
-  const visible = labels.candidates(item, {west:1,east:9,south:1,north:9});
+  const visible = labels.candidates(item, { west: 1, east: 9, south: 1, north: 9 });
   assert.ok(visible.length);
-  assert.ok(visible.every(p => p.lng >= 1 && p.lng <= 9 && !(p.lng > 2 && p.lng < 8 && p.lat > 2 && p.lat < 8)));
-  assert.equal(labels.candidates(item, {west:3,east:7,south:3,north:7}).length, 0);
-  assert.equal(labels.candidates(item, {west:129,east:131,south:-1,north:1})[0].lng, 130);
+  assert.ok(
+    visible.every(
+      (p) => p.lng >= 1 && p.lng <= 9 && !(p.lng > 2 && p.lng < 8 && p.lat > 2 && p.lat < 8),
+    ),
+  );
+  assert.equal(labels.candidates(item, { west: 3, east: 7, south: 3, north: 7 }).length, 0);
+  assert.equal(labels.candidates(item, { west: 129, east: 131, south: -1, north: 1 })[0].lng, 130);
 });

@@ -1,11 +1,8 @@
-# 原始 Cliopatria 边界数据（约 197 MB，超过 GitHub 100 MB 限制）
-# 通过 README 中的 Zenodo 下载步骤获取后，再运行 transform 生成前端数据。
-data/cliopatria_polities_only.geojson
-
-# 调试用 JSON，与前端加载的 seshat_history_data.js 重复
+# Local source archives and scratch data. Distribution geometry is in geometry/.
+data/cliopatria*.zip
+data/cliopatria*.geojson
 data/seshat_history_data.json
-
-# 系统与编辑器噪声
+__pycache__/
 .DS_Store
 Thumbs.db
 node_modules/

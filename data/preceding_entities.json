@@ -2631,7 +2631,7 @@
     "id": 104,
     "polity": {
       "id": 51,
-      "name": "id_mataram_k",
+      "name": "id_mataram_sultanate",
       "long_name": "Mataram Sultanate",
       "start_year": 1568,
       "end_year": 1755
@@ -10608,34 +10608,6 @@
     "description": "“Finally, there is a reference in John Neiuhoff, which confirms the chronology re-adjustment elaborated in this investigation. With, regard to the events of 1533, he says: ‘After all, the Nayk of Madure, having found means to get into possession of the country, left the Portuguese in the full possession of their jurisdiction over the Parvas, and of the free exercise of their religion.’ This discussion leans to the conclusion that Visvanatha Nayaka, the founder of the Nayak dynasty of Madura, was established in authority there not long before the death of the Vijayanagar emperor, Krishnadeva Raya, in 1530, i.e., about 1529.” §REF§ (Sathyanatha Aiyar 1991, 24) Sathyanatha Aiyar, R. 1991. History of the Nayaks of Madura. New Delhi: Asian Educational Services. Seshat URL: https://www.zotero.org/groups/1051264/seshat_databak/collections/7F5SEVNA/items/E2S7TSI5/collection §REF§"
   },
   {
-    "id": 415,
-    "polity": {
-      "id": 579,
-      "name": "gb_england_plantagenet",
-      "long_name": "Plantagenet England",
-      "start_year": 1154,
-      "end_year": 1485
-    },
-    "year_from": null,
-    "year_to": null,
-    "tag": "TRS",
-    "is_disputed": false,
-    "is_uncertain": false,
-    "name": "Polity_preceding_entity",
-    "merged_old_data": "Norman England",
-    "relationship_to_preceding_entity": "continuity",
-    "preceding_entity": "Norman England",
-    "other_polity": {
-      "id": 586,
-      "name": "gb_england_norman",
-      "long_name": "Norman England",
-      "start_year": 1066,
-      "end_year": 1153
-    },
-    "comment": null,
-    "description": ""
-  },
-  {
     "id": 416,
     "polity": {
       "id": 568,
@@ -10769,7 +10741,7 @@
       "id": 579,
       "name": "gb_england_plantagenet",
       "long_name": "Plantagenet England",
-      "start_year": 1154,
+      "start_year": 1218,
       "end_year": 1485
     },
     "comment": null,
@@ -11036,7 +11008,7 @@
     "polity": {
       "id": 809,
       "name": "pl_piast_dyn_2",
-      "long_name": "Polish Kingdom - Piast Dynasty Fragmented Period",
+      "long_name": "Poland - Piast Dynasty II",
       "start_year": 1139,
       "end_year": 1382
     },
@@ -11052,7 +11024,7 @@
     "other_polity": {
       "id": 317,
       "name": "pl_piast_dyn_1",
-      "long_name": "Polish Kingdom - Piast Dynasty",
+      "long_name": "Poland - Piast Dynasty I",
       "start_year": 963,
       "end_year": 1138
     },
@@ -11735,6 +11707,90 @@
       "long_name": "Chaco Regional System - Early",
       "start_year": 850,
       "end_year": 1039
+    },
+    "comment": null,
+    "description": ""
+  },
+  {
+    "id": 469,
+    "polity": {
+      "id": 752,
+      "name": "de_weimar_rep",
+      "long_name": "Weimar Republic",
+      "start_year": 1918,
+      "end_year": 1932
+    },
+    "year_from": null,
+    "year_to": null,
+    "tag": "TRS",
+    "is_disputed": false,
+    "is_uncertain": false,
+    "name": "Polity_preceding_entity",
+    "merged_old_data": null,
+    "relationship_to_preceding_entity": "continuity",
+    "preceding_entity": null,
+    "other_polity": {
+      "id": 806,
+      "name": "de_hohenzollern_3",
+      "long_name": "Germany - Hohenzollern Dynasty",
+      "start_year": 1871,
+      "end_year": 1918
+    },
+    "comment": null,
+    "description": ""
+  },
+  {
+    "id": 470,
+    "polity": {
+      "id": 579,
+      "name": "gb_england_plantagenet",
+      "long_name": "Plantagenet England",
+      "start_year": 1218,
+      "end_year": 1485
+    },
+    "year_from": null,
+    "year_to": null,
+    "tag": "TRS",
+    "is_disputed": false,
+    "is_uncertain": false,
+    "name": "Polity_preceding_entity",
+    "merged_old_data": null,
+    "relationship_to_preceding_entity": null,
+    "preceding_entity": null,
+    "other_polity": {
+      "id": 925,
+      "name": "fr_angevin_emp",
+      "long_name": "Angevin Empire",
+      "start_year": 1154,
+      "end_year": 1217
+    },
+    "comment": null,
+    "description": ""
+  },
+  {
+    "id": 472,
+    "polity": {
+      "id": 925,
+      "name": "fr_angevin_emp",
+      "long_name": "Angevin Empire",
+      "start_year": 1154,
+      "end_year": 1217
+    },
+    "year_from": null,
+    "year_to": null,
+    "tag": "TRS",
+    "is_disputed": false,
+    "is_uncertain": false,
+    "name": "Polity_preceding_entity",
+    "merged_old_data": null,
+    "relationship_to_preceding_entity": null,
+    "preceding_entity": null,
+    "other_polity": {
+      "id": 586,
+      "name": "gb_england_norman",
+      "long_name": "Norman England",
+      "start_year": 1066,
+      "end_year": 1153
     },
     "comment": null,
     "description": ""

@@ -1,0 +1,4 @@
+data/*.json text eol=lf
+geometry/*.js text eol=lf
+seshat_history_data.js text eol=lf
+world-water.js text eol=lf

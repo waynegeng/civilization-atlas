@@ -1,36 +1,54 @@
 const AtlasChronology = (() => {
+  const ordinal = (year) => (year > 0 ? year - 1 : year);
+  const yearAt = (index) => (index >= 0 ? index + 1 : index);
+  const includes = (from, to, year) => from <= year && year <= to;
   function atYear(entity, year) {
-    if (!year || year < entity.start || year > entity.end) return null;
-    // The smaller offline fallback predates Seshat slices and stores one interval.
-    const records = entity.slices || [entity];
-    const periods = records.filter(p => p.start <= year && year <= p.end)
+    if (!year || !entity || entity.catalogOnly || !includes(entity.start, entity.end, year))
+      return null;
+    const boundaryOnly = entity.source === "clio";
+    const boundaries = (entity.boundaries || []).filter((b) => includes(b.from, b.to, year));
+    const periods = (entity.slices || [entity])
+      .filter((p) => includes(p.start, p.end, year))
       .sort((a, b) => b.start - a.start);
-    if (!periods.length) return null;
-    const period = periods[0];
-    const boundaries = (entity.boundaries || []).filter(b => b.from <= year && year <= b.to);
-    const polygons = boundaries.flatMap(({ geom }) =>
-      geom.type === "Polygon" ? [geom.coordinates] : geom.coordinates);
-    const points = [];
-    if (!polygons.length) {
-      for (const location of periods) {
-        if (!Number.isFinite(location.lat) || !Number.isFinite(location.lng)) continue;
-        if (!points.some(([lat, lng]) => lat === location.lat && lng === location.lng)) {
-          points.push([location.lat, location.lng]);
-        }
-      }
-      if (!points.length && Number.isFinite(entity.lat) && Number.isFinite(entity.lng)) {
-        points.push([entity.lat, entity.lng]);
-      }
+    if (boundaryOnly ? !boundaries.length : !periods.length) return null;
+    const period = periods[0] || {};
+    const polygons = [];
+    for (const boundary of boundaries) {
+      const g =
+        boundary.geom || (typeof AtlasGeometry !== "undefined" && AtlasGeometry.get(boundary.g));
+      if (g) polygons.push(...(g.type === "Polygon" ? [g.coordinates] : g.coordinates));
     }
+    const points = [];
+    if (!boundaries.length)
+      for (const p of periods) {
+        if (p.sourceStart != null && !includes(p.sourceStart, p.sourceEnd, year)) continue;
+        if (
+          Number.isFinite(p.lat) &&
+          Number.isFinite(p.lng) &&
+          !points.some(([lat, lng]) => p.lat === lat && p.lng === lng)
+        )
+          points.push([p.lat, p.lng]);
+      }
+    const capital = period.note?.capital;
     return {
-      id: entity.id, name: period.label || entity.name, sphere: entity.sphere,
-      entity, periods, boundaries, polygons, points,
-      wiki: period.wiki || entity.wiki, summary: period.summary || entity.summary
+      id: entity.id,
+      name: period.label || entity.name,
+      sphere: entity.sphere,
+      entity,
+      periods,
+      boundaries,
+      polygons,
+      points,
+      capital: capital && year >= (capital.start ?? period.start) ? capital : null,
+      wiki: period.wiki || entity.wiki,
+      summary: period.summary || entity.summary,
     };
   }
-
-  // Ordinals make 1 BCE and 1 CE consecutive positions on the time control.
-  const ordinal = year => year > 0 ? year - 1 : year;
-  const yearAt = index => index >= 0 ? index + 1 : index;
-  return { atYear, ordinal, yearAt };
+  function covered(entity, year) {
+    if (!year || entity.catalogOnly || !includes(entity.start, entity.end, year)) return false;
+    return entity.source === "clio"
+      ? entity.boundaries.some((b) => includes(b.from, b.to, year))
+      : (entity.slices || [entity]).some((p) => includes(p.start, p.end, year));
+  }
+  return { atYear, covered, ordinal, yearAt };
 })();

@@ -1,0 +1,9 @@
+{
+  "polities.json": "093fd6cde2c2ea7a326ab905b000528c6ea4c746c85bff0ed2cccccff6ab454d",
+  "regions.json": "7fa00d012b81c738d26be4511dc69eae8d71fd8fe1671df91420b58683bada23",
+  "macro_regions.json": "598c0e1b883bfd689b9ca8361eff632723c3cf6e73b86a5ec8debe4aba5326ad",
+  "preceding_entities.json": "89d33397d52f664d483e65f0e8f335df3ca856e74b0bcb908bfa6ceea6dba4d9",
+  "succeeding_entities.json": "0a92ca300e6970022b1a89c48612561c42c286bbe17d254757c5e0ec70659c92",
+  "wikidata-labels.json": "d7ad9e6e2dbc65c6356fd115b0f8404ccd61c890701bf3e10901e43aba91638a",
+  "boundary-index.json": "18443a6f10b126a8236fd54ec48f0b40d5ccee399829c6918c7b80590b100cb0"
+}
